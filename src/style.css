@@ -23,3 +23,4 @@
 /* 微型文字整体提亮一档：#777 → #6d6d6d，避免 10px 灰字看不清 */
 .section-label,.metric-num,.hero-metric small{color:#6d6d6d}
 .closing-mail{display:block;width:max-content;margin-top:18px;font:12.5px var(--mono);letter-spacing:.04em;color:#c9c9c9;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:3px}.closing-mail:hover{color:#fff;border-bottom-color:#fff}
+.nav-doc{color:#aaa;font-size:12px;text-decoration:none;transition:.2s}.nav-doc:hover{color:#fff}@media(max-width:700px){.nav-links .nav-doc{display:block;text-align:left;padding:15px 4px;border-bottom:1px solid #222;color:#aaa}}

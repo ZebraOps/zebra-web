@@ -21,6 +21,7 @@ Single-page static marketing site for ZebraOps (an AI-ops product). No backend, 
 
 - `src/main.jsx` (295 lines) — the entire UI. `App` plus small local components (`ZebraMark`, `Logo`, `SectionLabel`, `DashboardMock`). Entry point renders directly via `createRoot`; there is no separate `App.jsx`. Note `DashboardMock` is defined but never rendered — the hero visual uses `visual-core` — and most of its `dash-*` classes have no styles.
 - `src/style.css` (15 lines, but each line is one long minified rule set per section) — one global stylesheet. No CSS modules, no Tailwind, no preprocessor. Keep edits in the same compact one-line-per-section format.
+- `docs.html` + `src/docs.jsx` — 独立的系统文档页（13 章），走 Vite 多入口（`vite.config.js` 的 `rollupOptions.input`），样式在 `src/docs.css`；它复用 `style.css` 的字体与四色令牌。改文档内容只需改 `docs.jsx` 里的 JSX 与数据数组，不要动 `main.jsx`。
 - `index.html` — root shell, loads Google Fonts (DM Sans, DM Mono, Noto Sans SC) a second time via a `<link>` that duplicates the `@import` at the top of `style.css`.
 
 ### Bilingual copy is the content layer

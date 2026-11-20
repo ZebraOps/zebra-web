@@ -10,7 +10,7 @@ import "./style.css";
 
 const copy = {
   zh: {
-    nav: ["产品能力", "解决方案", "技术架构", "关于我们"],
+    nav: ["产品能力", "解决方案", "技术架构", "关于我们"], docsNav: "文档",
     login: "联系团队", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
     heroTitle: <>黑白分明，<br/><em>运维有道。</em></>,
     heroDesc: "从海量数据中发现信号，从复杂故障中定位根因。让 AI 理解你的系统，并将洞察转化为可靠行动。",
@@ -60,13 +60,13 @@ const copy = {
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "产品", footerResources: "资源", footerAbout: "了解 ZebraOps",
     footerItems: ["产品能力", "解决方案", "产品界面"],
-    footerResourceItems: ["技术架构", "品牌规范", "联系方式"],
+    footerResourceItems: ["系统文档", "技术架构", "品牌规范"],
     footerAboutItems: ["关于我们", "预约交流"],
     footerCopy: "© 2026 ZebraOps. All rights reserved.",
     menu: "菜单"
   },
   en: {
-    nav: ["Capabilities", "Solutions", "Architecture", "About"],
+    nav: ["Capabilities", "Solutions", "Architecture", "About"], docsNav: "Docs",
     login: "Talk to us", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
     heroTitle: <>Distinctive Clarity,<br/><em>Masterful Operations.</em></>,
     heroDesc: "Find the signal in massive data. Trace the cause behind complex incidents. Let AI understand your systems and turn insight into reliable action.",
@@ -124,7 +124,7 @@ const copy = {
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "Product", footerResources: "Resources", footerAbout: "ZebraOps",
     footerItems: ["Capabilities", "Solutions", "Product"],
-    footerResourceItems: ["Architecture", "Brand", "Contact"],
+    footerResourceItems: ["Documentation", "Architecture", "Brand"],
     footerAboutItems: ["About", "Talk to us"],
     footerCopy: "© 2026 ZebraOps. All rights reserved.",
     menu: "Menu"
@@ -198,6 +198,7 @@ function App() {
         <Logo light/>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           {t.nav.map((n,i)=><button key={n} onClick={()=>scrollTo(navIds[i])}>{n}</button>)}
+          <a className="nav-doc" href="/docs.html">{t.docsNav}</a>
           <button className="mobile-contact" onClick={()=>scrollTo("contact")}>{t.login}<ArrowUpRight size={14}/></button>
         </nav>
         <div className="nav-actions">
@@ -345,9 +346,9 @@ function App() {
             <a href="#screens">{t.footerItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerResources}</b>
-            <a href="#architecture">{t.footerResourceItems[0]}</a>
-            <a href="/logo/README-品牌规范.md">{t.footerResourceItems[1]}</a>
-            <a href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
+            <a href="/docs.html">{t.footerResourceItems[0]}</a>
+            <a href="#architecture">{t.footerResourceItems[1]}</a>
+            <a href="/logo/README-品牌规范.md">{t.footerResourceItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerAbout}</b>
             <a href="#about">{t.footerAboutItems[0]}</a>

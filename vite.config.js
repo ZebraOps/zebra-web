@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [react()],
@@ -10,5 +11,15 @@ export default defineConfig({
     allowedHosts: [".zops.org.cn", ".trycloudflare.com"]
   },
   preview: { host: "0.0.0.0", port: 4173 },
-  build: { outDir: "dist", assetsDir: "assets", sourcemap: false }
+  build: {
+    outDir: "dist",
+    assetsDir: "assets",
+    sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        docs: resolve(__dirname, "docs.html")
+      }
+    }
+  }
 });

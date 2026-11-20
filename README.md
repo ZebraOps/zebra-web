@@ -41,6 +41,10 @@ npm run preview    # 预览构建产物 http://localhost:4173
 | 解决方案 | 4 类环境 | `#solutions` |
 | 联系 | 邮件入口 | `#contact` |
 
+另有一页独立文档：`/docs.html`（源码 `src/docs.jsx` + `src/docs.css`），13 章讲清架构、权限模型、
+写操作闭环、AI 工具面、知识库、发布流水线、演示栈、部署与已知边界。它走 Vite 多入口构建，
+不是 SPA 路由 —— 直接 `npm run build` 会同时产出 `dist/index.html` 与 `dist/docs.html`。
+
 ## 截图说明（重要）
 
 `public/shots/*.jpg` 是**真实运行中的 ZebraOps 后台截图**，不是设计稿：
