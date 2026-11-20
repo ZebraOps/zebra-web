@@ -1,7 +1,7 @@
-# ZebraOps 官网（zebra-web）
+# ZebraOps 官网（ZebraWeb）
 
 ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单页、双语、黑白灰四色。
-独立仓库，不属于 `ZebraAgent` / `ZebraDemo`。
+独立仓库：`gitlab.com/zebra-ops/zebraweb`，不属于 `ZebraAgent` / `ZebraDemo`。
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
@@ -65,7 +65,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 ## 目录
 
 ```text
-zebra-web/
+ZebraWeb/
 ├── index.html
 ├── vite.config.js          # 接上 @vitejs/plugin-react（Fast Refresh）
 ├── public/
