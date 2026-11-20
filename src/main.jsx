@@ -20,8 +20,8 @@ const copy = {
     capabilityTitle: <>看得更清楚，<br/>行动更有依据。</>,
     capabilityDesc: "打通监控、告警、分析与执行，让运维团队从被动响应走向主动治理。",
     features: [
-      ["01", "统一可观测", "汇聚指标、日志、链路与事件，建立系统运行的统一视图。", "Unified Observability", "Metrics, logs, traces and events in one operational view.", Activity],
-      ["02", "智能告警管理", "理解告警上下文，聚合噪声与关联事件，让重要问题优先被看见。", "Intelligent Alerting", "Correlate context, reduce noise and surface what matters.", Radar],
+      ["01", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", "Unified Entry & Audit", "Every request passes one gateway — identity, permission, access logs and replay in one place.", Activity],
+      ["02", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end — every change traces back to a person and a version.", Radar],
       ["03", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to find root causes.", BrainCircuit],
       ["04", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", Bot],
       ["05", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", Workflow],
@@ -92,8 +92,8 @@ const copy = {
     capabilityTitle: <>See the whole picture.<br/>Act with confidence.</>,
     capabilityDesc: "Connect monitoring, alerting, analysis and execution — moving teams from reactive response to proactive operations.",
     features: [
-      ["01", "Unified Observability", "Bring metrics, logs, traces and events together in one operational view.", "统一可观测", "汇聚指标、日志、链路与事件，建立系统运行的统一视图。", Activity],
-      ["02", "Intelligent Alerting", "Correlate context, reduce noise and surface the incidents that matter.", "智能告警管理", "理解告警上下文，聚合噪声与关联事件，让重要问题优先被看见。", Radar],
+      ["01", "Unified Entry & Audit", "Every request passes one gateway — identity, permission, access logs and replay in one place.", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", Activity],
+      ["02", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end — every change traces back to a person and a version.", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", Radar],
       ["03", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to identify root causes.", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", BrainCircuit],
       ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", Bot],
       ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", Workflow],
