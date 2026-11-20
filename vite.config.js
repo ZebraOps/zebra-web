@@ -3,7 +3,12 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  server: { host: "0.0.0.0", port: 5173 },
+  server: {
+    host: "0.0.0.0",
+    port: 5173,
+    // 公网调试时经 Cloudflare 隧道访问，Vite 默认会按 Host 头拦截
+    allowedHosts: [".zops.org.cn", ".trycloudflare.com"]
+  },
   preview: { host: "0.0.0.0", port: 4173 },
   build: { outDir: "dist", assetsDir: "assets", sourcemap: false }
 });
