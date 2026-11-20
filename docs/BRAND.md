@@ -1,5 +1,7 @@
 # ZebraOps 品牌基调（v2：黑白分明）
 
+> 使命 / 愿景 / 价值主张 / 价值观的完整口径见 `BRAND-STRATEGY.md`；本文只讲视觉与色彩。
+
 > 核心思想：**黑白分明，运维有道。**
 > Distinctive Clarity, Masterful Operations.
 

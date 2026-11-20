@@ -10,8 +10,8 @@ import "./style.css";
 
 const copy = {
   zh: {
-    nav: ["产品能力", "解决方案", "技术架构", "关于我们"], docsNav: "文档",
-    login: "联系团队", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
+    nav: ["产品能力", "解决方案", "技术架构", "关于我们", "品牌"], docsNav: "文档",
+    login: "联系团队", heroTag: "AI-NATIVE INTELLIGENT OPERATIONS PLATFORM",
     heroTitle: <>黑白分明，<br/><em>运维有道。</em></>,
     heroDesc: "从海量数据中发现信号，从复杂故障中定位根因。让 AI 理解你的系统，并将洞察转化为可靠行动。",
     primary: "探索 ZebraOps", secondary: "了解核心能力",
@@ -53,6 +53,22 @@ const copy = {
     useTitle: "适配复杂技术环境，保持运维秩序。",
     useDesc: "从基础设施到云原生应用，在一个平台上理解全局运行状态。",
     useCases: [["云原生与 Kubernetes", "掌握集群、工作负载与服务依赖状态。", Cloud], ["基础设施与主机", "统一管理主机、网络、资源与运行状态。", Gauge], ["数据库与中间件", "关联关键组件指标、日志与性能变化。", Database], ["企业业务系统", "将技术异常与业务影响建立关联。", ShieldCheck]],
+    brandEyebrow: "BRAND / MISSION · VISION",
+    brandTitle: <>我们为什么做这件事。</>,
+    brandDesc: <>这四句话不是包装，是产品取舍的依据：<br/>先让人看得清，再让 AI 参与判断，最后才谈自动化。</>,
+    brandMissionLabel: "MISSION / 使命",
+    brandMission: <>让 AI 成为运维的<br/>下一代生产力。</>,
+    brandVisionLabel: "VISION / 愿景",
+    brandVision: <>让智能运维成为<br/>每一个技术团队的基础能力。</>,
+    brandVPLabel: "VALUE PROPOSITION / 产品价值",
+    brandVP: <>从监控、告警到智能分析与自动化处置，<br/>让复杂运维变得简单、清晰、可控。</>,
+    brandValuesLabel: "VALUES / 价值观",
+    brandValues: [
+      ["Clarity", "清晰", "让复杂系统变得透明、可理解"],
+      ["Intelligence", "智能", "让 AI 真正参与运维决策"],
+      ["Reliability", "可靠", "每一次分析和处置都值得信任"],
+      ["Efficiency", "高效", "减少重复劳动，提升运维生产力"]
+    ],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统。<br/><em>清晰交给团队。</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
@@ -66,8 +82,8 @@ const copy = {
     menu: "菜单"
   },
   en: {
-    nav: ["Capabilities", "Solutions", "Architecture", "About"], docsNav: "Docs",
-    login: "Talk to us", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
+    nav: ["Capabilities", "Solutions", "Architecture", "About", "Brand"], docsNav: "Docs",
+    login: "Talk to us", heroTag: "AI-NATIVE INTELLIGENT OPERATIONS PLATFORM",
     heroTitle: <>Distinctive Clarity,<br/><em>Masterful Operations.</em></>,
     heroDesc: "Find the signal in massive data. Trace the cause behind complex incidents. Let AI understand your systems and turn insight into reliable action.",
     primary: "Explore ZebraOps", secondary: "Discover capabilities",
@@ -117,6 +133,38 @@ const copy = {
     useTitle: "One platform for complex environments.",
     useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
+    brandEyebrow: "BRAND / MISSION · VISION",
+    brandTitle: <>我们为什么做这件事。</>,
+    brandDesc: <>这四句话不是包装，是产品取舍的依据：<br/>先让人看得清，再让 AI 参与判断，最后才谈自动化。</>,
+    brandMissionLabel: "MISSION / 使命",
+    brandMission: <>让 AI 成为运维的<br/>下一代生产力。</>,
+    brandVisionLabel: "VISION / 愿景",
+    brandVision: <>让智能运维成为<br/>每一个技术团队的基础能力。</>,
+    brandVPLabel: "VALUE PROPOSITION / 产品价值",
+    brandVP: <>从监控、告警到智能分析与自动化处置，<br/>让复杂运维变得简单、清晰、可控。</>,
+    brandValuesLabel: "VALUES / 价值观",
+    brandValues: [
+      ["Clarity", "清晰", "让复杂系统变得透明、可理解"],
+      ["Intelligence", "智能", "让 AI 真正参与运维决策"],
+      ["Reliability", "可靠", "每一次分析和处置都值得信任"],
+      ["Efficiency", "高效", "减少重复劳动，提升运维生产力"]
+    ],
+    brandEyebrow: "BRAND / MISSION · VISION",
+    brandTitle: <>Why we build this.</>,
+    brandDesc: <>These four lines are not packaging — they decide what we build first:<br/>make the system legible, let AI join the judgement, and only then automate.</>,
+    brandMissionLabel: "MISSION",
+    brandMission: "Make AI the next generation of operational productivity.",
+    brandVisionLabel: "VISION",
+    brandVision: "Make intelligent operations an essential capability for every technology team.",
+    brandVPLabel: "VALUE PROPOSITION",
+    brandVP: <>From monitoring and alerting to intelligent analysis and automated remediation,<br/>making complex operations simple, clear, and controllable.</>,
+    brandValuesLabel: "VALUES",
+    brandValues: [
+      ["Clarity", "清晰", "Make complex systems transparent and understandable"],
+      ["Intelligence", "智能", "Let AI take part in real operational decisions"],
+      ["Reliability", "可靠", "Every analysis and action must be trustworthy"],
+      ["Efficiency", "高效", "Remove repetitive work, raise operational productivity"]
+    ],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity.<br/><em>Give teams clarity.</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
@@ -190,7 +238,7 @@ function App() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const navIds = ["capabilities", "solutions", "architecture", "about"];
+  const navIds = ["capabilities", "solutions", "architecture", "about", "brand"];
   const scrollTo = id => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
   return <div className={lang === "zh" ? "app lang-zh" : "app lang-en"} id="top">
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
@@ -321,6 +369,42 @@ function App() {
         <div className="page-width">
           <div className="section-heading solutions-heading"><div><SectionLabel>{t.useEyebrow}</SectionLabel><h2>{t.useTitle}</h2></div><p>{t.useDesc}</p></div>
           <div className="use-grid">{t.useCases.map((u,i)=>{const Icon=u[2];return <div className="use-card" key={u[0]}><div className="use-number">0{i+1}</div><div className="use-icon"><Icon size={20} strokeWidth={1.5}/></div><h3>{u[0]}</h3><p>{u[1]}</p><ArrowUpRight className="use-arrow" size={16}/></div>})}</div>
+        </div>
+      </section>
+
+      <section className="brand section-light" id="brand">
+        <div className="page-width">
+          <div className="section-heading split-heading">
+            <div><SectionLabel>{t.brandEyebrow}</SectionLabel><h2>{t.brandTitle}</h2></div>
+            <p>{t.brandDesc}</p>
+          </div>
+
+          <div className="brand-grid">
+            <div className="brand-statement">
+              <div className="brand-k">{t.brandMissionLabel}</div>
+              <p className="brand-mission">{t.brandMission}</p>
+              <div className="brand-k">{t.brandVisionLabel}</div>
+              <p className="brand-vision">{t.brandVision}</p>
+            </div>
+            <div className="brand-side">
+              <div className="brand-k">{t.brandVPLabel}</div>
+              <p className="brand-vp">{t.brandVP}</p>
+            </div>
+          </div>
+
+          <div className="brand-values">
+            <div className="brand-k">{t.brandValuesLabel}</div>
+            <div className="values-grid">
+              {t.brandValues.map(([en, zh, desc], i) => (
+                <div className="value" key={en}>
+                  <span className="value-num">0{i + 1}</span>
+                  <h3>{en}</h3>
+                  <span className="value-zh">{zh}</span>
+                  <p>{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
