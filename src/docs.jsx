@@ -160,7 +160,7 @@ function Docs() {
                 ["已登记接口", "257", "zebra_rbac.functions"],
                 ["可调用动作", "241（read 111 / write 94 / destructive 36）", "agent_tool.actions 展开计数"],
                 ["工具", "46（read 15 / write 7 / destructive 24）", "agent_tool"],
-                ["验证规则", "56", "tools/verify_rules.yaml"],
+                ["写操作 / 验证规则", "129 个写操作 / 122 条规则（strong 48 · medium 13 · weak 61）", "gen_verify_all.py --check"],
                 ["知识库语料", "23 篇 / 80 块 / 12,975 字", "chunks 表"],
                 ["管理端页面", "13 个一级菜单 / 62 条路由", "ZebraAdmin/src/router/routes.tsx"]
               ]}
@@ -310,9 +310,10 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
             />
             <H3>验证强度：不假装都能验</H3>
             <P>
-              目前 <code>tools/verify_rules.yaml</code> 有 56 条规则，其中只有 8 条显式标注为 medium
-              （用返回的 id 回查），其余按 weak 处理 —— 也就是只证明接口返回了 2xx，
-              <strong>不证明事情做对了</strong>。还有 <code>exec</code> / <code>connect</code> 这类动作明确标为不可验证，
+              129 个写操作，122 条验证规则，<strong>未覆盖 0</strong>。规则按可信度分三档：
+              <strong>strong 48</strong>（断言具体字段值）、<strong>medium 13</strong>（用返回的 id 回查）、
+              <strong>weak 61</strong>（只证明接口返回 2xx，<em>不证明事情做对了</em>）。
+              另有 7 个动作（<code>exec</code> / <code>connect</code> 类）明确标为不可验证，
               因为输出只存在于目标机器上。
             </P>
             <Note tone="warn" title="这条要写清楚">
@@ -565,7 +566,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["边界", "现状"]}
               rows={[
-                ["验证强度", "56 条规则里只有 8 条显式 medium，其余按 weak（只证明 2xx）"],
+                ["验证强度", "122 条规则里 61 条是 weak（只证明 2xx），strong 48；weak 还在继续收敛"],
                 ["删除类动作", "写模式只放开 read / write，delete 仍不暴露给模型"],
                 ["外部 MCP 服务器", "只能登记与探测，没有接入 runtime"],
                 ["多租户", "没有做租户隔离，一套部署服务一个团队"],
