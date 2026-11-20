@@ -1,0 +1,363 @@
+import React, { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowDownRight, ArrowRight, ArrowUpRight, Activity, Bot, BrainCircuit,
+  Check, ChevronDown, CircleDot, Cloud, Command, Database, Gauge,
+  GitBranch, Layers3, Menu, Network, Play, Radar, ShieldCheck,
+  Sparkles, Terminal, Workflow, X, Zap
+} from "lucide-react";
+import "./style.css";
+
+const copy = {
+  zh: {
+    nav: ["产品能力", "解决方案", "技术架构", "关于我们"],
+    login: "联系团队", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
+    heroTitle: <>黑白分明，<br/><em>运维有道。</em></>,
+    heroDesc: "从海量数据中发现信号，从复杂故障中定位根因。让 AI 理解你的系统，并将洞察转化为可靠行动。",
+    primary: "探索 ZebraOps", secondary: "了解核心能力",
+    metrics: [["统一可观测", "METRICS · LOGS · TRACES"], ["AI 驱动", "INSIGHT · DECISION · ACTION"], ["自动化闭环", "DETECT · DIAGNOSE · RESOLVE"], ["可审计回放", "AUTHORIZE · VERIFY · REPLAY"]],
+    capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
+    capabilityTitle: <>看得更清楚，<br/>行动更有依据。</>,
+    capabilityDesc: "打通监控、告警、分析与执行，让运维团队从被动响应走向主动治理。",
+    features: [
+      ["01", "统一可观测", "汇聚指标、日志、链路与事件，建立系统运行的统一视图。", "Unified Observability", "Metrics, logs, traces and events in one operational view.", Activity],
+      ["02", "智能告警管理", "理解告警上下文，聚合噪声与关联事件，让重要问题优先被看见。", "Intelligent Alerting", "Correlate context, reduce noise and surface what matters.", Radar],
+      ["03", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to find root causes.", BrainCircuit],
+      ["04", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", Bot],
+      ["05", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", Workflow],
+      ["06", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", Network]
+    ],
+    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
+    shotsTitle: "这是真实运行的后台界面。",
+    shotsDesc: "下面每一张都是平台实际运行的页面截图，不是设计稿：发布记录、项目与仓库、身份与权限。",
+    shots: [
+      ["发布中心 · 构建任务", "每一次发布都有服务端记录：谁发起、谁审批、验证结果与回滚点。任务可以失败，但不会消失。", "/shots/tasks.jpg", "DEPLOY TASKS"],
+      ["发布中心 · 项目管理", "项目、仓库与开发语言统一登记，应用与发布任务挂在同一个项目下。", "/shots/projects.jpg", "PROJECTS"],
+      ["企业组织 · 用户管理", "用户、部门、角色与权限同源；菜单和按钮的可见性由同一套权限模型决定。", "/shots/users.jpg", "ACCESS CONTROL"]
+    ],
+    aiTag: "THE INTELLIGENCE LAYER",
+    aiTitle: <>不止于告警。<br/><em>让 AI 参与运维决策。</em></>,
+    aiDesc: "ZebraOps 将运维数据、领域知识与智能 Agent 连接起来，形成从感知、理解到执行的智能工作流。AI 不只是回答问题，更帮助团队推进问题解决。",
+    aiPoints: ["理解上下文，而非孤立看待告警", "结合知识库与历史经验辅助判断", "建议可解释，执行可控制、可审计"],
+    consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
+    consoleStatus: "SYSTEM NOMINAL",
+    consolePrompt: "分析 production-cluster 当前异常",
+    consoleAnswer: "检测到 3 个相关异常事件。结合最近一次部署变更与服务依赖关系，初步判断 API Gateway 上游连接池耗尽是主要风险点。",
+    consoleAction: "建议检查连接池配置，并执行只读诊断 Runbook。",
+    confidence: "分析置信度", ready: "等待确认", runbook: "查看诊断步骤",
+    architectureEyebrow: "FROM SIGNAL TO ACTION",
+    architectureTitle: "让每一步，都有迹可循。",
+    architectureDesc: "以统一数据底座连接可观测能力、AI 分析与自动化执行，形成完整的运维闭环。",
+    stages: [["01", "COLLECT", "数据接入", "指标 · 日志 · 链路 · 事件", Layers3], ["02", "UNDERSTAND", "智能理解", "关联 · 知识 · 拓扑 · 变更", BrainCircuit], ["03", "DECIDE", "辅助决策", "分析 · 研判 · 建议 · 协同", Sparkles], ["04", "ACT", "自动执行", "Runbook · 审批 · 执行 · 审计", Zap]],
+    useEyebrow: "BUILT FOR MODERN OPERATIONS",
+    useTitle: "适配复杂技术环境，保持运维秩序。",
+    useDesc: "从基础设施到云原生应用，在一个平台上理解全局运行状态。",
+    useCases: [["云原生与 Kubernetes", "掌握集群、工作负载与服务依赖状态。", Cloud], ["基础设施与主机", "统一管理主机、网络、资源与运行状态。", Gauge], ["数据库与中间件", "关联关键组件指标、日志与性能变化。", Database], ["企业业务系统", "将技术异常与业务影响建立关联。", ShieldCheck]],
+    closingTag: "MAKE OPERATIONS INTELLIGENT",
+    closingTitle: <>复杂留给系统。<br/><em>清晰交给团队。</em></>,
+    closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
+    contact: "预约产品交流", footerLine: "黑白分明，运维有道。",
+    footerDesc: "AI-Native Intelligent Operations Platform.",
+    footerProduct: "产品", footerResources: "资源", footerAbout: "了解 ZebraOps",
+    footerItems: ["产品能力", "解决方案", "产品界面"],
+    footerResourceItems: ["技术架构", "品牌规范", "联系方式"],
+    footerAboutItems: ["关于我们", "预约交流"],
+    footerCopy: "© 2026 ZebraOps. All rights reserved.",
+    menu: "菜单"
+  },
+  en: {
+    nav: ["Capabilities", "Solutions", "Architecture", "About"],
+    login: "Talk to us", heroTag: "AI-NATIVE OPERATIONS PLATFORM",
+    heroTitle: <>Distinctive Clarity,<br/><em>Masterful Operations.</em></>,
+    heroDesc: "Find the signal in massive data. Trace the cause behind complex incidents. Let AI understand your systems and turn insight into reliable action.",
+    primary: "Explore ZebraOps", secondary: "Discover capabilities",
+    metrics: [["Unified observability", "METRICS · LOGS · TRACES"], ["AI-driven", "INSIGHT · DECISION · ACTION"], ["Closed-loop automation", "DETECT · DIAGNOSE · RESOLVE"], ["Auditable replay", "AUTHORIZE · VERIFY · REPLAY"]],
+    capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
+    capabilityTitle: <>See the whole picture.<br/>Act with confidence.</>,
+    capabilityDesc: "Connect monitoring, alerting, analysis and execution — moving teams from reactive response to proactive operations.",
+    features: [
+      ["01", "Unified Observability", "Bring metrics, logs, traces and events together in one operational view.", "统一可观测", "汇聚指标、日志、链路与事件，建立系统运行的统一视图。", Activity],
+      ["02", "Intelligent Alerting", "Correlate context, reduce noise and surface the incidents that matter.", "智能告警管理", "理解告警上下文，聚合噪声与关联事件，让重要问题优先被看见。", Radar],
+      ["03", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to identify root causes.", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", BrainCircuit],
+      ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", Bot],
+      ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", Workflow],
+      ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
+    ],
+    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
+    shotsTitle: "这是真实运行的后台界面。",
+    shotsDesc: "下面每一张都是平台实际运行的页面截图，不是设计稿：发布记录、项目与仓库、身份与权限。",
+    shots: [
+      ["发布中心 · 构建任务", "每一次发布都有服务端记录：谁发起、谁审批、验证结果与回滚点。任务可以失败，但不会消失。", "/shots/tasks.jpg", "DEPLOY TASKS"],
+      ["发布中心 · 项目管理", "项目、仓库与开发语言统一登记，应用与发布任务挂在同一个项目下。", "/shots/projects.jpg", "PROJECTS"],
+      ["企业组织 · 用户管理", "用户、部门、角色与权限同源；菜单和按钮的可见性由同一套权限模型决定。", "/shots/users.jpg", "ACCESS CONTROL"]
+    ],
+    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
+    shotsTitle: "Real screens from a running system.",
+    shotsDesc: "Every image below is a screenshot of the platform actually running — not a design comp: deploy records, projects and repos, identity and access.",
+    shots: [
+      ["Publishing · Deploy tasks", "Every deploy is recorded server-side: who started it, who approved it, the verification result and the rollback point. Tasks can fail; they never disappear.", "/shots/tasks.jpg", "DEPLOY TASKS"],
+      ["Publishing · Projects", "Projects, repositories and languages registered in one place, with apps and deploys hanging off the same project.", "/shots/projects.jpg", "PROJECTS"],
+      ["Org · Users", "Users, departments, roles and permissions share one source of truth; menu and button visibility follow the same model.", "/shots/users.jpg", "ACCESS CONTROL"]
+    ],
+    aiTag: "THE INTELLIGENCE LAYER",
+    aiTitle: <>Beyond alerting.<br/><em>AI for operational decisions.</em></>,
+    aiDesc: "ZebraOps connects operational data, domain knowledge and intelligent agents into a workflow that senses, understands and acts. AI does more than answer questions — it helps move incidents toward resolution.",
+    aiPoints: ["Understand context, not isolated alerts", "Reason with knowledge bases and historical experience", "Explain recommendations; govern and audit execution"],
+    consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
+    consoleStatus: "SYSTEM NOMINAL",
+    consolePrompt: "Analyze anomalies in production-cluster",
+    consoleAnswer: "3 related events detected. Based on the latest deployment and service dependencies, upstream connection pool exhaustion at the API Gateway is the primary risk.",
+    consoleAction: "Recommendation: inspect pool settings and run a read-only diagnostic runbook.",
+    confidence: "Confidence", ready: "AWAITING APPROVAL", runbook: "View diagnostic steps",
+    architectureEyebrow: "FROM SIGNAL TO ACTION",
+    architectureTitle: "Every step, connected and traceable.",
+    architectureDesc: "A unified data foundation connects observability, AI analysis and automated execution into one operational loop.",
+    stages: [["01", "COLLECT", "Data Ingestion", "Metrics · Logs · Traces · Events", Layers3], ["02", "UNDERSTAND", "Intelligence", "Correlation · Knowledge · Topology", BrainCircuit], ["03", "DECIDE", "Decision Support", "Analysis · Reasoning · Recommendations", Sparkles], ["04", "ACT", "Automation", "Runbooks · Approval · Audit", Zap]],
+    useEyebrow: "BUILT FOR MODERN OPERATIONS",
+    useTitle: "One platform for complex environments.",
+    useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
+    useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
+    closingTag: "MAKE OPERATIONS INTELLIGENT",
+    closingTitle: <>Let systems handle complexity.<br/><em>Give teams clarity.</em></>,
+    closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
+    contact: "Talk to our team", footerLine: "Distinctive Clarity, Masterful Operations.",
+    footerDesc: "AI-Native Intelligent Operations Platform.",
+    footerProduct: "Product", footerResources: "Resources", footerAbout: "ZebraOps",
+    footerItems: ["Capabilities", "Solutions", "Product"],
+    footerResourceItems: ["Architecture", "Brand", "Contact"],
+    footerAboutItems: ["About", "Talk to us"],
+    footerCopy: "© 2026 ZebraOps. All rights reserved.",
+    menu: "Menu"
+  }
+};
+
+function ZebraMark() {
+  return <img className="zebra-mark" src="/brand/symbol-on-dark.png" alt="" aria-hidden="true"/>;
+}
+function Logo({ light = false }) {
+  return <a className="brand" href="#top" aria-label="ZebraOps home">
+    <img className="brand-logo" src={light ? "/brand/logo-on-dark.png" : "/brand/logo-on-light.png"} alt="ZebraOps"/>
+  </a>;
+}
+function SectionLabel({ children, light = false }) {
+  return <div className={`section-label ${light ? "on-dark" : ""}`}><span className="label-dot"/>{children}</div>;
+}
+function DashboardMock({ t }) {
+  return <div className="dashboard-shell">
+    <div className="dash-top">
+      <div className="dash-brand"><ZebraMark/> <b>ZebraOps</b><span>/</span><small>OVERVIEW</small></div>
+      <div className="dash-live"><i/> LIVE SYSTEM</div>
+    </div>
+    <div className="dash-body">
+      <aside className="dash-side">
+        {[Activity, Radar, Network, BrainCircuit, Terminal].map((I, i) => <div className={`side-icon ${i===0?"selected":""}`} key={i}><I size={15}/></div>)}
+        <div className="side-bottom"><Command size={15}/></div>
+      </aside>
+      <div className="dash-content">
+        <div className="dash-heading"><div><small>MONITORING / OVERVIEW</small><h3>System Overview</h3></div><span className="range-pill">Last 24 hours <ChevronDown size={12}/></span></div>
+        <div className="stat-grid">
+          {[["Service health","99.98%","+0.04%"],["Active incidents","03","−12.5%"],["AI insights","128","+18.2%"]].map((s,i)=><div className="stat-card" key={s[0]}><small>{s[0]}</small><strong>{s[1]}</strong><span className={i===1?"muted":"positive"}>{s[2]} <span>vs last period</span></span></div>)}
+        </div>
+        <div className="dash-lower">
+          <div className="chart-card"><div className="chart-head"><b>Infrastructure signals</b><small>LIVE TELEMETRY</small></div><div className="chart-legend"><span><i/>CPU</span><span><i/>MEMORY</span><span><i/>LATENCY</span></div>
+            <svg viewBox="0 0 520 145" className="chart" role="img" aria-label="Infrastructure signal line chart">
+              {[20,55,90,125].map(y=><line key={y} x1="0" x2="520" y1={y} y2={y} stroke="#292929" strokeDasharray="3 5"/>)}
+              <path d="M0 92 C25 86 35 96 55 82 S90 65 112 75 S145 102 165 83 S198 67 218 73 S250 48 275 63 S310 82 330 66 S365 75 385 48 S420 53 440 39 S480 58 520 30" fill="none" stroke="#fff" strokeWidth="2"/>
+              <path d="M0 110 C35 102 45 113 70 104 S110 92 135 99 S175 111 200 96 S240 88 260 96 S300 83 330 91 S365 88 390 77 S430 84 455 70 S495 78 520 64" fill="none" stroke="#777" strokeWidth="1.5"/>
+              <path d="M0 123 C45 120 65 126 90 116 S135 119 160 112 S200 121 225 110 S270 114 295 106 S340 116 365 101 S410 108 435 98 S480 104 520 90" fill="none" stroke="#4a4a4a" strokeWidth="1.5"/>
+            </svg>
+            <div className="chart-axis"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+          </div>
+          <div className="incident-card"><div className="chart-head"><b>AI incident insights</b><Sparkles size={13}/></div>
+            <div className="incident-item"><span className="incident-mark">!</span><div><b>API latency increased</b><small>Production · 2 min ago</small></div><ArrowUpRight size={13}/></div>
+            <div className="incident-item"><span className="incident-mark dim">↗</span><div><b>Memory usage anomaly</b><small>Compute · 8 min ago</small></div><ArrowUpRight size={13}/></div>
+            <div className="incident-footer"><span/><small>AI correlation completed</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="dash-foot"><span><i/> All systems operational</span><span>LAST SYNC 2 SECONDS AGO</span></div>
+  </div>;
+}
+
+function App() {
+  const [lang, setLang] = useState("zh");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const t = copy[lang];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const navIds = ["capabilities", "solutions", "architecture", "about"];
+  const scrollTo = id => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+  return <div className={lang === "zh" ? "app lang-zh" : "app lang-en"} id="top">
+    <header className={`header ${scrolled ? "scrolled" : ""}`}>
+      <div className="nav-wrap">
+        <Logo light/>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+          {t.nav.map((n,i)=><button key={n} onClick={()=>scrollTo(navIds[i])}>{n}</button>)}
+          <button className="mobile-contact" onClick={()=>scrollTo("contact")}>{t.login}<ArrowUpRight size={14}/></button>
+        </nav>
+        <div className="nav-actions">
+          <button className="lang-switch" onClick={()=>setLang(lang==="zh"?"en":"zh")} aria-label="Switch language"><span className={lang==="zh"?"active":""}>中</span><i>/</i><span className={lang==="en"?"active":""}>EN</span></button>
+          <button className="nav-cta" onClick={()=>scrollTo("contact")}>{t.login}<ArrowUpRight size={14}/></button>
+          <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section className="hero dark-section" id="hero">
+        <div className="hero-grid-bg"/>
+        <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+        <div className="hero-content page-width">
+          <div className="hero-copy">
+            <SectionLabel light>{t.heroTag}</SectionLabel>
+            <h1>{t.heroTitle}</h1>
+            <p className="hero-desc">{t.heroDesc}</p>
+            <div className="hero-buttons">
+              <button className="button button-white" onClick={()=>scrollTo("capabilities")}>{t.primary}<ArrowUpRight size={16}/></button>
+              <button className="button button-ghost" onClick={()=>scrollTo("architecture")}>{t.secondary}<ArrowDownRight size={16}/></button>
+            </div>
+            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span>01 — 04</span></div>
+          </div>
+          <div className="hero-visual">
+            <div className="visual-glow"/>
+            <div className="visual-caption"><span>OPERATIONAL INTELLIGENCE</span><span>FIG. 001</span></div>
+            <div className="visual-core">
+              <div className="core-ring ring-a"/><div className="core-ring ring-b"/><div className="core-ring ring-c"/>
+              <div className="core-center"><ZebraMark/><span>AI</span></div>
+              <div className="orbit-node node-a"><Activity size={15}/></div><div className="orbit-node node-b"><Database size={15}/></div><div className="orbit-node node-c"><Network size={15}/></div><div className="orbit-node node-d"><Zap size={15}/></div>
+              <div className="orbit-line line-a"/><div className="orbit-line line-b"/>
+            </div>
+            <div className="visual-bottom"><span>PERCEIVE</span><span>THINK</span><span>ACT</span><span>VERIFY</span></div>
+          </div>
+        </div>
+        <div className="hero-bottom page-width">
+          {t.metrics.map((m,i)=><div className="hero-metric" key={m[1]}><span className="metric-num">0{i+1}</span><div><b>{m[0]}</b><small>{m[1]}</small></div><ArrowUpRight size={14}/></div>)}
+        </div>
+      </section>
+
+      <section className="capabilities section-light" id="capabilities">
+        <div className="page-width">
+          <div className="section-heading split-heading">
+            <div><SectionLabel>{t.capabilityEyebrow}</SectionLabel><h2>{t.capabilityTitle}</h2></div>
+            <p>{t.capabilityDesc}</p>
+          </div>
+          <div className="feature-grid">
+            {t.features.map((f,i)=>{const Icon=f[5];return <article className="feature-card" key={f[0]}>
+              <div className="feature-top"><span>{f[0]}</span><div className="feature-icon"><Icon size={19} strokeWidth={1.5}/></div></div>
+              <h3>{f[1]}</h3><p>{f[2]}</p>
+              <div className="feature-foot"><span>{lang==="zh"?f[3]:f[4]}</span></div>
+            </article>})}
+          </div>
+        </div>
+      </section>
+
+      <section className="shots section-light" id="screens">
+        <div className="page-width">
+          <div className="section-heading split-heading">
+            <div><SectionLabel>{t.shotsEyebrow}</SectionLabel><h2>{t.shotsTitle}</h2></div>
+            <p>{t.shotsDesc}</p>
+          </div>
+          <div className="shot-list">
+            {t.shots.map(([title, desc, src, tag], i) => (
+              <figure className={`shot ${i === 0 ? "shot-lead" : ""}`} key={src}>
+                <div className="shot-chrome">
+                  <span className="shot-dots"><i/><i/><i/></span>
+                  <span className="shot-url">zebraops.local</span>
+                  <span className="shot-tag">{tag}</span>
+                </div>
+                <img src={src} alt={title} loading="lazy"/>
+                <figcaption>
+                  <div className="shot-caption-top"><span className="shot-num">0{i + 1}</span><h3>{title}</h3></div>
+                  <p>{desc}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-section dark-section" id="about">
+        <div className="page-width ai-layout">
+          <div className="ai-copy">
+            <SectionLabel light>{t.aiTag}</SectionLabel>
+            <h2>{t.aiTitle}</h2><p>{t.aiDesc}</p>
+            <ul>{t.aiPoints.map(x=><li key={x}><Check size={15}/>{x}</li>)}</ul>
+            <a className="text-link" href="#architecture">{t.secondary}<ArrowUpRight size={15}/></a>
+          </div>
+          <div className="console-wrap">
+            <div className="console-top"><div className="console-title"><span className="console-logo"><ZebraMark/></span><div><b>{t.consoleLabel}</b><small>AGENT SESSION / 000184</small></div></div><span className="console-status"><i/>{t.consoleStatus}</span></div>
+            <div className="console-content">
+              <div className="console-user"><span className="prompt-icon"><Terminal size={14}/></span><div><small>YOU ASKED</small><p>{t.consolePrompt}</p></div></div>
+              <div className="console-ai"><div className="ai-avatar"><Sparkles size={16}/></div><div className="ai-response"><small>ZEBRA AI <span>· ANALYSIS COMPLETE</span></small><p>{t.consoleAnswer}</p><div className="response-action"><span><CircleDot size={13}/>{t.consoleAction}</span></div></div></div>
+              <div className="console-confidence"><span>{t.confidence}</span><div className="confidence-bar"><i/></div><b>94%</b></div>
+            </div>
+            <div className="console-bottom"><span><i/>{t.ready}</span><button onClick={()=>scrollTo("contact")}>{t.runbook}<ArrowUpRight size={13}/></button></div>
+            <div className="console-index">AI / 01</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="architecture section-light" id="architecture">
+        <div className="page-width">
+          <div className="section-heading architecture-heading"><div><SectionLabel>{t.architectureEyebrow}</SectionLabel><h2>{t.architectureTitle}</h2></div><p>{t.architectureDesc}</p></div>
+          <div className="flow-line">
+            {t.stages.map((s,i)=>{const Icon=s[4];return <div className="flow-step" key={s[0]}>
+              <div className="flow-top"><span>{s[0]}</span><div className="flow-icon"><Icon size={20} strokeWidth={1.5}/></div></div>
+              <small>{s[1]}</small><h3>{s[2]}</h3><p>{s[3]}</p>
+              {i!==3&&<div className="flow-connector"><span/><ArrowRight size={14}/></div>}
+            </div>})}
+          </div>
+          <div className="architecture-note"><span><i/> ONE CONTINUOUS OPERATIONAL LOOP</span><span>DATA → INTELLIGENCE → ACTION</span></div>
+        </div>
+      </section>
+
+      <section className="solutions section-gray" id="solutions">
+        <div className="page-width">
+          <div className="section-heading solutions-heading"><div><SectionLabel>{t.useEyebrow}</SectionLabel><h2>{t.useTitle}</h2></div><p>{t.useDesc}</p></div>
+          <div className="use-grid">{t.useCases.map((u,i)=>{const Icon=u[2];return <div className="use-card" key={u[0]}><div className="use-number">0{i+1}</div><div className="use-icon"><Icon size={20} strokeWidth={1.5}/></div><h3>{u[0]}</h3><p>{u[1]}</p><ArrowUpRight className="use-arrow" size={16}/></div>})}</div>
+        </div>
+      </section>
+
+      <section className="closing dark-section" id="contact">
+        <div className="closing-grid"/>
+        <div className="page-width closing-inner">
+          <SectionLabel light>{t.closingTag}</SectionLabel>
+          <h2>{t.closingTitle}</h2><p>{t.closingDesc}</p>
+          <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
+          <a className="closing-mail" href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
+          <div className="closing-mark"><ZebraMark/></div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="footer">
+      <div className="page-width">
+        <div className="footer-main">
+          <div className="footer-brand"><Logo/><p>{t.footerDesc}</p><div className="footer-slogan">{t.footerLine}</div></div>
+          <div className="footer-col"><b>{t.footerProduct}</b>
+            <a href="#capabilities">{t.footerItems[0]}</a>
+            <a href="#solutions">{t.footerItems[1]}</a>
+            <a href="#screens">{t.footerItems[2]}</a>
+          </div>
+          <div className="footer-col"><b>{t.footerResources}</b>
+            <a href="#architecture">{t.footerResourceItems[0]}</a>
+            <a href="/logo/README-品牌规范.md">{t.footerResourceItems[1]}</a>
+            <a href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
+          </div>
+          <div className="footer-col"><b>{t.footerAbout}</b>
+            <a href="#about">{t.footerAboutItems[0]}</a>
+            <a href="#contact">{t.footerAboutItems[1]}</a>
+          </div>
+        </div>
+        <div className="footer-bottom"><span>{t.footerCopy}</span><span>BUILT FOR CLARITY <span className="footer-cross">✳</span></span></div>
+      </div>
+    </footer>
+  </div>;
+}
+
+createRoot(document.getElementById("root")).render(<App/>);
