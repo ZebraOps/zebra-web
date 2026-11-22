@@ -5,6 +5,19 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单�
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
+## 现状（2026-11-22）
+
+| 页面 | 内容 |
+|---|---|
+| 首页 `main.jsx` | 定位（AI-Native Intelligent Operations Platform）、能力卡、品牌区、真实界面截图 |
+| 系统文档 `docs.html` + `src/docs.jsx` | 架构、服务清单、口径数字（129 写操作 / 122 验证规则 / 7 不可验证）、接入方式 |
+| 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-v3.md` |
+
+公网：`web.zops.org.cn`（Cloudflare Tunnel → 5173，前置 Cloudflare Access）。
+全站黑白灰：黑 `#0A0A0A` / 白 `#FFFFFF` / 灰 `#777777` / 深灰 `#202020`。
+
+
+
 ## 快速开始
 
 需要 Node.js 18+。
