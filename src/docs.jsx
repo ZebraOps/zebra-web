@@ -11,13 +11,14 @@ const toc = [
   ["write-path", "04", "写操作闭环"],
   ["tools", "05", "AI 工具面"],
   ["rag", "06", "知识库与检索"],
-  ["cicd", "07", "发布与基础设施"],
-  ["audit", "08", "审计与回放"],
-  ["demo", "09", "一键演示栈"],
-  ["deploy", "10", "部署与入口"],
-  ["design", "11", "设计系统"],
-  ["repos", "12", "仓库地图"],
-  ["limits", "13", "已知边界"]
+  ["alerting", "07", "告警与响应"],
+  ["cicd", "08", "发布与基础设施"],
+  ["audit", "09", "审计与回放"],
+  ["demo", "10", "一键演示栈"],
+  ["deploy", "11", "部署与入口"],
+  ["design", "12", "设计系统"],
+  ["repos", "13", "仓库地图"],
+  ["limits", "14", "已知边界"]
 ];
 
 /* ---------------- 小组件 ---------------- */
@@ -177,7 +178,7 @@ function Docs() {
           <section className="doc-section">
             <H2 id="architecture" num="02">架构与服务</H2>
             <P>
-              七个自有服务 + 五个基础设施。所有外部请求只进网关，前端不直连任何业务服务 ——
+              九个自有服务 + 五个基础设施。所有外部请求只进网关，前端不直连任何业务服务 ——
               这是权限模型成立的前提。
             </P>
             <Table
@@ -190,6 +191,8 @@ function Docs() {
                 ["ZebraRAG", "4124", "FastAPI + pgvector", "文档入库与检索问答"],
                 ["ZebraAgent 控制面", "4125", "FastAPI", "incident / approval / 写入对账 / resume"],
                 ["小马 assistant", "4126", "FastAPI + SSE", "对话 runtime：loop / 工具 / 记忆 / 计费"],
+                ["ZebraAlert", "4127", "FastAPI", "告警接入 / 归一 / 关联 / 抑制 / 推送 / 预案点火"],
+                ["ZebraJob", "4128", "FastAPI", "定时与编排：条件、验证、人工审批、参数化"],
                 ["PostgreSQL", "15432", "PG 16 + pgvector", "四个业务库 + 全部审计表"],
                 ["Jenkins", "9080", "LTS 自建镜像", "流水线执行"],
                 ["registry", "5000", "registry:2", "镜像仓库"],
@@ -396,9 +399,52 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
             </Note>
           </section>
 
-          {/* 07 */}
+          {/* 07 告警与响应 */}
           <section className="doc-section">
-            <H2 id="cicd" num="07">发布与基础设施</H2>
+            <H2 id="alerting" num="07">告警与响应</H2>
+            <P>
+              别的平台把「监控」和「处置」做成两个产品，中间靠人肉接。这里是一条链：
+              <strong>信号进来 → 归一与降噪 → 绑预案 → 跑编排 → 人批准 → 验证留痕</strong>。
+              链上每一环都有边界，谁都不越界替别人干活。
+            </P>
+            <Table
+              head={["环节", "能力", "边界"]}
+              rows={[
+                ["接入", "Alertmanager / Zabbix / CloudEvents / 通用 HTTP / 字段映射模板", "只收信号，不存指标与日志"],
+                ["探测", "http / tcp / promql，配置驱动 + 连败连胜状态机", "抖动才报，不报每一次网络抖动"],
+                ["治理", "实体指纹去重 · 静默 · 抖动抑制 · 父告警压子告警", "抑制不等于丢弃，子告警仍可查"],
+                ["关联", "最近变更（CICD）· 拓扑影响面快照（agent_api）", "不判根因，只给依据"],
+                ["推送", "分级路由 · P0 升级 · 每日摘要（P2 + 抖动）", "抖动降为摘要，恢复正常推"],
+                ["决策", "处置预案绑定（匹配 + 冷却，只点火）", "ZebraAlert 不执行处置"],
+                ["执行", "ZebraJob：条件步骤 / 验证门禁 / 参数化 / 人工审批 / 失败中止", "不写业务逻辑"],
+                ["把关", "多人审批 · 风险定档（声明只能加严）· 超时升级→宽限→中止", "身份取网关注入，不信任请求体"]
+              ]}
+            />
+            <H3>三个必须写清楚的设计取舍</H3>
+            <P>
+              <strong>1. 父压子。</strong>一台宿主机挂了，下面几十个 pod 会同时炸。值班要的是
+              「这个节点挂了，连带 59 条」，不是 60 条各自都在响。父一恢复，仍 firing 的子告警会
+              重新推一次 —— 那才是真正要处理的那条。
+            </P>
+            <P>
+              <strong>2. 审批人数由风险算。</strong>让填表的人自己决定要几个人批，等于把安全等级
+              交给随手一选。DELETE +3、生产环境 +1、批量语义 +1，分数决定 1/2/3 人；
+              声明值只能加严不能放宽 —— 把删库填成「1 人」不会生效。
+            </P>
+            <P>
+              <strong>3. 新接一个源不改代码。</strong>字段映射模板只描述「怎么读字段」，
+              用真实样本当场试映射；实体推断、指纹、去重仍走统一管线。
+              否则每个源一套规则，平台会被拆成 N 个半成品。
+            </P>
+            <Note tone="warn" title="已知边界">
+              拓扑影响面依赖 agent_api 的拓扑快照，匹配不到节点时明确显示「未知」——
+              猜一个影响面比不显示更耽误排障。
+            </Note>
+          </section>
+
+          {/* 08 */}
+          <section className="doc-section">
+            <H2 id="cicd" num="08">发布与基础设施</H2>
             <P>
               发布中心做三件事：把「项目 / 仓库 / 应用 / 环境」登记清楚，把构建和部署串成可重复的流水线，
               把每一次发布留成服务端记录。
@@ -432,7 +478,7 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
 
           {/* 08 */}
           <section className="doc-section">
-            <H2 id="audit" num="08">审计与回放</H2>
+            <H2 id="audit" num="09">审计与回放</H2>
             <P>
               所有外部请求都经过网关，所以访问日志是完整的；所有 AI 动作都落在 <code>agent_*</code> 表里，
               所以「模型为什么这么做」可以事后回放。
@@ -455,7 +501,7 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
 
           {/* 09 */}
           <section className="doc-section">
-            <H2 id="demo" num="09">一键演示栈</H2>
+            <H2 id="demo" num="10">一键演示栈</H2>
             <P>
               把整套平台装进 11 个容器（10 个常驻 + 1 个一次性种子），一条命令起，不需要模型 key
               —— 模型走容器内的桩服务。
@@ -489,7 +535,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
 
           {/* 10 */}
           <section className="doc-section">
-            <H2 id="deploy" num="10">部署与入口</H2>
+            <H2 id="deploy" num="11">部署与入口</H2>
             <P>
               当前是「本机跑通」形态：所有服务绑 127.0.0.1，公网访问经 Cloudflare Tunnel 进来，
               不做端口映射、不需要公网 IP。
@@ -511,7 +557,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
 
           {/* 11 */}
           <section className="doc-section">
-            <H2 id="design" num="11">设计系统</H2>
+            <H2 id="design" num="12">设计系统</H2>
             <P>
               界面只有四种颜色，强调靠<strong>反白</strong>而不是换色。这条规则同时约束控制台和官网。
             </P>
@@ -538,7 +584,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
 
           {/* 12 */}
           <section className="doc-section">
-            <H2 id="repos" num="12">仓库地图</H2>
+            <H2 id="repos" num="13">仓库地图</H2>
             <Table
               head={["仓库", "职责", "技术栈"]}
               rows={[
@@ -561,7 +607,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
 
           {/* 13 */}
           <section className="doc-section">
-            <H2 id="limits" num="13">已知边界</H2>
+            <H2 id="limits" num="14">已知边界</H2>
             <P>这一节只写没做好的地方，不做修饰。</P>
             <Table
               head={["边界", "现状"]}
