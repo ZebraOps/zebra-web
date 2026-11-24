@@ -1,5 +1,7 @@
 # ZebraOps 官网（ZebraWeb）
 
+[English](./README.en.md) | 中文
+
 ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单页、双语、黑白灰四色。
 独立仓库：`gitlab.com/zebra-ops/zebraweb`，不属于 `ZebraAgent` / `ZebraDemo`。
 
