@@ -7,7 +7,7 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单�
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
-## 现状（2026-11-22）
+## 📊 现状
 
 | 页面 | 内容 |
 |---|---|
@@ -20,7 +20,7 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单�
 
 
 
-## 快速开始
+## 🚀 快速开始
 
 需要 Node.js 18+。
 
@@ -31,7 +31,7 @@ npm run build      # 产出 dist/
 npm run preview    # 预览构建产物 http://localhost:4173
 ```
 
-## 品牌与视觉
+## 🎨 品牌与视觉
 
 | 颜色 | 色值 | 用途 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 深色底用 `logo-on-dark.png`（反白），浅色底用 `logo-on-light.png`（金属黑），小尺寸用 `symbol-on-dark.png`。
 金属版**不能**放在近黑底上（对比度不够），必须换反白版。
 
-## 页面结构
+## 🧩 页面结构
 
 | 区块 | 内容 | 锚点 |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 写操作闭环、AI 工具面、知识库、发布流水线、演示栈、部署与已知边界。它走 Vite 多入口构建，
 不是 SPA 路由 —— 直接 `npm run build` 会同时产出 `dist/index.html` 与 `dist/docs.html`。
 
-## 截图说明（重要）
+## 📸 截图说明（重要）
 
 `public/shots/*.jpg` 是**真实运行中的 ZebraOps 后台截图**，不是设计稿：
 
@@ -75,13 +75,13 @@ npm run preview    # 预览构建产物 http://localhost:4173
 
 > 有意**没有**使用「网关日志」页截图：那张图错误率 31.53% 且含内部接口路径，对外容易被误读。
 
-## 文案与联系方式
+## ✍️ 文案与联系方式
 
 - 所有文案在 `src/main.jsx` 顶部的 `copy.zh` / `copy.en`，两种语言必须同步改。
   `features` / `stages` / `useCases` / `metrics` 是**按位置解构的数组元组**，改顺序会错位，见 `CLAUDE.md`。
 - 联系方式：`iamnumachen@gmail.com`（底部 CTA 与页脚「联系方式」）。换邮箱时全局搜索该地址。
 
-## 目录
+## 📁 目录
 
 ```text
 ZebraWeb/
@@ -97,7 +97,15 @@ ZebraWeb/
     └── style.css           # 全局样式（按区块一行一条规则）
 ```
 
-## 部署
+## 🌐 部署
 
 `npm run build` 后的 `dist/` 是纯静态文件，任意静态服务器 / Nginx / CDN 均可。
 只有一个入口，页面内用锚点跳转，没有前端路由，因此不需要 history fallback 规则。
+
+## 📄 License
+
+[Apache-2.0](./LICENSE)，署名见 [NOTICE](./NOTICE)。
+
+## 🔗 相关仓库
+
+平台按仓库拆分，托管在私有 GitLab（`zebra-ops` 组），完整清单见 [`../zebra-ops`](../zebra-ops) 的仓库地图。本仓库是官网，不含业务逻辑。

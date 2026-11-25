@@ -8,7 +8,7 @@ ZebraWeb is the public face of ZebraOps, an AI-native intelligent operations pla
 
 > Distinctive Clarity, Masterful Operations.
 
-## Stack
+## 🛠️ Stack
 
 | Piece | Choice |
 |---|---|
@@ -20,7 +20,7 @@ ZebraWeb is the public face of ZebraOps, an AI-native intelligent operations pla
 
 `vite.config.js` declares two Rollup inputs, so a single build produces `dist/index.html` and `dist/docs.html`.
 
-## Run locally
+## 🚀 Run locally
 
 Requires Node.js 18+.
 
@@ -33,7 +33,7 @@ npm run preview    # serves the build on http://localhost:4173
 
 Both dev and preview bind `0.0.0.0`; `server.allowedHosts` permits `*.zops.org.cn` and `*.trycloudflare.com` so the site can be reached through a tunnel. There are no test or lint scripts in this repository.
 
-## Pages
+## 🧩 Pages
 
 | Page | Source | Content |
 |---|---|---|
@@ -44,7 +44,7 @@ Home sections, by anchor: `#hero`, `#capabilities`, `#screens`, `#about` (AI), `
 
 The docs page covers: what this is, architecture and services, identity and permissions, the write-operation loop, the AI tool surface, knowledge base and retrieval, **07 alerting and response**, release and infrastructure, audit and replay, the one-command demo stack, deployment, the design system, the repository map and known boundaries.
 
-## Design constraints
+## 🎨 Design constraints
 
 The site uses exactly four colors:
 
@@ -61,26 +61,30 @@ Logo rules: the metallic wordmark (`logo-on-light.png`) must never sit on a near
 
 Copy is not in locale files: all strings live in the `copy.zh` / `copy.en` objects at the top of `src/main.jsx` and must be edited in pairs. Several entries are positional array tuples, so reordering an element breaks rendering.
 
-## Screenshots
+## 📸 Screenshots
 
 `public/shots/*.jpg` are real screenshots of a running ZebraOps console — release tasks, project management and user permissions — taken against demo data (`example.com` addresses, sample projects), with no internal hosts, tokens or customer data. Replace them with 2400 px-wide, roughly 16:10 images of the same names.
 
-## Deployment
+## 🌐 Deployment
 
 `dist/` is plain static output; any static server, Nginx or CDN can host it. Because navigation is anchor-based and there is no client-side router, no history-fallback rule is needed.
 
 The public instance is `web.zops.org.cn`: Cloudflare Tunnel to port 5173, behind Cloudflare Access.
 
-## Known limitations
+## 📌 Known limitations
 
 - **The docs page is static**: it describes the platform, it does not query it. Numbers that change often (tool counts, rule counts) are dated in the text.
 - **Deployment is behind Cloudflare Access** — there is no public, unauthenticated entry point.
 - **Bilingual coverage is partial**: the marketing and docs pages are bilingual, but section anchors and a few diagram captions are Chinese-only.
 
-## License
+## 📄 License
 
 Apache License 2.0. See [`LICENSE`](LICENSE); attribution notices are in [`NOTICE`](NOTICE).
 
 ---
 
 Part of [ZebraOps](https://github.com/ZebraOps/zebraops).
+
+## 🔗 Related Repositories
+
+The platform is split across repos in the private `zebra-ops` GitLab group; see [`../zebra-ops`](../zebra-ops) for the full map. This repo is the marketing site and holds no business logic.
