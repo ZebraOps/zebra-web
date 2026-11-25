@@ -45,6 +45,7 @@ const copy = {
     consoleAnswer: "检测到 3 个相关异常事件。结合最近一次部署变更与服务依赖关系，初步判断 API Gateway 上游连接池耗尽是主要风险点。",
     consoleAction: "建议检查连接池配置，并执行只读诊断 Runbook。",
     confidence: "分析置信度", ready: "等待确认", runbook: "查看诊断步骤",
+    mockupNote: "示意界面 · 非实时数据",
     architectureEyebrow: "FROM SIGNAL TO ACTION",
     architectureTitle: "让每一步，都有迹可循。",
     architectureDesc: "以统一数据底座连接可观测能力、AI 分析与自动化执行，形成完整的运维闭环。",
@@ -125,6 +126,7 @@ const copy = {
     consoleAnswer: "3 related events detected. Based on the latest deployment and service dependencies, upstream connection pool exhaustion at the API Gateway is the primary risk.",
     consoleAction: "Recommendation: inspect pool settings and run a read-only diagnostic runbook.",
     confidence: "Confidence", ready: "AWAITING APPROVAL", runbook: "View diagnostic steps",
+    mockupNote: "Illustrative · not live data",
     architectureEyebrow: "FROM SIGNAL TO ACTION",
     architectureTitle: "Every step, connected and traceable.",
     architectureDesc: "A unified data foundation connects observability, AI analysis and automated execution into one operational loop.",
@@ -339,7 +341,7 @@ function App() {
             <a className="text-link" href="#architecture">{t.secondary}<ArrowUpRight size={15}/></a>
           </div>
           <div className="console-wrap">
-            <div className="console-top"><div className="console-title"><span className="console-logo"><ZebraMark/></span><div><b>{t.consoleLabel}</b><small>AGENT SESSION / 000184</small></div></div><span className="console-status"><i/>{t.consoleStatus}</span></div>
+            <div className="console-top"><div className="console-title"><span className="console-logo"><ZebraMark/></span><div><b>{t.consoleLabel}</b><small>AGENT SESSION / 000184</small></div></div><span className="console-mockup-note">{t.mockupNote}</span><span className="console-status"><i/>{t.consoleStatus}</span></div>
             <div className="console-content">
               <div className="console-user"><span className="prompt-icon"><Terminal size={14}/></span><div><small>YOU ASKED</small><p>{t.consolePrompt}</p></div></div>
               <div className="console-ai"><div className="ai-avatar"><Sparkles size={16}/></div><div className="ai-response"><small>ZEBRA AI <span>· ANALYSIS COMPLETE</span></small><p>{t.consoleAnswer}</p><div className="response-action"><span><CircleDot size={13}/>{t.consoleAction}</span></div></div></div>
