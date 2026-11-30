@@ -54,9 +54,16 @@ const copy = {
     useTitle: "适配复杂技术环境，保持运维秩序。",
     useDesc: "从基础设施到云原生应用，在一个平台上理解全局运行状态。",
     useCases: [["云原生与 Kubernetes", "掌握集群、工作负载与服务依赖状态。", Cloud], ["基础设施与主机", "统一管理主机、网络、资源与运行状态。", Gauge], ["数据库与中间件", "关联关键组件指标、日志与性能变化。", Database], ["企业业务系统", "将技术异常与业务影响建立关联。", ShieldCheck]],
-    brandEyebrow: "BRAND / MISSION · VISION",
+    brandEyebrow: "BRAND / STORY · 品牌故事",
     brandTitle: <>我们为什么做这件事。</>,
-    brandDesc: <>这四句话不是包装，是产品取舍的依据：<br/>先让人看得清，再让 AI 参与判断，最后才谈自动化。</>,
+    brandDesc: "一个一线运维人的十二年，以及一个关于下一代运维的想法。",
+    storyLead: "从桌面运维起步，走向开发，再到成为一名 SRE。十二年里，我见过太多深夜里突如其来的告警、散落在不同平台的监控、重复执行的日常操作，以及技术越复杂、运维人越被复杂性追着跑的现实。",
+    storyChapters: [
+      { num: "01", kicker: "起点 / THE START", title: "十二年一线", body: "从处理电脑故障、网络问题起步，转向开发，再成为一名 SRE。十二年的职业生涯，几乎走完了 IT 运维的每个阶段。" },
+      { num: "02", kicker: "问题 / THE QUESTION", title: "运维的下一步是什么？", body: "监控越来越多，却不一定找得到根因；告警越配越多，却依然被海量信息淹没。AI 不该只是给平台加一个聊天窗口——它应该真正进入运维的核心环节。" },
+      { num: "03", kicker: "名字 / THE NAME", title: "为什么叫斑马", body: "1990 年出生，属马。马代表力量与向前；斑马则是更完整的表达——黑与白，界限分明，却又自然融合。这正是运维该有的样子：复杂中见秩序，纷乱中见清晰。" }
+    ],
+    storyQuote: "复杂的系统需要清晰的秩序，海量的信息需要准确的判断，自动化的执行需要明确的边界。",
     brandMissionLabel: "MISSION / 使命",
     brandMission: <>让 AI 成为运维的<br/>下一代生产力。</>,
     brandVisionLabel: "VISION / 愿景",
@@ -69,6 +76,12 @@ const copy = {
       ["Intelligence", "智能", "让 AI 真正参与运维决策"],
       ["Reliability", "可靠", "每一次分析和处置都值得信任"],
       ["Efficiency", "高效", "减少重复劳动，提升运维生产力"]
+    ],
+    beliefsTitle: "我们相信 / WHAT WE BELIEVE",
+    beliefs: [
+      "技术应该让复杂变得简单，而不是让简单变得复杂。",
+      "AI 应该帮助人，而不是制造更多噪音。",
+      "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统。<br/><em>清晰交给团队。</em></>,
@@ -127,9 +140,16 @@ const copy = {
     useTitle: "One platform for complex environments.",
     useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
-    brandEyebrow: "BRAND / MISSION · VISION",
+    brandEyebrow: "BRAND / STORY",
     brandTitle: <>Why we build this.</>,
-    brandDesc: <>These four lines are not packaging — they decide what we build first:<br/>make the system legible, let AI join the judgement, and only then automate.</>,
+    brandDesc: "One operations engineer's twelve years — and an idea about the next generation of operations.",
+    storyLead: "From desktop support to development to SRE, twelve years have walked through nearly every stage of IT operations. I've seen too many 3am alerts, dashboards scattered across platforms, repetitive tasks, and teams forever racing against complexity.",
+    storyChapters: [
+      { num: "01", kicker: "THE START", title: "Twelve years on the front line", body: "From fixing PCs and networks, to development, to SRE. Twelve years that walked through nearly every stage of IT operations." },
+      { num: "02", kicker: "THE QUESTION", title: "What comes next for operations?", body: "More monitoring, yet root cause stays elusive; more alerts, yet we drown in noise. AI shouldn't just bolt a chat window onto a platform — it should enter the core of operations." },
+      { num: "03", kicker: "THE NAME", title: "Why \"Zebra\"", body: "Born in 1990, the year of the horse. The horse stands for strength and momentum; the zebra expresses something fuller — black and white, sharply divided yet naturally fused. Order within complexity, clarity within noise." }
+    ],
+    storyQuote: "Complex systems need clear order. Massive information needs accurate judgement. Automated execution needs explicit boundaries.",
     brandMissionLabel: "MISSION",
     brandMission: "Make AI the next generation of operational productivity.",
     brandVisionLabel: "VISION",
@@ -142,6 +162,12 @@ const copy = {
       ["Intelligence", "智能", "Let AI take part in real operational decisions"],
       ["Reliability", "可靠", "Every analysis and action must be trustworthy"],
       ["Efficiency", "高效", "Remove repetitive work, raise operational productivity"]
+    ],
+    beliefsTitle: "WHAT WE BELIEVE",
+    beliefs: [
+      "Technology should make the complex simple — not the simple complex.",
+      "AI should help people, not add more noise.",
+      "Good operations means a system that stays clear, stable and controllable."
     ],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity.<br/><em>Give teams clarity.</em></>,
@@ -357,6 +383,18 @@ function App() {
             <p>{t.brandDesc}</p>
           </div>
 
+          <p className="story-lead">{t.storyLead}</p>
+          <div className="story-grid">
+            {t.storyChapters.map((c) => (
+              <article className="story-card" key={c.num}>
+                <div className="story-top"><span className="story-num">{c.num}</span><span className="story-kicker">{c.kicker}</span></div>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </article>
+            ))}
+          </div>
+          <blockquote className="story-quote">{t.storyQuote}</blockquote>
+
           <div className="brand-grid">
             <div className="brand-statement">
               <div className="brand-k">{t.brandMissionLabel}</div>
@@ -380,6 +418,15 @@ function App() {
                   <span className="value-zh">{zh}</span>
                   <p>{desc}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="beliefs">
+            <div className="brand-k">{t.beliefsTitle}</div>
+            <div className="beliefs-grid">
+              {t.beliefs.map((b, i) => (
+                <div className="belief" key={i}><span className="belief-num">0{i + 1}</span><p>{b}</p></div>
               ))}
             </div>
           </div>
