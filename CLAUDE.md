@@ -58,7 +58,7 @@ Responsive breakpoints are hard-coded at `max-width: 900px`, `700px`, and `380px
 
 Non-negotiable brand rules: never place the metallic wordmark on pure black (`#08090B`) — contrast fails, use the reversed white version; never stretch, rotate, skew, or recolor a lockup; keep clear space of at least 0.25× the logo height. `.zebra-mark` is a plain `<img>` now, so size it by `width` with `height:auto` to preserve the aspect ratio.
 
-The files in `logo/svg/` are PNG artwork embedded in SVG containers, **not** path-level vectors — they do not scale losslessly, so don't reach for them expecting crisp vector output. The original PNGs are 1593×751 with large empty margins (actual artwork ≈ 1489×270); re-derive any new web asset by cropping to the alpha bounding box, as the `public/brand/` files were. The favicons in `public/` (`favicon.ico`, `favicon.svg`, `favicon-32/256.png`, `apple-touch-icon.png`) are generated from the white `symbol-on-dark.png` on a safety-orange `#f97316` rounded plate with a dark (`#0a0a0a`) Z — the browser tab uses the brand's accent color (orange plate + dark Z).
+The files in `logo/svg/` are PNG artwork embedded in SVG containers, **not** path-level vectors — they do not scale losslessly, so don't reach for them expecting crisp vector output. The original PNGs are 1593×751 with large empty margins (actual artwork ≈ 1489×270); re-derive any new web asset by cropping to the alpha bounding box, as the `public/brand/` files were. The favicons in `public/` (`favicon.ico`, `favicon.svg`, `favicon-32/256.png`, `apple-touch-icon.png`) are generated from the white `symbol-on-dark.png` on a safety-orange `#f97316` rounded plate — the browser tab uses the brand's accent color (orange plate + white Z).
 
 ### Real screenshots
 
