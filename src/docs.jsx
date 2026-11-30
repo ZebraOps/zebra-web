@@ -18,7 +18,8 @@ const toc = [
   ["deploy", "11", "部署与入口"],
   ["design", "12", "设计系统"],
   ["repos", "13", "仓库地图"],
-  ["limits", "14", "已知边界"]
+  ["limits", "14", "已知边界"],
+  ["links", "15", "相关文档与参与"]
 ];
 
 /* ---------------- 小组件 ---------------- */
@@ -101,6 +102,7 @@ function Docs() {
         <nav className="doc-head-nav">
           <a href="/">首页</a>
           <a href="/#capabilities">产品能力</a>
+          <a href="/#opensource">开源</a>
           <a href="/#services">专业服务</a>
           <a className="is-active" href="/docs.html">系统文档</a>
           <a href="mailto:iamnumachen@gmail.com">联系团队</a>
@@ -110,7 +112,7 @@ function Docs() {
       <div className="doc-shell">
         <aside className="doc-aside">
           <div className="doc-aside-title">系统文档</div>
-          <div className="doc-aside-meta">v1.0 · 2026-11-20</div>
+          <div className="doc-aside-meta">v1.0 · 2026-11</div>
           <ol className="doc-toc">
             {toc.map(([id, num, label]) => (
               <li key={id} className={active === id ? "is-active" : ""}>
@@ -134,7 +136,7 @@ function Docs() {
               实测数字，以及还没做好的地方。
             </p>
             <div className="doc-hero-meta">
-              <span>14 章</span><span>·</span><span>实测于 2026-11-20</span><span>·</span>
+              <span>15 章</span><span>·</span><span>2026-11</span><span>·</span>
               <span>平台 v1.0</span>
             </div>
           </div>
@@ -154,7 +156,7 @@ function Docs() {
                 ["写操作必须闭环", "dry-run + 审批 + Verify + 回滚声明，缺一项不给模型调用资格", "该工具不进模型的可见列表"]
               ]}
             />
-            <H3>当前规模（2026-11-20 实测）</H3>
+            <H3>当前规模（2026-11 实测）</H3>
             <Table
               head={["指标", "数值", "怎么核的"]}
               rows={[
@@ -530,7 +532,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             />
             <Note title="为什么要独立隔离">
               演示栈用独立 project（<code>zebrademo</code>）、容器名（<code>demo-*</code>）、网络、卷，
-              端口全部绑 <code>127.0.0.1</code>，和开发栈（<code>zebra-*</code>，4120-4126）互不影响。
+              端口全部绑 <code>127.0.0.1</code>，和开发栈（<code>zebra-*</code>，4120-4128）互不影响。
               演示账号是 <code>admin / demo-admin-2026</code>（假值，仅本地）。
             </Note>
           </section>
@@ -545,10 +547,9 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["域名", "指向", "保护"]}
               rows={[
-                ["zebra.zops.org.cn", "本机 18080（nginx：托管前端 dist + 反代 API）", "Cloudflare Access（仅所有者邮箱）"],
-                ["web.zops.org.cn", "本机 5173（官网 ZebraWeb dev server）", "Cloudflare Access（仅所有者邮箱）"],
-                ["jenkins.zops.org.cn", "本机 9080", "Cloudflare Access"],
-                ["rdp.zops.org.cn", "本机 3389（RDP over TCP）", "Cloudflare Access"]
+                ["zebra.zops.org.cn", "本机 18080（nginx：托管前端 dist + 反代 API）", "访问控制（SSO / Access）"],
+                ["web.zops.org.cn", "本机 5173（官网 ZebraWeb dev server）", "访问控制（SSO / Access）"],
+                ["jenkins.zops.org.cn", "本机 9080", "访问控制（SSO / Access）"],
               ]}
             />
             <Note tone="warn" title="生产化要改的三件事">
@@ -561,7 +562,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           <section className="doc-section">
             <H2 id="design" num="12">设计系统</H2>
             <P>
-              界面只有四种颜色，强调靠<strong>反白</strong>而不是换色。这条规则同时约束控制台和官网。
+              基础是黑白灰四色，强调靠<strong>反白</strong>而不是换色。官网在此之上只加一个跳色——<strong>安全橙</strong>，且只落在标点级位置（章节小方块、编号、主按钮、hover），不堆色、不做渐变。控制台沿用同一套黑白灰 token。
             </P>
             <Table
               head={["颜色", "色值", "用在哪"]}
@@ -576,6 +577,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
               head={["规则", "约定"]}
               rows={[
                 ["强调色", "默认跟随明暗（浅底墨 / 深底白）；用户可自定义，但对比度 < 3:1 时交互元素自动退回默认"],
+                ["官网跳色", "安全橙 #f97316，仅用于标点级强调（小方块 / 编号 / 主按钮 / hover）"],
                 ["状态色", "success / warning / danger 低饱和，面积 < 5%，底色一律中性灰"],
                 ["字体", "DM Sans + Noto Sans SC；数字、ID、路径一律等宽（DM Mono）"],
                 ["动效", "只有两种：入场位移淡入、加载呼吸；prefers-reduced-motion 下关闭"],
@@ -623,13 +625,36 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["高可用", "全部单实例，PG 无主从，重启即中断"],
                 ["权限缓存", "网关侧带 TTL 缓存，改权限后最长 TTL 才生效"],
                 ["审计分区", "未分区，量大后需要按时间切分"],
-                ["官网数据", "截图取自演示环境，不是生产数据"]
+                ["官网内容", "营销文案与 AI 示意基于演示环境，非生产数据"]
               ]}
             />
             <Note title="为什么要把这些写出来">
               一个运维平台最容易被高估的地方就是「它能自己修」。上面这些边界决定了它现在能承担什么：
               能承担「有人在环里的加速」，还不能承担「无人值守的自愈」。
             </Note>
+          </section>
+
+          {/* 15 相关文档与参与 */}
+          <section className="doc-section">
+            <H2 id="links" num="15">相关文档与参与</H2>
+            <P>
+              这是对外整理版。完整文档在开源仓库里，按需深入：
+            </P>
+            <Table
+              head={["想了解", "去哪里"]}
+              rows={[
+                ["开源许可证 / 安全 / 贡献 / 商标", "zebra-ops：LICENSE、SECURITY.md、CONTRIBUTING.md、CODE_OF_CONDUCT.md、TRADEMARK.md"],
+                ["部署 / 升级 / 备份恢复 / 排障 / 配置 / 容量", "zebra-ops/docs/operations/"],
+                ["用户手册 / FAQ / 术语表", "zebra-ops/docs/user-guide/、docs/glossary.md"],
+                ["文档总规划（索引 42 项）", "zebra-ops/docs/DOCS-PLAN.md"],
+                ["各服务的数据表 / 配置 / 错误码", "各仓 docs/schema.md、docs/configuration.md、docs/errors.md"],
+                ["源码", "GitHub：github.com/ZebraOps/zebraops"]
+              ]}
+              small
+            />
+            <P>
+              欢迎参与：提 issue、贡献代码、或联系我们做企业落地（咨询 / 定制 / 私有化部署）。
+            </P>
           </section>
 
           <footer className="doc-foot">
