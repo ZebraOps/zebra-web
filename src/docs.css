@@ -1,6 +1,7 @@
 /* 文档页样式：沿用官网的四色与字体，只是版式换成「左目录 + 右正文」 */
 :root {
   --doc-ink: #0a0a0a;
+  --doc-accent: #f97316;
   --doc-white: #ffffff;
   --doc-gray: #777777;
   --doc-panel: #202020;
@@ -49,7 +50,7 @@
 }
 .doc-toc a span { font: 11px var(--doc-mono); color: #a6a6a6; }
 .doc-toc a:hover { color: var(--doc-ink); }
-.doc-toc li.is-active a { color: var(--doc-ink); font-weight: 600; border-left-color: var(--doc-ink); background: linear-gradient(90deg, rgba(10,10,10,.04), transparent 60%); }
+.doc-toc li.is-active a { color: var(--doc-ink); font-weight: 600; border-left-color: var(--doc-accent); background: linear-gradient(90deg, rgba(249,115,22,.08), transparent 60%); }
 .doc-toc li.is-active a span { color: var(--doc-ink); }
 .doc-aside-foot {
   margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--doc-line);
@@ -71,7 +72,7 @@
 .doc-section { padding: 56px 0 8px; border-bottom: 1px solid var(--doc-line); }
 .doc-section:last-of-type { border-bottom: 0; }
 .doc-h2 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 18px; font-size: 26px; letter-spacing: -.01em; scroll-margin-top: 88px; }
-.doc-h2-num { font: 12px var(--doc-mono); color: #b0b0b0; letter-spacing: .06em; }
+.doc-h2-num { font: 12px var(--doc-mono); color: var(--doc-accent); letter-spacing: .06em; }
 .doc-h3 { margin: 34px 0 12px; font-size: 16px; font-weight: 600; }
 .doc-p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.85; color: #333; max-width: 760px; text-wrap: pretty; }
 .doc-p code, .doc-note code, .doc-table code {
