@@ -27,7 +27,7 @@
   font-size: 13px; color: #b4b4b4; text-decoration: none; letter-spacing: .01em;
   padding: 4px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s;
 }
-.doc-head-nav a:hover { color: #fff; }
+.doc-head-nav a:hover { color: var(--doc-accent); }
 .doc-head-nav a.is-active { color: #fff; border-bottom-color: #fff; }
 
 /* 骨架 */
