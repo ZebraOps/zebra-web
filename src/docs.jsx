@@ -134,7 +134,7 @@ function Docs() {
               实测数字，以及还没做好的地方。
             </p>
             <div className="doc-hero-meta">
-              <span>13 章</span><span>·</span><span>实测于 2026-11-20</span><span>·</span>
+              <span>14 章</span><span>·</span><span>实测于 2026-11-20</span><span>·</span>
               <span>平台 v1.0</span>
             </div>
           </div>
@@ -158,9 +158,9 @@ function Docs() {
             <Table
               head={["指标", "数值", "怎么核的"]}
               rows={[
-                ["已登记接口", "257", "zebra_rbac.functions"],
-                ["可调用动作", "241（read 111 / write 94 / destructive 36）", "agent_tool.actions 展开计数"],
-                ["工具", "46（read 15 / write 7 / destructive 24）", "agent_tool"],
+                ["路由 / 暴露", "253 / 237", "contracts/routes_actual.yaml"],
+                ["可调用动作", "237（read 108 / write 93 / destructive 36）", "catalog.yaml 展开计数"],
+                ["工具", "43（read 13 / write 6 / destructive 24）", "catalog.yaml"],
                 ["写操作 / 验证规则", "129 个写操作 / 122 条规则（strong 48 · medium 13 · weak 61）", "gen_verify_all.py --check"],
                 ["知识库语料", "23 篇 / 80 块 / 12,975 字", "chunks 表"],
                 ["管理端页面", "13 个一级菜单 / 62 条路由", "ZebraAdmin/src/router/routes.tsx"]
@@ -214,7 +214,7 @@ ZebraAdmin :4120 ──fetch──▶ ZebraGateway :4121
               └───────────────┴───────┬───────┴──────────────┘
                                       ▼
                               PostgreSQL :15432`}</Code>
-            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（46 工具）
+            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（43 工具）
              ──HTTP + on-behalf-of JWT──▶ Gateway :4121`}</Code>
             <H3>数据分层</H3>
             <Table
@@ -349,9 +349,9 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
             <Table
               head={["当前工具面", "数值"]}
               rows={[
-                ["工具总数", "46"],
-                ["read 工具 / write 工具 / destructive 工具", "15 / 7 / 24"],
-                ["动作总数（read / write / destructive）", "241（111 / 94 / 36）"]
+                ["工具总数", "43"],
+                ["read 工具 / write 工具 / destructive 工具", "13 / 6 / 24"],
+                ["动作总数（read / write / destructive）", "237（108 / 93 / 36）"]
               ]}
               small
             />
@@ -503,10 +503,10 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
           <section className="doc-section">
             <H2 id="demo" num="10">一键演示栈</H2>
             <P>
-              把整套平台装进 11 个容器（10 个常驻 + 1 个一次性种子），一条命令起，不需要模型 key
+              把整套平台装进 12 个常驻容器 + 1 个一次性种子，一条命令起，不需要模型 key
               —— 模型走容器内的桩服务。
             </P>
-            <Code label="起 / 验 / 停">{`cd ZebraDemo
+            <Code label="起 / 验 / 停">{`cd zebra-ops
 bash demo/up.sh          # 构建 + 起栈 + 种数据
 bash demo/verify.sh      # 验收：健康检查、登录、数据、SSE
 docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
@@ -514,12 +514,14 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
               head={["服务", "演示端口", "开发端口"]}
               rows={[
                 ["web（nginx + 前端包）", "8080", "4120"],
-                ["rbac", "5121", "4122"],
-                ["gateway", "5122", "4121"],
+                ["gateway", "5121", "4121"],
+                ["rbac", "5122", "4122"],
                 ["cicd", "5123", "4123"],
                 ["rag", "5124", "4124"],
                 ["agent-api", "5125", "4125"],
                 ["xiaoma", "5126", "4126"],
+                ["alert", "5127", "4127"],
+                ["job", "5128", "4128"],
                 ["stub（桩模型）", "5199", "—"],
                 ["postgres", "55432", "15432"],
                 ["redis", "56379", "6379"]
@@ -588,18 +590,20 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["仓库", "职责", "技术栈"]}
               rows={[
-                ["ZebraAdmin", "管理控制台：业务页 + AI 页 + 小马入口", "React 19 + Vite + antd 5"],
-                ["ZebraGateway", "API 网关：JWT、动态路由、访问日志", "Go / Gin"],
-                ["ZebraRBAC", "权限中心：用户、组、角色、菜单、组织", "FastAPI + PG"],
-                ["ZebraCICD", "发布中心 + 基础设施 + K8s 操作", "Go / Gin"],
-                ["ZebraRAG", "知识库：入库、检索、评测", "FastAPI + pgvector"],
-                ["ZebraAgent", "工具面（MCP）、控制面、小马助手、文档", "Python"],
-                ["ZebraDemo", "一键演示栈：编排、种子、验收", "Docker Compose"],
-                ["ZebraWeb", "对外官网（本页所在仓库）", "React 18 + Vite"]
+                ["zebra-admin", "管理控制台：业务页 + AI 页 + 小马入口", "React 19 + Vite + antd 5"],
+                ["zebra-gateway", "API 网关：JWT、动态路由、访问日志", "Go / Gin"],
+                ["zebra-rbac", "权限中心：用户、组、角色、菜单、组织", "FastAPI + PG"],
+                ["zebra-cicd", "发布中心 + 基础设施 + K8s 操作", "Go / Gin"],
+                ["zebra-rag", "知识库：入库、检索、评测", "FastAPI + pgvector"],
+                ["zebra-agent", "工具面（MCP）、控制面、小马助手、文档", "Python"],
+                ["zebraalert", "告警接入 / 治理 / 路由 / 值班 / 事件聚合", "FastAPI + PG"],
+                ["zebrajob", "调度内核：定时、编排、审批、风险定档", "FastAPI + PG"],
+                ["zebra-ops", "一键演示栈：编排、种子、验收", "Docker Compose"],
+                ["zebraweb", "对外官网（本页所在仓库）", "React 18 + Vite"]
               ]}
             />
             <P>
-              八个仓库、一套数据库。架构与设计说明的原始文档放在 ZebraAgent 的 <code>docs/</code> 下
+              十个仓库、一套数据库。架构与设计说明的原始文档放在 ZebraAgent 的 <code>docs/</code> 下
               （ARCHITECTURE、AI-NATIVE、RAG-ARCHITECTURE、KNOWN-ISSUES 等），这份文档是它们的对外整理版。
               本页代码在 ZebraWeb 仓库。
             </P>

@@ -101,14 +101,6 @@ const copy = {
       ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
     ],
     shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
-    shotsTitle: "这是真实运行的后台界面。",
-    shotsDesc: "下面每一张都是平台实际运行的页面截图，不是设计稿：发布记录、项目与仓库、身份与权限。",
-    shots: [
-      ["发布中心 · 构建任务", "每一次发布都有服务端记录：谁发起、谁审批、验证结果与回滚点。任务可以失败，但不会消失。", "/shots/tasks.jpg", "DEPLOY TASKS"],
-      ["发布中心 · 项目管理", "项目、仓库与开发语言统一登记，应用与发布任务挂在同一个项目下。", "/shots/projects.jpg", "PROJECTS"],
-      ["企业组织 · 用户管理", "用户、部门、角色与权限同源；菜单和按钮的可见性由同一套权限模型决定。", "/shots/users.jpg", "ACCESS CONTROL"]
-    ],
-    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
     shotsTitle: "Real screens from a running system.",
     shotsDesc: "Every image below is a screenshot of the platform actually running — not a design comp: deploy records, projects and repos, identity and access.",
     shots: [
@@ -135,22 +127,6 @@ const copy = {
     useTitle: "One platform for complex environments.",
     useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
-    brandEyebrow: "BRAND / MISSION · VISION",
-    brandTitle: <>我们为什么做这件事。</>,
-    brandDesc: <>这四句话不是包装，是产品取舍的依据：<br/>先让人看得清，再让 AI 参与判断，最后才谈自动化。</>,
-    brandMissionLabel: "MISSION / 使命",
-    brandMission: <>让 AI 成为运维的<br/>下一代生产力。</>,
-    brandVisionLabel: "VISION / 愿景",
-    brandVision: <>让智能运维成为<br/>每一个技术团队的基础能力。</>,
-    brandVPLabel: "VALUE PROPOSITION / 产品价值",
-    brandVP: <>从监控、告警到智能分析与自动化处置，<br/>让复杂运维变得简单、清晰、可控。</>,
-    brandValuesLabel: "VALUES / 价值观",
-    brandValues: [
-      ["Clarity", "清晰", "让复杂系统变得透明、可理解"],
-      ["Intelligence", "智能", "让 AI 真正参与运维决策"],
-      ["Reliability", "可靠", "每一次分析和处置都值得信任"],
-      ["Efficiency", "高效", "减少重复劳动，提升运维生产力"]
-    ],
     brandEyebrow: "BRAND / MISSION · VISION",
     brandTitle: <>Why we build this.</>,
     brandDesc: <>These four lines are not packaging — they decide what we build first:<br/>make the system legible, let AI join the judgement, and only then automate.</>,
@@ -301,7 +277,7 @@ function App() {
             {t.features.map((f,i)=>{const Icon=f[5];return <article className="feature-card" key={f[0]}>
               <div className="feature-top"><span>{f[0]}</span><div className="feature-icon"><Icon size={19} strokeWidth={1.5}/></div></div>
               <h3>{f[1]}</h3><p>{f[2]}</p>
-              <div className="feature-foot"><span>{lang==="zh"?f[3]:f[4]}</span></div>
+              <div className="feature-foot"><span>{f[3]}</span></div>
             </article>})}
           </div>
         </div>
