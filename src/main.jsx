@@ -188,7 +188,9 @@ function ZebraMark() {
 }
 function Logo({ light = false }) {
   return <a className="brand" href="#top" aria-label="ZebraOps home">
-    <img className="brand-logo" src={light ? "/brand/logo-on-dark.png" : "/brand/logo-on-light.png"} alt="ZebraOps"/>
+    {light
+      ? <><span className="brand-mark" aria-hidden="true"/><img className="brand-word" src="/brand/wordmark-on-dark.png" alt="ZebraOps"/></>
+      : <img className="brand-logo" src="/brand/logo-on-light.png" alt="ZebraOps"/>}
   </a>;
 }
 function SectionLabel({ children, light = false }) {
