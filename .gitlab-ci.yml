@@ -1,0 +1,23 @@
+# ZebraWeb CI：构建（Vite 多入口，产出 index.html + docs.html）。
+stages:
+  - verify
+
+# 取代码阶段偶发 DNS 超时（本机走代理访问 gitlab.com），重试两次即可自愈
+default:
+  retry: 2
+
+variables:
+  # 容器里直连 registry.npmjs.org 极慢
+  NPM_CONFIG_REGISTRY: https://registry.npmmirror.com
+
+build:
+  stage: verify
+  image: node:20-alpine
+  cache:
+    key: npm-$CI_COMMIT_REF_SLUG
+    paths:
+      - node_modules/
+  script:
+    - node -v
+    - npm ci
+    - npm run build
