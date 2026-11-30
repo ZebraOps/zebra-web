@@ -27,14 +27,6 @@ const copy = {
       ["05", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", Workflow],
       ["06", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", Network]
     ],
-    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
-    shotsTitle: "这是真实运行的后台界面。",
-    shotsDesc: "下面每一张都是平台实际运行的页面截图，不是设计稿：发布记录、项目与仓库、身份与权限。",
-    shots: [
-      ["发布中心 · 构建任务", "每一次发布都有服务端记录：谁发起、谁审批、验证结果与回滚点。任务可以失败，但不会消失。", "/shots/tasks.jpg", "DEPLOY TASKS"],
-      ["发布中心 · 项目管理", "项目、仓库与开发语言统一登记，应用与发布任务挂在同一个项目下。", "/shots/projects.jpg", "PROJECTS"],
-      ["企业组织 · 用户管理", "用户、部门、角色与权限同源；菜单和按钮的可见性由同一套权限模型决定。", "/shots/users.jpg", "ACCESS CONTROL"]
-    ],
     aiTag: "THE INTELLIGENCE LAYER",
     aiTitle: <>不止于告警。<br/><em>让 AI 参与运维决策。</em></>,
     aiDesc: "ZebraOps 将运维数据、领域知识与智能 Agent 连接起来，形成从感知、理解到执行的智能工作流。AI 不只是回答问题，更帮助团队推进问题解决。",
@@ -131,14 +123,6 @@ const copy = {
       ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", Bot],
       ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", Workflow],
       ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
-    ],
-    shotsEyebrow: "THE PRODUCT, NOT A MOCKUP",
-    shotsTitle: "Real screens from a running system.",
-    shotsDesc: "Every image below is a screenshot of the platform actually running — not a design comp: deploy records, projects and repos, identity and access.",
-    shots: [
-      ["Publishing · Deploy tasks", "Every deploy is recorded server-side: who started it, who approved it, the verification result and the rollback point. Tasks can fail; they never disappear.", "/shots/tasks.jpg", "DEPLOY TASKS"],
-      ["Publishing · Projects", "Projects, repositories and languages registered in one place, with apps and deploys hanging off the same project.", "/shots/projects.jpg", "PROJECTS"],
-      ["Org · Users", "Users, departments, roles and permissions share one source of truth; menu and button visibility follow the same model.", "/shots/users.jpg", "ACCESS CONTROL"]
     ],
     aiTag: "THE INTELLIGENCE LAYER",
     aiTitle: <>Beyond alerting.<br/><em>AI for operational decisions.</em></>,
@@ -345,31 +329,6 @@ function App() {
               <h3>{f[1]}</h3><p>{f[2]}</p>
               <div className="feature-foot"><span>{f[3]}</span></div>
             </article>})}
-          </div>
-        </div>
-      </section>
-
-      <section className="shots section-light" id="screens">
-        <div className="page-width">
-          <div className="section-heading split-heading">
-            <div><SectionLabel>{t.shotsEyebrow}</SectionLabel><h2>{t.shotsTitle}</h2></div>
-            <p>{t.shotsDesc}</p>
-          </div>
-          <div className="shot-list">
-            {t.shots.map(([title, desc, src, tag], i) => (
-              <figure className={`shot ${i === 0 ? "shot-lead" : ""}`} key={src}>
-                <div className="shot-chrome">
-                  <span className="shot-dots"><i/><i/><i/></span>
-                  <span className="shot-url">zebraops.local</span>
-                  <span className="shot-tag">{tag}</span>
-                </div>
-                <img src={src} alt={title} loading="lazy"/>
-                <figcaption>
-                  <div className="shot-caption-top"><span className="shot-num">0{i + 1}</span><h3>{title}</h3></div>
-                  <p>{desc}</p>
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>

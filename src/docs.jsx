@@ -101,7 +101,7 @@ function Docs() {
         <nav className="doc-head-nav">
           <a href="/">首页</a>
           <a href="/#capabilities">产品能力</a>
-          <a href="/#screens">真实界面</a>
+          <a href="/#services">专业服务</a>
           <a className="is-active" href="/docs.html">系统文档</a>
           <a href="mailto:iamnumachen@gmail.com">联系团队</a>
         </nav>
