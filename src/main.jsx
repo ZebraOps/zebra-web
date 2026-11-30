@@ -10,10 +10,10 @@ import "./style.css";
 
 const copy = {
   zh: {
-    nav: ["产品能力", "解决方案", "技术架构", "关于我们", "品牌"], docsNav: "文档",
-    login: "联系团队", heroTag: "AI-NATIVE INTELLIGENT OPERATIONS PLATFORM",
+    nav: ["产品能力", "技术架构", "开源", "服务", "品牌"], docsNav: "文档",
+    login: "联系团队", heroTag: "OPEN SOURCE · AI-NATIVE OPERATIONS",
     heroTitle: <>黑白分明，<br/><em>运维有道。</em></>,
-    heroDesc: "从海量数据中发现信号，从复杂故障中定位根因。让 AI 理解你的系统，并将洞察转化为可靠行动。",
+    heroDesc: "一个面向下一代智能运维的开源项目。开放核心能力，连接技术社区，为企业提供专业的架构咨询、定制开发与私有化部署服务。",
     primary: "探索 ZebraOps", secondary: "了解核心能力",
     metrics: [["统一可观测", "METRICS · LOGS · TRACES"], ["AI 驱动", "INSIGHT · DECISION · ACTION"], ["自动化闭环", "DETECT · DIAGNOSE · RESOLVE"], ["可审计回放", "AUTHORIZE · VERIFY · REPLAY"]],
     capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
@@ -83,23 +83,42 @@ const copy = {
       "AI 应该帮助人，而不是制造更多噪音。",
       "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
+    openSourceEyebrow: "OPEN SOURCE · 开放核心",
+    openSourceTitle: <>开放的是能力，<br/>共建的是生态。</>,
+    openSourceDesc: "ZebraOps 的核心能力全部开源（Apache-2.0）：统一权限、网关、发布、知识库、告警、调度与 AI 工具面。你可以自托管、二次开发、二次分发——我们靠专业服务创造价值，而不是把能力锁进许可证。",
+    openSourceItems: [
+      ["开源核心", "Core / Integration / AI Engine 全部开放，Apache-2.0 许可。"],
+      ["社区共建", "源码仓库、系统文档、一键演示栈，随时上手与贡献。"],
+      ["自主可控", "私有化部署，代码与数据都在你自己的环境里。"]
+    ],
+    openSourceLinks: [["源码仓库", "https://github.com/ZebraOps/zebraops"], ["系统文档", "/docs.html"], ["联系团队", "#contact"]],
+    servicesEyebrow: "PROFESSIONAL SERVICES · 商业服务",
+    servicesTitle: <>需要的不只是代码，<br/>而是把 AI 真正用起来。</>,
+    servicesDesc: "开源给你能力，专业服务帮你落地。基于 12 年一线 SRE 经验，提供从架构评估到私有化交付的端到端支持。",
+    services: [
+      ["技术咨询", "CONSULTING", "SRE 体系建设、架构评估、AI 运维方案设计，按项目或人天。"],
+      ["定制开发", "CUSTOMIZATION", "插件、功能模块、业务系统集成与 AI 能力适配，按需求报价。"],
+      ["私有化部署", "DEPLOYMENT", "环境安装、配置、数据接入、迁移上线，全流程交付。"],
+      ["持续支持", "SUPPORT", "技术支持、版本维护、运维优化，按年订阅。"]
+    ],
+    servicesCta: "预约技术交流",
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统。<br/><em>清晰交给团队。</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
     contact: "预约产品交流", footerLine: "黑白分明，运维有道。",
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "产品", footerResources: "资源", footerAbout: "了解 ZebraOps",
-    footerItems: ["产品能力", "解决方案", "产品界面"],
+    footerItems: ["产品能力", "开源", "专业服务"],
     footerResourceItems: ["系统文档", "技术架构", "品牌规范"],
     footerAboutItems: ["关于我们", "预约交流"],
     footerCopy: "© 2026 ZebraOps. All rights reserved.",
     menu: "菜单"
   },
   en: {
-    nav: ["Capabilities", "Solutions", "Architecture", "About", "Brand"], docsNav: "Docs",
-    login: "Talk to us", heroTag: "AI-NATIVE INTELLIGENT OPERATIONS PLATFORM",
+    nav: ["Capabilities", "Architecture", "Open Source", "Services", "Brand"], docsNav: "Docs",
+    login: "Talk to us", heroTag: "OPEN SOURCE · AI-NATIVE OPERATIONS",
     heroTitle: <>Distinctive Clarity,<br/><em>Masterful Operations.</em></>,
-    heroDesc: "Find the signal in massive data. Trace the cause behind complex incidents. Let AI understand your systems and turn insight into reliable action.",
+    heroDesc: "An open-source project for the next generation of intelligent operations. Open core capabilities, a connected community, and professional architecture consulting, custom development and private deployment for enterprises.",
     primary: "Explore ZebraOps", secondary: "Discover capabilities",
     metrics: [["Unified observability", "METRICS · LOGS · TRACES"], ["AI-driven", "INSIGHT · DECISION · ACTION"], ["Closed-loop automation", "DETECT · DIAGNOSE · RESOLVE"], ["Auditable replay", "AUTHORIZE · VERIFY · REPLAY"]],
     capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
@@ -169,13 +188,32 @@ const copy = {
       "AI should help people, not add more noise.",
       "Good operations means a system that stays clear, stable and controllable."
     ],
+    openSourceEyebrow: "OPEN SOURCE",
+    openSourceTitle: <>Open is the capability.<br/>Shared is the ecosystem.</>,
+    openSourceDesc: "ZebraOps' core is fully open source (Apache-2.0): permissions, gateway, release, knowledge base, alerting, scheduling and the AI tool surface. Self-host, extend, redistribute — we create value through professional services, not by locking capability behind a license.",
+    openSourceItems: [
+      ["Open core", "Core / Integration / AI Engine all open, under Apache-2.0."],
+      ["Community", "Source repo, documentation and a one-command demo — ready to run and contribute."],
+      ["Own it", "Private deployment: your code and data stay in your own environment."]
+    ],
+    openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps/zebraops"], ["Documentation", "/docs.html"], ["Talk to us", "#contact"]],
+    servicesEyebrow: "PROFESSIONAL SERVICES",
+    servicesTitle: <>More than code —<br/>making AI actually work.</>,
+    servicesDesc: "Open source gives you the capability; professional services make it land. Backed by 12 years of hands-on SRE, end to end from architecture assessment to private delivery.",
+    services: [
+      ["Consulting", "CONSULTING", "SRE system build-out, architecture assessment, AI-ops solution design. Per project or per day."],
+      ["Customization", "CUSTOMIZATION", "Plugins, modules, system integration and AI capability adaptation. Quoted per scope."],
+      ["Deployment", "DEPLOYMENT", "Environment setup, configuration, data onboarding, migration and go-live, delivered end to end."],
+      ["Support", "SUPPORT", "Technical support, version maintenance, operations tuning. Annual subscription."]
+    ],
+    servicesCta: "Book a technical call",
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity.<br/><em>Give teams clarity.</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
     contact: "Talk to our team", footerLine: "Distinctive Clarity, Masterful Operations.",
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "Product", footerResources: "Resources", footerAbout: "ZebraOps",
-    footerItems: ["Capabilities", "Solutions", "Product"],
+    footerItems: ["Capabilities", "Open Source", "Services"],
     footerResourceItems: ["Documentation", "Architecture", "Brand"],
     footerAboutItems: ["About", "Talk to us"],
     footerCopy: "© 2026 ZebraOps. All rights reserved.",
@@ -244,7 +282,7 @@ function App() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const navIds = ["capabilities", "solutions", "architecture", "about", "brand"];
+  const navIds = ["capabilities", "architecture", "opensource", "services", "brand"];
   const scrollTo = id => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
   return <div className={lang === "zh" ? "app lang-zh" : "app lang-en"} id="top">
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
@@ -435,6 +473,50 @@ function App() {
         </div>
       </section>
 
+      <section className="opensource dark-section" id="opensource">
+        <div className="page-width os-layout">
+          <div className="os-copy">
+            <SectionLabel light>{t.openSourceEyebrow}</SectionLabel>
+            <h2>{t.openSourceTitle}</h2>
+            <p>{t.openSourceDesc}</p>
+            <div className="os-links">
+              {t.openSourceLinks.map(([label, href]) => (
+                <a className="button button-ghost" key={label} href={href}>{label}<ArrowUpRight size={15}/></a>
+              ))}
+            </div>
+          </div>
+          <div className="os-items">
+            {t.openSourceItems.map(([title, desc], i) => (
+              <div className="os-item" key={title}>
+                <span className="os-num">0{i + 1}</span>
+                <div><h3>{title}</h3><p>{desc}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="services section-light" id="services">
+        <div className="page-width">
+          <div className="section-heading split-heading">
+            <div><SectionLabel>{t.servicesEyebrow}</SectionLabel><h2>{t.servicesTitle}</h2></div>
+            <p>{t.servicesDesc}</p>
+          </div>
+          <div className="services-grid">
+            {t.services.map(([title, kicker, desc], i) => (
+              <article className="service-card" key={title}>
+                <div className="service-top"><span className="service-num">0{i + 1}</span><span className="service-kicker">{kicker}</span></div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
+          <div className="services-cta">
+            <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.servicesCta}<ArrowUpRight size={16}/></a>
+          </div>
+        </div>
+      </section>
+
       <section className="closing dark-section" id="contact">
         <div className="closing-grid"/>
         <div className="page-width closing-inner">
@@ -453,8 +535,8 @@ function App() {
           <div className="footer-brand"><Logo/><p>{t.footerDesc}</p><div className="footer-slogan">{t.footerLine}</div></div>
           <div className="footer-col"><b>{t.footerProduct}</b>
             <a href="#capabilities">{t.footerItems[0]}</a>
-            <a href="#solutions">{t.footerItems[1]}</a>
-            <a href="#screens">{t.footerItems[2]}</a>
+            <a href="#opensource">{t.footerItems[1]}</a>
+            <a href="#services">{t.footerItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerResources}</b>
             <a href="/docs.html">{t.footerResourceItems[0]}</a>
