@@ -206,7 +206,7 @@ const copy = {
 };
 
 function ZebraMark() {
-  return <img className="zebra-mark" src="/brand/symbol-on-dark.png" alt="" aria-hidden="true"/>;
+  return <span className="zebra-mark" aria-hidden="true"/>;
 }
 function Logo({ light = false }) {
   return <a className="brand" href="#top" aria-label="ZebraOps home">
