@@ -168,9 +168,9 @@ function Docs() {
               small
             />
             <Note title="为什么接口数不等于工具数">
-              257 → 46 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
+              253 → 43 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
               list / get_pods / delete / restart 等 10 个动作，参数决定行为；
-              模型看到的是「重启服务」，不是 257 条 URL。
+              模型看到的是「重启服务」，不是 253 条 URL。
             </Note>
           </section>
 
