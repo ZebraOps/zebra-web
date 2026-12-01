@@ -47,7 +47,7 @@ const copy = {
     useDesc: "从基础设施到云原生应用，在一个平台上理解全局运行状态。",
     useCases: [["云原生与 Kubernetes", "掌握集群、工作负载与服务依赖状态。", Cloud], ["基础设施与主机", "统一管理主机、网络、资源与运行状态。", Gauge], ["数据库与中间件", "关联关键组件指标、日志与性能变化。", Database], ["企业业务系统", "将技术异常与业务影响建立关联。", ShieldCheck]],
     brandEyebrow: "BRAND / STORY · 品牌故事",
-    brandTitle: <>我们为什么做这件事。</>,
+    brandTitle: <>我们为什么做这件事</>,
     brandDesc: "一个一线运维人的十二年，以及一个关于下一代运维的想法。",
     storyLead: "从桌面运维起步，走向开发，再到成为一名 SRE。十二年里，我见过太多深夜里突如其来的告警、散落在不同平台的监控、重复执行的日常操作，以及技术越复杂、运维人越被复杂性追着跑的现实。",
     storyChapters: [
@@ -76,7 +76,7 @@ const copy = {
       "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
     openSourceEyebrow: "OPEN SOURCE · 开放核心",
-    openSourceTitle: <>开放的是能力，<br/>共建的是生态。</>,
+    openSourceTitle: <>开放的是能力<br/>共建的是生态</>,
     openSourceDesc: "ZebraOps 的核心能力全部开源（Apache-2.0）：统一权限、网关、发布、知识库、告警、调度与 AI 工具面。你可以自托管、二次开发、二次分发；我们靠专业服务创造价值，而不是把能力锁进许可证。",
     openSourceItems: [
       ["开源核心", "Core / Integration / AI Engine 全部开放，Apache-2.0 许可。"],
@@ -85,7 +85,7 @@ const copy = {
     ],
     openSourceLinks: [["源码仓库", "https://github.com/ZebraOps/zebraops"], ["系统文档", "/docs.html"], ["联系团队", "#contact"]],
     servicesEyebrow: "PROFESSIONAL SERVICES · 商业服务",
-    servicesTitle: <>需要的不只是代码，<br/>而是把 AI 真正用起来。</>,
+    servicesTitle: <>需要的不只是代码<br/>而是把 AI 真正用起来</>,
     servicesDesc: "开源给你能力，专业服务帮你落地。基于 12 年一线 SRE 经验，提供从架构评估到私有化交付的端到端支持。",
     services: [
       ["技术咨询", "CONSULTING", "SRE 体系建设、架构评估、AI 运维方案设计，按项目或人天。"],
@@ -144,7 +144,7 @@ const copy = {
     useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
     brandEyebrow: "BRAND / STORY",
-    brandTitle: <>Why we build this.</>,
+    brandTitle: <>Why we build this</>,
     brandDesc: "One operations engineer's twelve years, and an idea about the next generation of operations.",
     storyLead: "From desktop support to development to SRE, twelve years have walked through nearly every stage of IT operations. I've seen too many 3am alerts, dashboards scattered across platforms, repetitive tasks, and teams forever racing against complexity.",
     storyChapters: [
@@ -173,7 +173,7 @@ const copy = {
       "Good operations means a system that stays clear, stable and controllable."
     ],
     openSourceEyebrow: "OPEN SOURCE",
-    openSourceTitle: <>Open is the capability.<br/>Shared is the ecosystem.</>,
+    openSourceTitle: <>Open is the capability<br/>Shared is the ecosystem</>,
     openSourceDesc: "ZebraOps' core is fully open source (Apache-2.0): permissions, gateway, release, knowledge base, alerting, scheduling and the AI tool surface. Self-host, extend, redistribute. We create value through professional services, not by locking capability behind a license.",
     openSourceItems: [
       ["Open core", "Core / Integration / AI Engine all open, under Apache-2.0."],
