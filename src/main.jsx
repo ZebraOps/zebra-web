@@ -20,8 +20,8 @@ const copy = {
     capabilityTitle: <>看得更清楚，<br/>行动更有依据。</>,
     capabilityDesc: "打通监控、告警、分析与执行，让运维团队从被动响应走向主动治理。",
     features: [
-      ["01", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", "Unified Entry & Audit", "Every request passes one gateway — identity, permission, access logs and replay in one place.", Activity],
-      ["02", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end — every change traces back to a person and a version.", Radar],
+      ["01", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", Activity],
+      ["02", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end. Every change traces back to a person and a version.", Radar],
       ["03", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to find root causes.", BrainCircuit],
       ["04", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", Bot],
       ["05", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", Workflow],
@@ -52,8 +52,8 @@ const copy = {
     storyLead: "从桌面运维起步，走向开发，再到成为一名 SRE。十二年里，我见过太多深夜里突如其来的告警、散落在不同平台的监控、重复执行的日常操作，以及技术越复杂、运维人越被复杂性追着跑的现实。",
     storyChapters: [
       { num: "01", kicker: "起点 / THE START", title: "十二年一线", body: "从处理电脑故障、网络问题起步，转向开发，再成为一名 SRE。十二年的职业生涯，几乎走完了 IT 运维的每个阶段。" },
-      { num: "02", kicker: "问题 / THE QUESTION", title: "运维的下一步是什么？", body: "监控越来越多，却不一定找得到根因；告警越配越多，却依然被海量信息淹没。AI 不该只是给平台加一个聊天窗口——它应该真正进入运维的核心环节。" },
-      { num: "03", kicker: "名字 / THE NAME", title: "为什么叫斑马", body: "1990 年出生，属马。马代表力量与向前；斑马则是更完整的表达——黑与白，界限分明，却又自然融合。这正是运维该有的样子：复杂中见秩序，纷乱中见清晰。" }
+      { num: "02", kicker: "问题 / THE QUESTION", title: "运维的下一步是什么？", body: "监控越来越多，却不一定找得到根因；告警越配越多，却依然被海量信息淹没。AI 不该只是给平台加一个聊天窗口，它应该真正进入运维的核心环节。" },
+      { num: "03", kicker: "名字 / THE NAME", title: "为什么叫斑马", body: "1990 年出生，属马。马代表力量与向前；斑马则是更完整的表达：黑与白，界限分明，却又自然融合。这正是运维该有的样子：复杂中见秩序，纷乱中见清晰。" }
     ],
     storyQuote: "复杂的系统需要清晰的秩序，海量的信息需要准确的判断，自动化的执行需要明确的边界。",
     brandMissionLabel: "MISSION / 使命",
@@ -77,7 +77,7 @@ const copy = {
     ],
     openSourceEyebrow: "OPEN SOURCE · 开放核心",
     openSourceTitle: <>开放的是能力，<br/>共建的是生态。</>,
-    openSourceDesc: "ZebraOps 的核心能力全部开源（Apache-2.0）：统一权限、网关、发布、知识库、告警、调度与 AI 工具面。你可以自托管、二次开发、二次分发——我们靠专业服务创造价值，而不是把能力锁进许可证。",
+    openSourceDesc: "ZebraOps 的核心能力全部开源（Apache-2.0）：统一权限、网关、发布、知识库、告警、调度与 AI 工具面。你可以自托管、二次开发、二次分发；我们靠专业服务创造价值，而不是把能力锁进许可证。",
     openSourceItems: [
       ["开源核心", "Core / Integration / AI Engine 全部开放，Apache-2.0 许可。"],
       ["社区共建", "源码仓库、系统文档、一键演示栈，随时上手与贡献。"],
@@ -115,10 +115,10 @@ const copy = {
     metrics: [["Unified observability", "METRICS · LOGS · TRACES"], ["AI-driven", "INSIGHT · DECISION · ACTION"], ["Closed-loop automation", "DETECT · DIAGNOSE · RESOLVE"], ["Auditable replay", "AUTHORIZE · VERIFY · REPLAY"]],
     capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
     capabilityTitle: <>See the whole picture.<br/>Act with confidence.</>,
-    capabilityDesc: "Connect monitoring, alerting, analysis and execution — moving teams from reactive response to proactive operations.",
+    capabilityDesc: "Connect monitoring, alerting, analysis and execution, moving teams from reactive response to proactive operations.",
     features: [
-      ["01", "Unified Entry & Audit", "Every request passes one gateway — identity, permission, access logs and replay in one place.", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", Activity],
-      ["02", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end — every change traces back to a person and a version.", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", Radar],
+      ["01", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", Activity],
+      ["02", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end. Every change traces back to a person and a version.", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", Radar],
       ["03", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to identify root causes.", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", BrainCircuit],
       ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", Bot],
       ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", Workflow],
@@ -126,7 +126,7 @@ const copy = {
     ],
     aiTag: "THE INTELLIGENCE LAYER",
     aiTitle: <>Beyond alerting.<br/><em>AI for operational decisions.</em></>,
-    aiDesc: "ZebraOps connects operational data, domain knowledge and intelligent agents into a workflow that senses, understands and acts. AI does more than answer questions — it helps move incidents toward resolution.",
+    aiDesc: "ZebraOps connects operational data, domain knowledge and intelligent agents into a workflow that senses, understands and acts. AI does more than answer questions. It helps move incidents toward resolution.",
     aiPoints: ["Understand context, not isolated alerts", "Reason with knowledge bases and historical experience", "Explain recommendations; govern and audit execution"],
     consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
     consoleStatus: "SYSTEM NOMINAL",
@@ -145,12 +145,12 @@ const copy = {
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
     brandEyebrow: "BRAND / STORY",
     brandTitle: <>Why we build this.</>,
-    brandDesc: "One operations engineer's twelve years — and an idea about the next generation of operations.",
+    brandDesc: "One operations engineer's twelve years, and an idea about the next generation of operations.",
     storyLead: "From desktop support to development to SRE, twelve years have walked through nearly every stage of IT operations. I've seen too many 3am alerts, dashboards scattered across platforms, repetitive tasks, and teams forever racing against complexity.",
     storyChapters: [
       { num: "01", kicker: "THE START", title: "Twelve years on the front line", body: "From fixing PCs and networks, to development, to SRE. Twelve years that walked through nearly every stage of IT operations." },
-      { num: "02", kicker: "THE QUESTION", title: "What comes next for operations?", body: "More monitoring, yet root cause stays elusive; more alerts, yet we drown in noise. AI shouldn't just bolt a chat window onto a platform — it should enter the core of operations." },
-      { num: "03", kicker: "THE NAME", title: "Why \"Zebra\"", body: "Born in 1990, the year of the horse. The horse stands for strength and momentum; the zebra expresses something fuller — black and white, sharply divided yet naturally fused. Order within complexity, clarity within noise." }
+      { num: "02", kicker: "THE QUESTION", title: "What comes next for operations?", body: "More monitoring, yet root cause stays elusive; more alerts, yet we drown in noise. AI shouldn't just bolt a chat window onto a platform. It should enter the core of operations." },
+      { num: "03", kicker: "THE NAME", title: "Why \"Zebra\"", body: "Born in 1990, the year of the horse. The horse stands for strength and momentum; the zebra expresses something fuller: black and white, sharply divided yet naturally fused. Order within complexity, clarity within noise." }
     ],
     storyQuote: "Complex systems need clear order. Massive information needs accurate judgement. Automated execution needs explicit boundaries.",
     brandMissionLabel: "MISSION",
@@ -168,21 +168,21 @@ const copy = {
     ],
     beliefsTitle: "WHAT WE BELIEVE",
     beliefs: [
-      "Technology should make the complex simple — not the simple complex.",
+      "Technology should make the complex simple, not the simple complex.",
       "AI should help people, not add more noise.",
       "Good operations means a system that stays clear, stable and controllable."
     ],
     openSourceEyebrow: "OPEN SOURCE",
     openSourceTitle: <>Open is the capability.<br/>Shared is the ecosystem.</>,
-    openSourceDesc: "ZebraOps' core is fully open source (Apache-2.0): permissions, gateway, release, knowledge base, alerting, scheduling and the AI tool surface. Self-host, extend, redistribute — we create value through professional services, not by locking capability behind a license.",
+    openSourceDesc: "ZebraOps' core is fully open source (Apache-2.0): permissions, gateway, release, knowledge base, alerting, scheduling and the AI tool surface. Self-host, extend, redistribute. We create value through professional services, not by locking capability behind a license.",
     openSourceItems: [
       ["Open core", "Core / Integration / AI Engine all open, under Apache-2.0."],
-      ["Community", "Source repo, documentation and a one-command demo — ready to run and contribute."],
+      ["Community", "Source repo, documentation and a one-command demo, ready to run and contribute."],
       ["Own it", "Private deployment: your code and data stay in your own environment."]
     ],
     openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps/zebraops"], ["Documentation", "/docs.html"], ["Talk to us", "#contact"]],
     servicesEyebrow: "PROFESSIONAL SERVICES",
-    servicesTitle: <>More than code —<br/>making AI actually work.</>,
+    servicesTitle: <>More than code<br/>Making AI actually work</>,
     servicesDesc: "Open source gives you the capability; professional services make it land. Backed by 12 years of hands-on SRE, end to end from architecture assessment to private delivery.",
     services: [
       ["Consulting", "CONSULTING", "SRE system build-out, architecture assessment, AI-ops solution design. Per project or per day."],
@@ -267,7 +267,7 @@ function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const navIds = ["capabilities", "architecture", "opensource", "services", "brand"];
-  const scrollTo = id => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+  const scrollTo = id => { const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); setMenuOpen(false); };
   return <div className={lang === "zh" ? "app lang-zh" : "app lang-en"} id="top">
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-wrap">
@@ -298,7 +298,7 @@ function App() {
               <button className="button button-white" onClick={()=>scrollTo("capabilities")}>{t.primary}<ArrowUpRight size={16}/></button>
               <button className="button button-ghost" onClick={()=>scrollTo("architecture")}>{t.secondary}<ArrowDownRight size={16}/></button>
             </div>
-            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span>01 — 04</span></div>
+            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span>01 / 04</span></div>
           </div>
           <div className="hero-visual">
             <div className="visual-glow"/>
@@ -313,19 +313,19 @@ function App() {
           </div>
         </div>
         <div className="hero-bottom page-width">
-          {t.metrics.map((m,i)=><div className="hero-metric" key={m[1]}><span className="metric-num">0{i+1}</span><div><b>{m[0]}</b><small>{m[1]}</small></div><ArrowUpRight size={14}/></div>)}
+          {t.metrics.map((m,i)=><div className="hero-metric" key={m[1]}><div><b>{m[0]}</b><small>{m[1]}</small></div><ArrowUpRight size={14}/></div>)}
         </div>
       </section>
 
       <section className="capabilities section-light" id="capabilities">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><SectionLabel>{t.capabilityEyebrow}</SectionLabel><h2>{t.capabilityTitle}</h2></div>
+            <div><h2>{t.capabilityTitle}</h2></div>
             <p>{t.capabilityDesc}</p>
           </div>
           <div className="feature-grid">
             {t.features.map((f,i)=>{const Icon=f[5];return <article className="feature-card" key={f[0]}>
-              <div className="feature-top"><span>{f[0]}</span><div className="feature-icon"><Icon size={19} strokeWidth={1.5}/></div></div>
+              <div className="feature-top"><div className="feature-icon"><Icon size={19} strokeWidth={1.5}/></div></div>
               <h3>{f[1]}</h3><p>{f[2]}</p>
               <div className="feature-foot"><span>{f[3]}</span></div>
             </article>})}
@@ -336,7 +336,7 @@ function App() {
       <section className="ai-section dark-section" id="about">
         <div className="page-width ai-layout">
           <div className="ai-copy">
-            <SectionLabel light>{t.aiTag}</SectionLabel>
+            
             <h2>{t.aiTitle}</h2><p>{t.aiDesc}</p>
             <ul>{t.aiPoints.map(x=><li key={x}><Check size={15}/>{x}</li>)}</ul>
             <a className="text-link" href="#architecture">{t.secondary}<ArrowUpRight size={15}/></a>
@@ -356,7 +356,7 @@ function App() {
 
       <section className="architecture section-light" id="architecture">
         <div className="page-width">
-          <div className="section-heading architecture-heading"><div><SectionLabel>{t.architectureEyebrow}</SectionLabel><h2>{t.architectureTitle}</h2></div><p>{t.architectureDesc}</p></div>
+          <div className="section-heading architecture-heading"><div><h2>{t.architectureTitle}</h2></div><p>{t.architectureDesc}</p></div>
           <div className="flow-line">
             {t.stages.map((s,i)=>{const Icon=s[4];return <div className="flow-step" key={s[0]}>
               <div className="flow-top"><span>{s[0]}</span><div className="flow-icon"><Icon size={20} strokeWidth={1.5}/></div></div>
@@ -370,15 +370,15 @@ function App() {
 
       <section className="solutions section-gray" id="solutions">
         <div className="page-width">
-          <div className="section-heading solutions-heading"><div><SectionLabel>{t.useEyebrow}</SectionLabel><h2>{t.useTitle}</h2></div><p>{t.useDesc}</p></div>
-          <div className="use-grid">{t.useCases.map((u,i)=>{const Icon=u[2];return <div className="use-card" key={u[0]}><div className="use-number">0{i+1}</div><div className="use-icon"><Icon size={20} strokeWidth={1.5}/></div><h3>{u[0]}</h3><p>{u[1]}</p><ArrowUpRight className="use-arrow" size={16}/></div>})}</div>
+          <div className="section-heading solutions-heading"><div><h2>{t.useTitle}</h2></div><p>{t.useDesc}</p></div>
+          <div className="use-grid">{t.useCases.map((u,i)=>{const Icon=u[2];return <div className="use-card" key={u[0]}><div className="use-icon"><Icon size={20} strokeWidth={1.5}/></div><h3>{u[0]}</h3><p>{u[1]}</p><ArrowUpRight className="use-arrow" size={16}/></div>})}</div>
         </div>
       </section>
 
       <section className="brand section-light" id="brand">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><SectionLabel>{t.brandEyebrow}</SectionLabel><h2>{t.brandTitle}</h2></div>
+            <div><h2>{t.brandTitle}</h2></div>
             <p>{t.brandDesc}</p>
           </div>
 
@@ -412,7 +412,7 @@ function App() {
             <div className="values-grid">
               {t.brandValues.map(([en, zh, desc], i) => (
                 <div className="value" key={en}>
-                  <span className="value-num">0{i + 1}</span>
+                  
                   <h3>{en}</h3>
                   <span className="value-zh">{zh}</span>
                   <p>{desc}</p>
@@ -425,7 +425,7 @@ function App() {
             <div className="brand-k">{t.beliefsTitle}</div>
             <div className="beliefs-grid">
               {t.beliefs.map((b, i) => (
-                <div className="belief" key={i}><span className="belief-num">0{i + 1}</span><p>{b}</p></div>
+                <div className="belief" key={i}><p>{b}</p></div>
               ))}
             </div>
           </div>
@@ -447,7 +447,7 @@ function App() {
           <div className="os-items">
             {t.openSourceItems.map(([title, desc], i) => (
               <div className="os-item" key={title}>
-                <span className="os-num">0{i + 1}</span>
+                
                 <div><h3>{title}</h3><p>{desc}</p></div>
               </div>
             ))}
@@ -464,7 +464,7 @@ function App() {
           <div className="services-grid">
             {t.services.map(([title, kicker, desc], i) => (
               <article className="service-card" key={title}>
-                <div className="service-top"><span className="service-num">0{i + 1}</span><span className="service-kicker">{kicker}</span></div>
+                <div className="service-top"><span className="service-kicker">{kicker}</span></div>
                 <h3>{title}</h3>
                 <p>{desc}</p>
               </article>
@@ -479,7 +479,7 @@ function App() {
       <section className="closing dark-section" id="contact">
         <div className="closing-grid"/>
         <div className="page-width closing-inner">
-          <SectionLabel light>{t.closingTag}</SectionLabel>
+          
           <h2>{t.closingTitle}</h2><p>{t.closingDesc}</p>
           <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
           <a className="closing-mail" href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>

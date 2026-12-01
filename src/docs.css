@@ -105,7 +105,7 @@
 
 /* 提示块 */
 .doc-note {
-  margin: 22px 0; padding: 14px 18px; border-left: 2px solid var(--doc-ink);
+  margin: 22px 0; padding: 14px 18px; border-left: 1px solid var(--doc-ink);
   background: #f6f6f6; font-size: 13.5px; line-height: 1.8; color: #333;
 }
 .doc-note b { display: block; margin-bottom: 5px; font-size: 12px; letter-spacing: .06em; }
