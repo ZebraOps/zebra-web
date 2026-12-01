@@ -659,7 +659,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
 
           <footer className="doc-foot">
             <div>
-              <b>ZebraOps</b> · 黑白分明，运维有道。
+              <b>ZebraOps</b> · 黑白分明 运维有道
             </div>
             <div className="doc-foot-links">
               <a href="/">返回首页</a>
