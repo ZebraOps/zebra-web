@@ -20,7 +20,7 @@ no backend, no data fetching, no client-side router — and lives in its own rep
 | Routing | None — in-page anchors only; the docs page is a second HTML entry |
 | CI | GitLab CI on `node:20-alpine`: `npm ci && npm run build` (npmmirror registry) |
 
-`vite.config.js` declares two Rollup inputs, so a single build produces `dist/index.html` and `dist/docs.html`.
+All three entries share one header component (`src/site-header.jsx`): identical menu items, mobile drawer, language switch and contact CTA. The language choice persists in `localStorage` (`zebra-lang`) and applies to every page; the English docs bundle is loaded on demand. `vite.config.js` declares three Rollup inputs, so a single build produces `dist/index.html`, `dist/docs.html` and `dist/brand.html`. The docs and brand pages are separate HTML entries, not client-side routes.
 
 ## 🚀 Run locally
 
@@ -41,11 +41,11 @@ server (http://127.0.0.1:5180 by default). There are no test or lint scripts.
 
 | Page | Source | Content |
 |---|---|---|
-| Home | `index.html` → `src/main.jsx` | Positioning, capability cards, AI operations console mockup, architecture, use cases, brand story, open source, professional services, contact |
-| System docs | `docs.html` → `src/docs.jsx` | 15 chapters, from architecture and permissions to the demo stack and known limits |
+| Home | `index.html` → `src/main.jsx` | Positioning, capability cards, a "how it works" section (AI console + four stages + environment tags), open source, professional services, contact (~6 screens) |
+| Brand story | `brand.html` → `src/brand.jsx` | Twelve years on the front line, the name, mission / vision / value proposition, values and beliefs |
+| System docs | `docs.html` → `src/docs.jsx` | 15 chapters with a Chinese/English toggle, from architecture and permissions to the demo stack and known limits |
 
-Home sections, by anchor: `#hero`, `#capabilities`, `#about` (AI), `#architecture`
-(collect → understand → decide → act), `#solutions`, `#brand`, `#opensource`, `#services`, `#contact`.
+Home sections, by anchor: `#hero`, `#capabilities`, `#how` (AI console + collect → understand → decide → act + environment tags), `#opensource` (with services at `#services`), `#contact`. The brand story now lives on its own page, `/brand.html`, linked from the top nav.
 
 The docs page covers: overview, architecture and services, identity and permissions, the write-operation loop,
 the AI tool surface, knowledge base and retrieval, alerting and response, release and infrastructure, audit and
@@ -76,8 +76,8 @@ least 0.25× its height. Brand originals and rules live in `logo/`; the site loa
 Motion respects `prefers-reduced-motion`: when a user asks for reduced motion, animations and smooth scrolling
 are turned off.
 
-Copy is not in locale files: all strings live in the `copy.zh` / `copy.en` objects at the top of `src/main.jsx`
-and must be edited in pairs. Several entries are positional array tuples, so reordering an element breaks
+Copy is not in locale files: all strings live in the `copy.zh` / `copy.en` objects in `src/copy.jsx` (shared by the
+home and brand pages) and must be edited in pairs. Several entries are positional array tuples, so reordering an element breaks
 rendering (see `CLAUDE.md`).
 
 ## 🖼️ Assets
@@ -89,7 +89,7 @@ screenshots that the current pages do not reference. `logo/` is the untouched br
 ## 🌐 Deployment
 
 `dist/` is plain static output; any static server, Nginx or CDN can host it. Because navigation is anchor-based
-and there is no client-side router, no history-fallback rule is needed — both HTML entries must simply be
+and there is no client-side router, no history-fallback rule is needed — all three HTML entries must simply be
 reachable. The public instance is `web.zops.org.cn`: Cloudflare Tunnel to port 5173, behind Cloudflare Access.
 
 ## 📌 Known limitations
@@ -107,4 +107,4 @@ Apache License 2.0. See [`LICENSE`](LICENSE); attribution notices are in [`NOTIC
 ## 🔗 Related repositories
 
 The platform is split across repositories in the private `zebra-ops` GitLab group; see [`../zebra-ops`](../zebra-ops)
-for the full map. This repository is the website and system documentation page and holds no business logic.
+for the full map. This repository is the website, the brand story page and the system documentation page and holds no business logic.

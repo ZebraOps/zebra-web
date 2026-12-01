@@ -1,78 +1,52 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import "./docs.css";
+import { SiteHeader } from "./site-header.jsx";
+import { H2, H3, P, Table, Code, Note } from "./doc-ui.jsx";
+import { readLang, saveLang } from "./lang.js";
 
 /* ---------------- 结构：目录 ---------------- */
 const toc = [
-  ["overview", "01", "这是什么"],
-  ["architecture", "02", "架构与服务"],
-  ["access", "03", "身份与权限"],
-  ["write-path", "04", "写操作闭环"],
-  ["tools", "05", "AI 工具面"],
-  ["rag", "06", "知识库与检索"],
-  ["alerting", "07", "告警与响应"],
-  ["cicd", "08", "发布与基础设施"],
-  ["audit", "09", "审计与回放"],
-  ["demo", "10", "一键演示栈"],
-  ["deploy", "11", "部署与入口"],
-  ["design", "12", "设计系统"],
-  ["repos", "13", "仓库地图"],
-  ["limits", "14", "已知边界"],
-  ["links", "15", "相关文档与参与"]
+  ["overview", "01", "这是什么", "What this is"],
+  ["architecture", "02", "架构与服务", "Architecture and services"],
+  ["access", "03", "身份与权限", "Identity and permissions"],
+  ["write-path", "04", "写操作闭环", "The write-operation loop"],
+  ["tools", "05", "AI 工具面", "The AI tool surface"],
+  ["rag", "06", "知识库与检索", "Knowledge base and retrieval"],
+  ["alerting", "07", "告警与响应", "Alerting and response"],
+  ["cicd", "08", "发布与基础设施", "Release and infrastructure"],
+  ["audit", "09", "审计与回放", "Audit and replay"],
+  ["demo", "10", "一键演示栈", "One-command demo stack"],
+  ["deploy", "11", "部署与入口", "Deployment and entry points"],
+  ["design", "12", "设计系统", "Design system"],
+  ["repos", "13", "仓库地图", "Repository map"],
+  ["limits", "14", "已知边界", "Known limits"],
+  ["links", "15", "相关文档与参与", "Related docs and participation"]
 ];
-
-/* ---------------- 小组件 ---------------- */
-function H2({ id, num, children }) {
-  return (
-    <h2 id={id} className="doc-h2">
-      <span className="doc-h2-num">{num}</span>
-      {children}
-    </h2>
-  );
-}
-function H3({ children }) {
-  return <h3 className="doc-h3">{children}</h3>;
-}
-function P({ children }) {
-  return <p className="doc-p">{children}</p>;
-}
-function Table({ head, rows, small }) {
-  return (
-    <div className={`doc-table ${small ? "is-small" : ""}`}>
-      <table>
-        <thead>
-          <tr>{head.map((h) => <th key={h}>{h}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-function Code({ children, label }) {
-  return (
-    <figure className="doc-code">
-      {label && <figcaption>{label}</figcaption>}
-      <pre><code>{children}</code></pre>
-    </figure>
-  );
-}
-function Note({ title, children, tone = "plain" }) {
-  return (
-    <aside className={`doc-note ${tone}`}>
-      {title && <b>{title}</b>}
-      <div>{children}</div>
-    </aside>
-  );
-}
 
 /* ---------------- 页面 ---------------- */
 function Docs() {
   const [active, setActive] = useState("overview");
+  const [lang, setLang] = useState(readLang);
+  const [showTop, setShowTop] = useState(false);
+  const [EnComp, setEnComp] = useState(null);
+  const langRef = useRef(lang);
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = lang === "zh" ? "系统文档 — ZebraOps" : "System Docs — ZebraOps";
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", lang === "zh"
+      ? "ZebraOps 系统文档：架构、权限模型、写操作闭环、AI 工具面、知识库、发布流水线、演示栈与部署。"
+      : "ZebraOps system documentation: architecture, permission model, the write-operation loop, the AI tool surface, knowledge base, release pipelines, demo stack and deployment.");
+    if (langRef.current !== lang) {
+      langRef.current = lang;
+      if (window.scrollY >= 200) {
+        const el = document.getElementById(active);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 82, behavior: "auto" });
+      }
+    }
+  }, [lang]);
 
   useEffect(() => {
     const ids = toc.map((t) => t[0]);
@@ -87,46 +61,65 @@ function Docs() {
       const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
       if (atBottom) cur = ids[ids.length - 1];
       setActive(cur);
+      setShowTop(window.scrollY > 800);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const switchLang = async () => {
+    const next = lang === "zh" ? "en" : "zh";
+    if (next === "en" && !EnComp) {
+      try {
+        const m = await import("./docs-en.jsx");
+        setEnComp(() => m.EnContent);
+      } catch {
+        return;
+      }
+    }
+    saveLang(next);
+    setLang(next);
+  };
+
+  // 首次进入时若上次选择的是英文，直接加载英文包
+  useEffect(() => {
+    if (lang === "en" && !EnComp) {
+      import("./docs-en.jsx")
+        .then((m) => setEnComp(() => m.EnContent))
+        .catch(() => { saveLang("zh"); setLang("zh"); });
+    }
+  }, [lang, EnComp]);
+
+  const toTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
     <div className="docs">
-      <header className="doc-head">
-        <a className="doc-brand" href="/">
-          <img src="/brand/logo-on-dark.png" alt="ZebraOps" />
-        </a>
-        <nav className="doc-head-nav">
-          <a href="/">首页</a>
-          <a href="/#capabilities">产品能力</a>
-          <a href="/#opensource">开源</a>
-          <a href="/#services">服务</a>
-          <a className="is-active" href="/docs.html">系统文档</a>
-          <a href="mailto:iamnumachen@gmail.com">联系团队</a>
-        </nav>
-      </header>
+      <SiteHeader solid active="docs" lang={lang} onToggleLang={switchLang} />
 
       <div className="doc-shell">
         <aside className="doc-aside">
-          <div className="doc-aside-title">系统文档</div>
+          <div className="doc-aside-title">{lang === "zh" ? "系统文档" : "System Docs"}</div>
           <div className="doc-aside-meta">v1.0 · 2026-11</div>
           <ol className="doc-toc">
-            {toc.map(([id, num, label]) => (
+            {toc.map(([id, num, zh, en]) => (
               <li key={id} className={active === id ? "is-active" : ""}>
-                <a href={`#${id}`}><span>{num}</span>{label}</a>
+                <a href={`#${id}`}><span>{num}</span>{lang === "zh" ? zh : en}</a>
               </li>
             ))}
           </ol>
           <div className="doc-aside-foot">
-            文档中的数字均为本机实测，
-            <br />核对时间见每节标注。
+            {lang === "zh"
+              ? <>文档中的数字均为本机实测，<br />核对时间见每节标注。</>
+              : <>Numbers were measured on the local stack;<br />see each section for the check date.</>}
           </div>
         </aside>
 
         <main className="doc-main">
+          {lang === "zh" ? <>
           <div className="doc-hero">
             <div className="doc-eyebrow">ZEBRAOPS / SYSTEM DOCUMENTATION</div>
             <h1>把运维做成<em>可授权、可验证、可回放</em>的系统</h1>
@@ -196,6 +189,7 @@ function Docs() {
                 ["ZebraAlert", "4127", "FastAPI", "告警接入 / 归一 / 关联 / 抑制 / 推送 / 预案点火"],
                 ["ZebraJob", "4128", "FastAPI", "定时与编排：条件、验证、人工审批、参数化"],
                 ["PostgreSQL", "15432", "PG 16 + pgvector", "四个业务库 + 全部审计表"],
+                ["Redis", "6379", "Redis", "CICD 异步队列与缓存"],
                 ["Jenkins", "9080", "LTS 自建镜像", "流水线执行"],
                 ["registry", "5000", "registry:2", "镜像仓库"],
                 ["kind 集群", "—", "kind zebra", "K8s 演练环境"]
@@ -226,7 +220,7 @@ ZebraAdmin :4120 ──fetch──▶ ZebraGateway :4121
                 ["zebra_gateway", "动态路由表、白名单"],
                 ["zebra_cicd", "仓库、应用、环境、模板、部署记录、K8s 集群、机器"],
                 ["zebra_rag", "文档、chunk、embedding（pgvector，1536 维）"],
-                ["zebra_cicd（agent_* 17 张）", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
+                ["zebra_cicd（agent_* 17 张，主要如下）", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
               ]}
             />
             <Note title="审计表为什么和发布表同库">
@@ -562,15 +556,16 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           <section className="doc-section">
             <H2 id="design" num="12">设计系统</H2>
             <P>
-              基础是黑白灰四色，强调靠<strong>反白</strong>而不是换色。官网在此之上只加一个跳色——<strong>安全橙</strong>，且只落在标点级位置（章节小方块、编号、主按钮、hover），不堆色、不做渐变。控制台沿用同一套黑白灰 token。
+              基础是着色的黑白灰，强调靠<strong>反白</strong>而不是换色。官网在此之上只加一个跳色——<strong>安全橙</strong>，且只落在标点级位置（章节小方块、编号、主按钮、hover），不堆色、不做渐变。控制台沿用同一套黑白灰 token。
             </P>
             <Table
               head={["颜色", "色值", "用在哪"]}
               rows={[
-                ["黑", "#0A0A0A", "主视觉、品牌、深色模式底、浅色模式主按钮"],
-                ["白", "#FDFDFB", "内容空间、深色模式强调与主文字"],
-                ["灰", "#777777", "层次、辅助信息、界面细节（深色下同层级提亮到 #999999）"],
-                ["深灰", "#202020", "产品展示、数据面板、卡片"]
+                ["墨", "#141311", "浅色区正文"],
+                ["黑", "#08090B", "主视觉、品牌、深色区背景"],
+                ["白", "#FDFDFB", "浅色区底色、深色区强调与主文字"],
+                ["灰", "#7C7C77", "层次、辅助信息、界面细节（深色下提亮到 #8F8F8A）"],
+                ["深灰", "#151517", "产品展示、数据面板、卡片"]
               ]}
             />
             <Table
@@ -598,16 +593,16 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["zebra-cicd", "发布中心 + 基础设施 + K8s 操作", "Go / Gin"],
                 ["zebra-rag", "知识库：入库、检索、评测", "FastAPI + pgvector"],
                 ["zebra-agent", "工具面（MCP）、控制面、小马助手、文档", "Python"],
-                ["zebraalert", "告警接入 / 治理 / 路由 / 值班 / 事件聚合", "FastAPI + PG"],
-                ["zebrajob", "调度内核：定时、编排、审批、风险定档", "FastAPI + PG"],
+                ["zebra-alert", "告警接入 / 治理 / 路由 / 值班 / 事件聚合", "FastAPI + PG"],
+                ["zebra-job", "调度内核：定时、编排、审批、风险定档", "FastAPI + PG"],
                 ["zebra-ops", "一键演示栈：编排、种子、验收", "Docker Compose"],
-                ["zebraweb", "对外官网（本页所在仓库）", "React 18 + Vite"]
+                ["zebra-web", "对外官网（本页所在仓库）", "React 18 + Vite"]
               ]}
             />
             <P>
               十个仓库、一套数据库。架构与设计说明的原始文档放在 ZebraAgent 的 <code>docs/</code> 下
               （ARCHITECTURE、AI-NATIVE、RAG-ARCHITECTURE、KNOWN-ISSUES 等），这份文档是它们的对外整理版。
-              本页代码在 ZebraWeb 仓库。
+              本页代码在 zebra-web 仓库。
             </P>
           </section>
 
@@ -648,7 +643,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["用户手册 / FAQ / 术语表", "zebra-ops/docs/user-guide/、docs/glossary.md"],
                 ["文档总规划（索引 42 项）", "zebra-ops/docs/DOCS-PLAN.md"],
                 ["各服务的数据表 / 配置 / 错误码", "各仓 docs/schema.md、docs/configuration.md、docs/errors.md"],
-                ["源码", "GitHub：github.com/ZebraOps/zebraops"]
+                ["源码", "GitLab：gitlab.com/zebra-ops（需访问权限）"]
               ]}
               small
             />
@@ -666,8 +661,10 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
               <a href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
             </div>
           </footer>
+          </> : EnComp ? <EnComp /> : <p className="doc-p">Loading…</p>}
         </main>
       </div>
+      <button className={`doc-top ${showTop ? "is-visible" : ""}`} onClick={toTop} aria-label={lang === "zh" ? "回到顶部" : "Back to top"}>↑</button>
     </div>
   );
 }
