@@ -38,3 +38,4 @@ section.brand{display:block;padding:118px 0 126px;background:var(--surface);bord
 :root{--ink:#141311;--muted:#7c7c77;--muted-2:#6b6b66;--dim:#adada8;--dim-2:#8f8f8a;--surface:#fdfdfb;--surface-2:#f7f6f3;--night:#08090b;--night-2:#151517;--line:rgba(20,19,17,.08);--hair-light:rgba(20,19,17,.10);--hair-light-soft:rgba(20,19,17,.07);--hair-dark:rgba(255,255,255,.14);--hair-dark-soft:rgba(255,255,255,.09)}
 .hero-meta-num{color:var(--accent)}
 .visual-bottom .v-active{color:var(--accent)}
+@media (min-width:1100px){.architecture-heading h2{white-space:nowrap;max-width:none}}
