@@ -2,8 +2,9 @@
 
 [English](./README.en.md) | 中文
 
-ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单页、双语、黑白灰四色。
-独立仓库：`gitlab.com/zebra-ops/zebraweb`，不属于 `ZebraAgent` / `ZebraDemo`。
+ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，单页、双语，
+着色黑白灰为基底、**安全橙**作强调色。独立仓库：`gitlab.com/zebra-ops/zebra-web`
+（私有 GitLab `zebra-ops` 组），只有静态前端，不含业务逻辑。
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
@@ -11,14 +12,14 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单�
 
 | 页面 | 内容 |
 |---|---|
-| 首页 `main.jsx` | 定位（AI-Native Intelligent Operations Platform）、能力卡、品牌区、真实界面截图 |
-| 系统文档 `docs.html` + `src/docs.jsx` | 架构、服务清单、口径数字（129 写操作 / 122 验证规则 / 7 不可验证）、接入方式 |
-| 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-v3.md` |
+| 首页 `index.html` → `src/main.jsx` | 品牌主张、能力卡、AI 运维控制台示意、技术架构、适用场景、品牌故事、开源、专业服务、联系 |
+| 系统文档 `docs.html` → `src/docs.jsx` | 15 章：架构与服务、身份与权限、写操作闭环、AI 工具面、知识库、告警、发布、审计回放、演示栈、部署、设计系统、仓库地图与已知边界 |
+| 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-legacy.md` |
 
 公网：`web.zops.org.cn`（Cloudflare Tunnel → 5173，前置 Cloudflare Access）。
-全站黑白灰：黑 `#0A0A0A` / 白 `#FFFFFF` / 灰 `#777777` / 深灰 `#202020`。
 
-
+`vite.config.js` 配了两个 Rollup 入口，一次构建同时产出 `dist/index.html` 与 `dist/docs.html`；
+文档页是独立 HTML 入口，不是 SPA 路由。
 
 ## 🚀 快速开始
 
@@ -26,54 +27,53 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18 + Vite 6，单�
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173（绑定 0.0.0.0）
 npm run build      # 产出 dist/
 npm run preview    # 预览构建产物 http://localhost:4173
 ```
 
-## 🎨 品牌与视觉
+- 开发 / 预览都绑定 `0.0.0.0`；`server.allowedHosts` 放行 `*.zops.org.cn` 与 `*.trycloudflare.com`，便于经隧道访问。
+- Windows 下可用 `serve-local.cmd` 以 Python 静态服务器托起 `dist/`（默认 http://127.0.0.1:5180）。
+- 仓库没有测试 / lint 脚本。CI（`.gitlab-ci.yml`）在 `node:20-alpine` 上跑 `npm ci && npm run build`，用 npmmirror 源加速。
 
-| 颜色 | 色值 | 用途 |
+## 🎨 设计系统
+
+以着色黑白灰为基底，**安全橙 `#F97316`** 只作强调：AI 标识、指标箭头、文档页当前章节、favicon。
+颜色通过 `:root` 上的 CSS 自定义属性统一管理；边框用半透明发丝线而非实心灰。
+字体为 DM Sans / DM Mono / Noto Sans SC。
+
+| Token | 色值 | 用途 |
 | --- | --- | --- |
-| 黑 | `#0A0A0A` | 主视觉、品牌力量、科技感 |
-| 白 | `#FFFFFF` | 内容空间、清晰、极简 |
-| 灰 | `#777777` | 层次、辅助信息、界面细节 |
-| 深灰 | `#202020` | 产品展示、数据面板、卡片 |
+| `--ink` | `#141311` | 正文、浅色区文字 |
+| `--surface` | `#FDFDFB` | 浅色区底色（着色白，不用纯白） |
+| `--night` | `#08090B` | 深色区背景（品牌近黑） |
+| `--muted` | `#7C7C77` | 次级文字、层次 |
+| `--accent` | `#F97316` | 安全橙强调色 |
 
 品牌资产原始文件在 `logo/`（含 `logo/README-品牌规范.md`），页面实际使用 `public/brand/` 下的裁切版：
 深色底用 `logo-on-dark.png`（反白），浅色底用 `logo-on-light.png`（金属黑），小尺寸用 `symbol-on-dark.png`。
-金属版**不能**放在近黑底上（对比度不够），必须换反白版。
+金属版**不能**放在近黑底上（对比度不够），必须换反白版。favicon 为安全橙圆角底 + 白色 Z。
+
+动效遵循 `prefers-reduced-motion`：用户开启「减少动态」时，动画与平滑滚动自动关闭。
 
 ## 🧩 页面结构
+
+首页锚点：
 
 | 区块 | 内容 | 锚点 |
 | --- | --- | --- |
 | Hero | 品牌主张 + 同心圆能力图 + 4 个定位指标 | `#hero` |
-| 产品能力 | 6 项能力卡片（可观测 / 告警 / 根因 / 助手 / 自动化 / 拓扑） | `#capabilities` |
-| 真实界面 | 3 张**真实后台截图**（发布任务、项目、用户权限） | `#screens` |
-| AI 能力 | 深色区 + AI 控制台示意 | `#about` |
+| 产品能力 | 6 项能力卡片（统一入口与审计 / 发布治理 / AI 根因 / 智能助手 / 自动化 / 资产拓扑） | `#capabilities` |
+| AI 能力 | 深色区 + AI 运维控制台示意（标注「示意界面 · 非实时数据」） | `#about` |
 | 技术架构 | COLLECT → UNDERSTAND → DECIDE → ACT | `#architecture` |
-| 解决方案 | 4 类环境 | `#solutions` |
-| 联系 | 邮件入口 | `#contact` |
+| 适用场景 | 4 类环境 | `#solutions` |
+| 品牌故事 | 十二年一线、命名由来、使命 / 愿景 / 价值观 | `#brand` |
+| 开源 | 开放核心能力与 Apache-2.0 许可 | `#opensource` |
+| 专业服务 | 咨询 / 定制 / 私有化部署 / 持续支持 | `#services` |
+| 联系 | 邮件与预约交流入口 | `#contact` |
 
-另有一页独立文档：`/docs.html`（源码 `src/docs.jsx` + `src/docs.css`），13 章讲清架构、权限模型、
-写操作闭环、AI 工具面、知识库、发布流水线、演示栈、部署与已知边界。它走 Vite 多入口构建，
-不是 SPA 路由 —— 直接 `npm run build` 会同时产出 `dist/index.html` 与 `dist/docs.html`。
-
-## 📸 截图说明（重要）
-
-`public/shots/*.jpg` 是**真实运行中的 ZebraOps 后台截图**，不是设计稿：
-
-| 文件 | 来源页面 | 用途 |
-| --- | --- | --- |
-| `tasks.jpg` | 发布中心 · 构建任务 | 发布留痕、审批与重试 |
-| `projects.jpg` | 发布中心 · 项目管理 | 项目/仓库/语言登记 |
-| `users.jpg` | 企业组织 · 用户管理 | 用户、部门、角色与权限 |
-
-数据取自演示环境（`go-demo` / `java-demo` 等示例项目、`example.com` 邮箱），不含内网地址、Token 或真实业务信息。
-替换截图保持 2400px 宽、约 16:10 比例，直接覆盖同名文件即可。
-
-> 有意**没有**使用「网关日志」页截图：那张图错误率 31.53% 且含内部接口路径，对外容易被误读。
+文档页 `/docs.html` 共 15 章，从架构、权限、写操作闭环，到 AI 工具面、知识库、告警、发布、
+审计回放、演示栈、部署、设计系统、仓库地图与已知边界。
 
 ## ✍️ 文案与联系方式
 
@@ -84,23 +84,28 @@ npm run preview    # 预览构建产物 http://localhost:4173
 ## 📁 目录
 
 ```text
-ZebraWeb/
-├── index.html
-├── vite.config.js          # 接上 @vitejs/plugin-react（Fast Refresh）
+zebra-web/
+├── index.html              # 首页入口
+├── docs.html               # 文档页入口（多入口构建）
+├── vite.config.js          # 双入口 + 0.0.0.0 + 隧道 allowedHosts
+├── serve-local.cmd         # Windows 下用 Python 托管 dist/
 ├── public/
 │   ├── brand/              # 网页用 logo / symbol
-│   ├── shots/              # 真实后台截图
-│   └── favicon*
+│   ├── shots/              # 备用后台截图（当前页面未引用）
+│   └── favicon*            # 安全橙底 + 白 Z
 ├── logo/                   # 品牌资产包（原始文件 + 规范）
 └── src/
-    ├── main.jsx            # 全部 UI + 双语文案
-    └── style.css           # 全局样式（按区块一行一条规则）
+    ├── main.jsx            # 首页全部 UI + 双语文案
+    ├── style.css           # 首页全局样式（按区块一行一条规则）
+    ├── docs.jsx            # 文档页 15 章内容
+    └── docs.css            # 文档页样式
 ```
 
 ## 🌐 部署
 
 `npm run build` 后的 `dist/` 是纯静态文件，任意静态服务器 / Nginx / CDN 均可。
-只有一个入口，页面内用锚点跳转，没有前端路由，因此不需要 history fallback 规则。
+页面内用锚点跳转、没有前端路由，因此不需要 history fallback；两个 HTML 入口都要能直接访问。
+公网实例 `web.zops.org.cn` 走 Cloudflare Tunnel 到 5173，前置 Cloudflare Access。
 
 ## 📄 License
 
@@ -108,4 +113,5 @@ ZebraWeb/
 
 ## 🔗 相关仓库
 
-平台按仓库拆分，托管在私有 GitLab（`zebra-ops` 组），完整清单见 [`../zebra-ops`](../zebra-ops) 的仓库地图。本仓库是官网，不含业务逻辑。
+平台按仓库拆分，托管在私有 GitLab（`zebra-ops` 组），完整清单见 [`../zebra-ops`](../zebra-ops) 的仓库地图。
+本仓库是官网与系统文档页，不含业务逻辑。
