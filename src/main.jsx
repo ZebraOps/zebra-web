@@ -309,7 +309,7 @@ function App() {
               <div className="orbit-node node-a"><Activity size={15}/></div><div className="orbit-node node-b"><Database size={15}/></div><div className="orbit-node node-c"><Network size={15}/></div><div className="orbit-node node-d"><Zap size={15}/></div>
               <div className="orbit-line line-a"/><div className="orbit-line line-b"/>
             </div>
-            <div className="visual-bottom"><span>PERCEIVE</span><span>THINK</span><span>ACT</span><span>VERIFY</span></div>
+            <div className="visual-bottom"><span>PERCEIVE</span><span>THINK</span><span className="v-active">ACT</span><span>VERIFY</span></div>
           </div>
         </div>
         <div className="hero-bottom page-width">
