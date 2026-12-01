@@ -17,7 +17,7 @@ const copy = {
     primary: "探索 ZebraOps", secondary: "了解核心能力",
     metrics: [["统一可观测", "METRICS · LOGS · TRACES"], ["AI 驱动", "INSIGHT · DECISION · ACTION"], ["自动化闭环", "DETECT · DIAGNOSE · RESOLVE"], ["可审计回放", "AUTHORIZE · VERIFY · REPLAY"]],
     capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
-    capabilityTitle: <>看得更清楚，<br/>行动更有依据。</>,
+    capabilityTitle: <>看得更清楚<br/>行动更有依据</>,
     capabilityDesc: "打通监控、告警、分析与执行，让运维团队从被动响应走向主动治理。",
     features: [
       ["01", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", Activity],
@@ -28,7 +28,7 @@ const copy = {
       ["06", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", Network]
     ],
     aiTag: "THE INTELLIGENCE LAYER",
-    aiTitle: <>不止于告警。<br/><em>让 AI 参与运维决策。</em></>,
+    aiTitle: <>不止于告警<br/><em>让 AI 参与运维决策</em></>,
     aiDesc: "ZebraOps 将运维数据、领域知识与智能 Agent 连接起来，形成从感知、理解到执行的智能工作流。AI 不只是回答问题，更帮助团队推进问题解决。",
     aiPoints: ["理解上下文，而非孤立看待告警", "结合知识库与历史经验辅助判断", "建议可解释，执行可控制、可审计"],
     consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
@@ -114,7 +114,7 @@ const copy = {
     primary: "Explore ZebraOps", secondary: "Discover capabilities",
     metrics: [["Unified observability", "METRICS · LOGS · TRACES"], ["AI-driven", "INSIGHT · DECISION · ACTION"], ["Closed-loop automation", "DETECT · DIAGNOSE · RESOLVE"], ["Auditable replay", "AUTHORIZE · VERIFY · REPLAY"]],
     capabilityEyebrow: "ONE PLATFORM. CLEAR OPERATIONS.",
-    capabilityTitle: <>See the whole picture.<br/>Act with confidence.</>,
+    capabilityTitle: <>See the whole picture<br/>Act with confidence</>,
     capabilityDesc: "Connect monitoring, alerting, analysis and execution, moving teams from reactive response to proactive operations.",
     features: [
       ["01", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", Activity],
@@ -125,7 +125,7 @@ const copy = {
       ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
     ],
     aiTag: "THE INTELLIGENCE LAYER",
-    aiTitle: <>Beyond alerting.<br/><em>AI for operational decisions.</em></>,
+    aiTitle: <>Beyond alerting<br/><em>AI for operational decisions</em></>,
     aiDesc: "ZebraOps connects operational data, domain knowledge and intelligent agents into a workflow that senses, understands and acts. AI does more than answer questions. It helps move incidents toward resolution.",
     aiPoints: ["Understand context, not isolated alerts", "Reason with knowledge bases and historical experience", "Explain recommendations; govern and audit execution"],
     consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
