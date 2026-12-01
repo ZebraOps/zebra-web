@@ -298,7 +298,7 @@ function App() {
               <button className="button button-white" onClick={()=>scrollTo("capabilities")}>{t.primary}<ArrowUpRight size={16}/></button>
               <button className="button button-ghost" onClick={()=>scrollTo("architecture")}>{t.secondary}<ArrowDownRight size={16}/></button>
             </div>
-            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span>01 / 04</span></div>
+            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span className="hero-meta-num">01 / 04</span></div>
           </div>
           <div className="hero-visual">
             <div className="visual-glow"/>
