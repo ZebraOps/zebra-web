@@ -28,7 +28,7 @@ const copy = {
       ["06", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", Network]
     ],
     aiTag: "THE INTELLIGENCE LAYER",
-    aiTitle: <>不止于告警<br/><em>让 AI 参与运维决策</em></>,
+    aiTitle: <>不止于告警<br/><em>让 <span className="accent-ai">AI</span> 参与运维决策</em></>,
     aiDesc: "ZebraOps 将运维数据、领域知识与智能 Agent 连接起来，形成从感知、理解到执行的智能工作流。AI 不只是回答问题，更帮助团队推进问题解决。",
     aiPoints: ["理解上下文，而非孤立看待告警", "结合知识库与历史经验辅助判断", "建议可解释，执行可控制、可审计"],
     consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
@@ -57,7 +57,7 @@ const copy = {
     ],
     storyQuote: "复杂的系统需要清晰的秩序，海量的信息需要准确的判断，自动化的执行需要明确的边界。",
     brandMissionLabel: "MISSION / 使命",
-    brandMission: <>让 AI 成为运维的下一代生产力</>,
+    brandMission: <>让 <span className="accent-ai">AI</span> 成为运维的下一代生产力</>,
     brandVisionLabel: "VISION / 愿景",
     brandVision: <>让智能运维成为<br/>每一个技术团队的基础能力。</>,
     brandVPLabel: "VALUE PROPOSITION / 产品价值",
@@ -85,7 +85,7 @@ const copy = {
     ],
     openSourceLinks: [["源码仓库", "https://github.com/ZebraOps/zebraops"], ["系统文档", "/docs.html"], ["联系团队", "#contact"]],
     servicesEyebrow: "PROFESSIONAL SERVICES · 商业服务",
-    servicesTitle: <>需要的不只是代码<br/>而是把 AI 真正用起来</>,
+    servicesTitle: <>需要的不只是代码<br/>而是把 <span className="accent-ai">AI</span> 真正用起来</>,
     servicesDesc: "开源给你能力，专业服务帮你落地。基于 12 年一线 SRE 经验，提供从架构评估到私有化交付的端到端支持。",
     services: [
       ["技术咨询", "CONSULTING", "SRE 体系建设、架构评估、AI 运维方案设计，按项目或人天。"],
@@ -125,7 +125,7 @@ const copy = {
       ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
     ],
     aiTag: "THE INTELLIGENCE LAYER",
-    aiTitle: <>Beyond alerting<br/><em>AI for operational decisions</em></>,
+    aiTitle: <>Beyond alerting<br/><em><span className="accent-ai">AI</span> for operational decisions</em></>,
     aiDesc: "ZebraOps connects operational data, domain knowledge and intelligent agents into a workflow that senses, understands and acts. AI does more than answer questions. It helps move incidents toward resolution.",
     aiPoints: ["Understand context, not isolated alerts", "Reason with knowledge bases and historical experience", "Explain recommendations; govern and audit execution"],
     consoleLabel: "ZEBRAOPS / AI OPERATIONS CONSOLE",
@@ -154,7 +154,7 @@ const copy = {
     ],
     storyQuote: "Complex systems need clear order. Massive information needs accurate judgement. Automated execution needs explicit boundaries.",
     brandMissionLabel: "MISSION",
-    brandMission: "Make AI the next generation of operational productivity",
+    brandMission: <>Make <span className="accent-ai">AI</span> the next generation of operational productivity</>,
     brandVisionLabel: "VISION",
     brandVision: "Make intelligent operations an essential capability for every technology team.",
     brandVPLabel: "VALUE PROPOSITION",
@@ -182,7 +182,7 @@ const copy = {
     ],
     openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps/zebraops"], ["Documentation", "/docs.html"], ["Talk to us", "#contact"]],
     servicesEyebrow: "PROFESSIONAL SERVICES",
-    servicesTitle: <>More than code<br/>Making AI actually work</>,
+    servicesTitle: <>More than code<br/>Making <span className="accent-ai">AI</span> actually work</>,
     servicesDesc: "Open source gives you the capability; professional services make it land. Backed by 12 years of hands-on SRE, end to end from architecture assessment to private delivery.",
     services: [
       ["Consulting", "CONSULTING", "SRE system build-out, architecture assessment, AI-ops solution design. Per project or per day."],
