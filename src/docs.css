@@ -1,9 +1,9 @@
 /* 文档页样式：沿用官网的四色与字体，只是版式换成「左目录 + 右正文」 */
 :root {
-  --doc-ink: #0a0a0a;
+  --doc-ink: var(--ink);
   --doc-accent: #f97316;
-  --doc-white: #ffffff;
-  --doc-gray: #777777;
+  --doc-white: var(--surface);
+  --doc-gray: var(--muted);
   --doc-panel: #202020;
   --doc-line: #e6e6e6;
   --doc-line-strong: #d4d4d4;
@@ -19,16 +19,16 @@
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between;
   gap: 24px; height: 64px; padding: 0 32px;
-  background: var(--doc-ink); border-bottom: 1px solid #1f1f1f;
+  background: var(--doc-ink); border-bottom: 1px solid var(--hair-dark-soft);
 }
 .doc-brand img { height: 20px; width: auto; display: block; }
 .doc-head-nav { display: flex; align-items: center; gap: 26px; }
 .doc-head-nav a {
-  font-size: 13px; color: #b4b4b4; text-decoration: none; letter-spacing: .01em;
+  font-size: 13px; color: var(--dim); text-decoration: none; letter-spacing: .01em;
   padding: 4px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s;
 }
 .doc-head-nav a:hover { color: var(--doc-accent); }
-.doc-head-nav a.is-active { color: #fff; border-bottom-color: #fff; }
+.doc-head-nav a.is-active { color: var(--surface); border-bottom-color: var(--surface); }
 
 /* 骨架 */
 .doc-shell {
@@ -45,10 +45,10 @@
 .doc-toc a {
   display: flex; gap: 10px; align-items: baseline;
   padding: 7px 0 7px 14px; margin-left: -2px;
-  font-size: 13px; color: #5a5a5a; text-decoration: none;
+  font-size: 13px; color: var(--muted-2); text-decoration: none;
   border-left: 2px solid transparent; transition: color .15s, border-color .15s;
 }
-.doc-toc a span { font: 11px var(--doc-mono); color: #a6a6a6; }
+.doc-toc a span { font: 11px var(--doc-mono); color: var(--dim); }
 .doc-toc a:hover { color: var(--doc-ink); }
 .doc-toc li.is-active a { color: var(--doc-ink); font-weight: 600; border-left-color: var(--doc-accent); background: linear-gradient(90deg, rgba(249,115,22,.08), transparent 60%); }
 .doc-toc li.is-active a span { color: var(--doc-ink); }
@@ -66,7 +66,7 @@
   letter-spacing: -.02em; font-weight: 700;
 }
 .doc-hero h1 em { font-style: normal; color: var(--doc-gray); }
-.doc-hero p { margin: 18px 0 0; max-width: 640px; font-size: 15px; line-height: 1.8; color: #4a4a4a; }
+.doc-hero p { margin: 18px 0 0; max-width: 640px; font-size: 15px; line-height: 1.8; color: var(--muted-2); }
 .doc-hero-meta { display: flex; gap: 8px; margin-top: 22px; font: 11px var(--doc-mono); color: var(--doc-gray); letter-spacing: .06em; }
 
 .doc-section { padding: 56px 0 8px; border-bottom: 1px solid var(--doc-line); }
@@ -77,7 +77,7 @@
 .doc-p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.85; color: #333; max-width: 760px; text-wrap: pretty; }
 .doc-p code, .doc-note code, .doc-table code {
   font-family: var(--doc-mono); font-size: 12.5px;
-  background: #f3f3f3; padding: 1px 5px; border-radius: 3px; color: var(--doc-ink);
+  background: var(--surface-2); padding: 1px 5px; border-radius: 3px; color: var(--doc-ink);
 }
 
 /* 表格 */
@@ -86,19 +86,19 @@
 .doc-table th, .doc-table td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--doc-line); }
 .doc-table th {
   font: 10.5px var(--doc-mono); letter-spacing: .1em; text-transform: uppercase;
-  color: #fff; background: var(--doc-ink); font-weight: 400; white-space: nowrap;
+  color: var(--surface); background: var(--doc-ink); font-weight: 400; white-space: nowrap;
 }
 .doc-table tr:last-child td { border-bottom: 0; }
 .doc-table td { color: #333; line-height: 1.65; }
-.doc-table tr:nth-child(even) td { background: #fafafa; }
+.doc-table tr:nth-child(even) td { background: var(--surface-2); }
 .doc-table.is-small { font-size: 12.8px; }
 .doc-table.is-small th, .doc-table.is-small td { padding: 9px 12px; }
 
 /* 代码块 */
 .doc-code { margin: 18px 0 22px; padding: 0; border: 1px solid var(--doc-panel); background: var(--doc-ink); }
 .doc-code figcaption {
-  padding: 8px 16px; border-bottom: 1px solid #242424;
-  font: 10.5px var(--doc-mono); letter-spacing: .12em; color: #9a9a9a; text-transform: uppercase;
+  padding: 8px 16px; border-bottom: 1px solid var(--hair-dark-soft);
+  font: 10.5px var(--doc-mono); letter-spacing: .12em; color: var(--dim); text-transform: uppercase;
 }
 .doc-code pre { margin: 0; padding: 16px 18px; overflow-x: auto; }
 .doc-code code { font-family: var(--doc-mono); font-size: 12.5px; line-height: 1.85; color: #e6e6e6; white-space: pre; }
@@ -106,10 +106,10 @@
 /* 提示块 */
 .doc-note {
   margin: 22px 0; padding: 14px 18px; border-left: 1px solid var(--doc-ink);
-  background: #f6f6f6; font-size: 13.5px; line-height: 1.8; color: #333;
+  background: var(--surface-2); font-size: 13.5px; line-height: 1.8; color: #333;
 }
 .doc-note b { display: block; margin-bottom: 5px; font-size: 12px; letter-spacing: .06em; }
-.doc-note.warn { border-left-color: #0a0a0a; background: #f2f2f2; }
+.doc-note.warn { border-left-color: var(--ink); background: var(--surface-2); }
 
 /* 页脚 */
 .doc-foot {

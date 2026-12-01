@@ -238,7 +238,7 @@ function DashboardMock({ t }) {
           <div className="chart-card"><div className="chart-head"><b>Infrastructure signals</b><small>LIVE TELEMETRY</small></div><div className="chart-legend"><span><i/>CPU</span><span><i/>MEMORY</span><span><i/>LATENCY</span></div>
             <svg viewBox="0 0 520 145" className="chart" role="img" aria-label="Infrastructure signal line chart">
               {[20,55,90,125].map(y=><line key={y} x1="0" x2="520" y1={y} y2={y} stroke="#292929" strokeDasharray="3 5"/>)}
-              <path d="M0 92 C25 86 35 96 55 82 S90 65 112 75 S145 102 165 83 S198 67 218 73 S250 48 275 63 S310 82 330 66 S365 75 385 48 S420 53 440 39 S480 58 520 30" fill="none" stroke="#fff" strokeWidth="2"/>
+              <path d="M0 92 C25 86 35 96 55 82 S90 65 112 75 S145 102 165 83 S198 67 218 73 S250 48 275 63 S310 82 330 66 S365 75 385 48 S420 53 440 39 S480 58 520 30" fill="none" stroke="#fdfdfb" strokeWidth="2"/>
               <path d="M0 110 C35 102 45 113 70 104 S110 92 135 99 S175 111 200 96 S240 88 260 96 S300 83 330 91 S365 88 390 77 S430 84 455 70 S495 78 520 64" fill="none" stroke="#777" strokeWidth="1.5"/>
               <path d="M0 123 C45 120 65 126 90 116 S135 119 160 112 S200 121 225 110 S270 114 295 106 S340 116 365 101 S410 108 435 98 S480 104 520 90" fill="none" stroke="#4a4a4a" strokeWidth="1.5"/>
             </svg>
