@@ -63,3 +63,62 @@ section.brand{display:block;padding:118px 0 126px;background:var(--surface);bord
 .menu-toggle.is-open>span:nth-child(3){top:8px;transform:rotate(-45deg)}
 
 .nav-links a.is-active{color:var(--surface);font-weight:600}
+
+/* ---- 工程档案式首页：真实界面 / 能力索引 / 开发者入口 ---- */
+.hero-shot{margin:0;position:relative;z-index:2;border:1px solid var(--hair-dark);background:var(--night-2);box-shadow:0 30px 90px rgba(0,0,0,.4)}
+.hero-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.hero-shot figcaption{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-top:1px solid var(--hair-dark);font:9px var(--mono);letter-spacing:.6px;color:var(--dim)}
+.hero-shot figcaption span:last-child{color:var(--muted-2)}
+.hero-meta .hero-meta-num{color:var(--dim)}
+
+.cap-head{max-width:780px}
+.cap-head h2{margin:0 0 18px;font-size:clamp(32px,3.8vw,50px);line-height:1.2;letter-spacing:-1.8px;font-weight:600}
+.cap-head p{margin:0;color:var(--muted-2);font-size:13px;line-height:2}
+.cap-index{margin-top:56px;border-top:1px solid var(--hair-light)}
+.cap-row{display:grid;grid-template-columns:56px minmax(0,1fr) 220px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair-light-soft)}
+.cap-num{font:11px var(--mono);letter-spacing:.08em;color:var(--accent)}
+.cap-row-main h3{margin:0 0 8px;font-size:19px;letter-spacing:-.4px}
+.cap-row-main p{margin:0;max-width:640px;font-size:13px;line-height:1.9;color:var(--muted-2)}
+.cap-en{font:10px var(--mono);letter-spacing:.06em;color:var(--dim);text-align:right}
+
+.screens{padding:100px 0 120px;border-top:1px solid var(--hair-light-soft)}
+.screens-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.screens-head h2{margin:0;font-size:clamp(32px,3.8vw,50px);line-height:1.2;letter-spacing:-1.8px;font-weight:600}
+.screens-head p{margin:0;max-width:420px;color:var(--muted-2);font-size:13px;line-height:2}
+.shot-grid{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:52px}
+.ui-shot{margin:0;border:1px solid var(--hair-light);background:var(--surface);overflow:hidden}
+.ui-shot-lead{grid-row:1 / span 2}
+.ui-shot img{display:block;width:100%;height:auto}
+.ui-shot-lead img{height:100%;object-fit:cover;object-position:left top}
+.ui-shot figcaption{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid var(--hair-light-soft)}
+.ui-shot figcaption b{font-size:13px;font-weight:600}
+.ui-shot figcaption span{font-size:11.5px;line-height:1.7;color:var(--muted-2)}
+
+.how-intro .ai-copy{max-width:760px}
+.env-line{font:11px var(--mono);letter-spacing:.06em;color:var(--dim)}
+.how-envs{justify-content:flex-start}
+
+@media(max-width:900px){
+  .screens-head{grid-template-columns:1fr;gap:16px}
+  .shot-grid{grid-template-columns:1fr}
+  .ui-shot-lead{grid-row:auto}
+  .ui-shot-lead img{height:auto}
+  .cap-row{grid-template-columns:48px minmax(0,1fr) 160px;gap:18px}
+}
+@media(max-width:700px){
+  .hero-shot{margin-top:8px}
+  .cap-row{grid-template-columns:32px minmax(0,1fr);gap:14px}
+  .cap-en{display:none}
+  .cap-row-main h3{font-size:16px}
+  .screens{padding:78px 0 90px}
+  .shot-grid{gap:16px;margin-top:36px}
+  .how-intro .ai-copy{max-width:100%}
+}
+
+/* 首屏与 AI 标题：工程档案式字号，避免口号式巨字与断词 */
+.hero h1{font-size:clamp(52px,6.6vw,84px);line-height:1.06;letter-spacing:-2px}
+.how-intro .ai-copy{max-width:900px}
+.how-intro .ai-copy h2{font-size:clamp(30px,3.4vw,46px);line-height:1.2;letter-spacing:-1.4px}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(48px,13vw,60px);letter-spacing:-1.5px;line-height:1.08}
+}

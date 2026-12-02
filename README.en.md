@@ -41,11 +41,11 @@ server (http://127.0.0.1:5180 by default). There are no test or lint scripts.
 
 | Page | Source | Content |
 |---|---|---|
-| Home | `index.html` → `src/main.jsx` | Positioning, capability cards, a "how it works" section (AI console + four stages + environment tags), open source, contact (~5 screens) |
+| Home | `index.html` → `src/main.jsx` | Positioning, a real admin screenshot and measured numbers, a capability index, a real-UI section, how it works, open source, contact (~6 screens) |
 | Brand story | `brand.html` → `src/brand.jsx` | Twelve years on the front line, the name, mission / vision / value proposition, values and beliefs |
 | System docs | `docs.html` → `src/docs.jsx` | 15 chapters with a Chinese/English toggle, from architecture and permissions to the demo stack and known limits |
 
-Home sections, by anchor: `#hero`, `#capabilities`, `#how` (AI console + collect → understand → decide → act + environment tags), `#opensource`, `#contact`. The brand story now lives on its own page, `/brand.html`, linked from the top nav.
+Home sections, by anchor: `#hero` (real screenshot + measured numbers), `#capabilities` (index list), `#screens` (real admin screenshots), `#how` (AI copy + collect → understand → decide → act + environments), `#opensource`, `#contact`. The brand story lives on its own page, `/brand.html`, linked from the top nav.
 
 The docs page covers: overview, architecture and services, identity and permissions, the write-operation loop,
 the AI tool surface, knowledge base and retrieval, alerting and response, release and infrastructure, audit and
@@ -82,9 +82,9 @@ rendering (see `CLAUDE.md`).
 
 ## 🖼️ Assets
 
-`public/brand/` holds the web-sized logo and symbol derivatives; `public/shots/` keeps a set of admin-console
-screenshots that the current pages do not reference. `logo/` is the untouched brand kit, including
-`logo/README-品牌规范.md`.
+`public/brand/` holds the web-sized logo and symbol derivatives; `public/shots/` holds the real admin-console
+screenshots used by the hero and the `#screens` section (`tasks-detail.jpg` is a crop of the task table). `logo/`
+is the untouched brand kit, including `logo/README-品牌规范.md`.
 
 ## 🌐 Deployment
 

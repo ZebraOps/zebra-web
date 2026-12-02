@@ -12,7 +12,7 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，�
 
 | 页面 | 内容 |
 |---|---|
-| 首页 `index.html` → `src/main.jsx` | 品牌主张、能力卡、如何工作（AI 控制台 + 四阶段 + 环境标签）、开源、联系（约 5 屏） |
+| 首页 `index.html` → `src/main.jsx` | 品牌主张 + 真实后台截图 + 实测数据、能力索引、真实界面、如何工作、开源、联系（约 6 屏） |
 | 品牌故事 `brand.html` → `src/brand.jsx` | 十二年一线经历、命名由来、使命 / 愿景 / 价值主张、价值观与信念 |
 | 系统文档 `docs.html` → `src/docs.jsx` | 15 章，支持中英文切换：架构与服务、身份与权限、写操作闭环、AI 工具面、知识库、告警、发布、审计回放、演示栈、部署、设计系统、仓库地图与已知边界 |
 | 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-legacy.md` |
@@ -63,11 +63,12 @@ npm run preview    # 预览构建产物 http://localhost:4173
 
 | 区块 | 内容 | 锚点 |
 | --- | --- | --- |
-| Hero | 品牌主张 + 同心圆能力图 + 4 个定位指标 | `#hero` |
-| 产品能力 | 6 项能力卡片（统一入口与审计 / 发布治理 / AI 根因 / 智能助手 / 自动化 / 资产拓扑） | `#capabilities` |
-| 如何工作 | 深色区：AI 控制台示意 + COLLECT → UNDERSTAND → DECIDE → ACT 四阶段 + 4 类环境标签 | `#how` |
-| 开源 | 开放核心能力与 Apache-2.0 许可 | `#opensource` |
-| 联系 | 邮件与预约交流入口 | `#contact` |
+| Hero | 品牌主张 + 真实后台截图（任务表裁切）+ 4 个实测数字 | `#hero` |
+| 产品能力 | 6 项能力索引（编号列表，非卡片） | `#capabilities` |
+| 真实界面 | 3 张真实后台截图（构建任务 / 项目管理 / 用户权限），非设计稿 | `#screens` |
+| 如何工作 | AI 能力说明 + COLLECT → UNDERSTAND → DECIDE → ACT 四阶段 + 适用环境 | `#how` |
+| 开源 | Apache-2.0、真实项目规模、系统文档与演示栈入口 | `#opensource` |
+| 联系 | 邮件入口 | `#contact` |
 
 品牌故事已独立为 `/brand.html`，顶部导航「品牌故事」直达。
 
@@ -92,7 +93,7 @@ zebra-web/
 ├── serve-local.cmd         # Windows 下用 Python 托管 dist/
 ├── public/
 │   ├── brand/              # 网页用 logo / symbol
-│   ├── shots/              # 备用后台截图（当前页面未引用）
+│   ├── shots/              # 真实后台截图（首页 Hero / 真实界面）；tasks-detail.jpg 为任务表裁切
 │   └── favicon*            # 安全橙底 + 白 Z
 ├── logo/                   # 品牌资产包（原始文件 + 规范）
 └── src/

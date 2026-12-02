@@ -19,7 +19,7 @@ There are no test or lint scripts, and no test framework or linter is installed 
 
 Static marketing site for ZebraOps (an AI-ops product) with three independent HTML entries: home, brand story, and system docs. No backend, no data fetching, no router, no state management library.
 
-- `src/main.jsx` (≈260 lines) — home-page UI: `App` plus local components (`ZebraMark`, `Logo`, `SectionLabel`, `DashboardMock`); renders directly via `createRoot`, no separate `App.jsx`. Home has five sections: `#hero`, `#capabilities`, `#how` (AI console + four-stage flow + environment tags), `#opensource`, `#contact`. `DashboardMock` is defined but never rendered, and most `dash-*` classes have no styles.
+- `src/main.jsx` (≈260 lines) — home-page UI: `App` plus local components (`ZebraMark`, `Logo`, `SectionLabel`, `DashboardMock`); renders directly via `createRoot`, no separate `App.jsx`. Home has six sections: `#hero` (real screenshot + measured numbers), `#capabilities` (index list), `#screens` (real admin screenshots), `#how` (AI copy + four-stage flow + environment line), `#opensource`, `#contact`. `DashboardMock` is defined but never rendered, and most `dash-*` classes have no styles.
 - `src/style.css` — home-page global stylesheet; each section is one long minified rule line. No CSS modules, no Tailwind, no preprocessor. Keep edits in the same compact one-line-per-section format.
 - `docs.html` + `src/docs.jsx` — 独立的系统文档页（15 章，中英双语；英文内容在 `src/docs-en.jsx`，共用小组件在 `src/doc-ui.jsx`），样式在 `src/docs.css`；页头中/EN 切换会同步更新 `<title>` 与 `<html lang>`。
 - `brand.html` + `src/brand.jsx`（样式 `src/brand.css`）— 独立的品牌故事页，复用 `style.css` 的 `section.brand` 版式与 token；顶部导航「品牌故事」直达。
@@ -39,7 +39,7 @@ Two non-obvious conventions:
   - `metrics`: `[title, subtitle]`
 - `copy.en.features` stores its alternative-language text in the opposite slots from `copy.zh.features`, matching the ternary above.
 
-Navigation is one shared component (`src/site-header.jsx`) used by all three entries; it switches between in-page scrolling (home mode) and `/#…` links (subpages), highlights the active page, and owns the mobile drawer. Home anchors are `hero`, `capabilities`, `how`, `opensource`, `contact` — reordering sections requires updating the shared nav.
+Navigation is one shared component (`src/site-header.jsx`) used by all three entries; it switches between in-page scrolling (home mode) and `/#…` links (subpages), highlights the active page, and owns the mobile drawer. Home anchors are `hero`, `capabilities`, `screens`, `how`, `opensource`, `contact` — reordering sections requires updating the shared nav.
 
 ### Design system
 
@@ -62,12 +62,12 @@ Non-negotiable brand rules: never place the metallic wordmark on pure black (`#0
 
 The files in `logo/svg/` are PNG artwork embedded in SVG containers, **not** path-level vectors — they do not scale losslessly, so don't reach for them expecting crisp vector output. The original PNGs are 1593×751 with large empty margins (actual artwork ≈ 1489×270); re-derive any new web asset by cropping to the alpha bounding box, as the `public/brand/` files were. The favicons in `public/` (`favicon.ico`, `favicon.svg`, `favicon-32/256.png`, `apple-touch-icon.png`) are generated from the white `symbol-on-dark.png` on a safety-orange `#f97316` rounded plate — the browser tab uses the brand's accent color (orange plate + white Z).
 
-### Screenshots (currently unreferenced)
+### Real screenshots
 
-`public/shots/{tasks,projects,users}.jpg` are real admin-console screenshots (dev/demo data) kept as a backup set. The current pages do not reference them (the old `#screens` section was removed); if reused, keep them 2400px wide, ~16:10 and clearly labeled as real demo screens. The gateway-log page was deliberately excluded (31.53% error rate, internal API paths).
+`public/shots/{tasks,projects,users}.jpg` are real admin-console screenshots (dev/demo data). The hero uses `tasks-detail.jpg` (a 16:10 crop of the task table); the `#screens` section uses all three full screenshots. Keep them 2400px wide, ~16:10 and clearly labeled as demo data. The gateway-log page was deliberately excluded (31.53% error rate, internal API paths).
 
 ### Demo-only UI
 
-The AI Operations Console section is a static mockup — hardcoded numbers, an inline SVG chart with fabricated curves, and a canned AI response with a fixed 94% confidence. There is no API, telemetry, or agent behind them. If you change them, keep them clearly illustrative; do not present them as live data.
+The old AI Operations Console mockup has been removed from the homepage in favour of real admin screenshots. `DashboardMock` remains defined in `main.jsx` but is not rendered; do not reintroduce fabricated consoles or fake-precise numbers.
 
 The contact target is `iamnumachen@gmail.com` in `main.jsx` (closing CTA + footer). It appears in `copy`-independent JSX, so a global replace is the correct edit.

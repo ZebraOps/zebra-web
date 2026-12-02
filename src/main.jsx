@@ -94,66 +94,63 @@ function App() {
     <main>
       <section className="hero dark-section" id="hero">
         <div className="hero-grid-bg"/>
-        <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
         <div className="hero-content page-width">
           <div className="hero-copy">
             <SectionLabel light>{t.heroTag}</SectionLabel>
             <h1>{t.heroTitle}</h1>
             <p className="hero-desc">{t.heroDesc}</p>
             <div className="hero-buttons">
-              <button className="button button-white" onClick={()=>scrollTo("capabilities")}>{t.primary}<ArrowUpRight size={16}/></button>
-              <button className="button button-ghost" onClick={()=>scrollTo("how")}>{t.secondary}<ArrowDownRight size={16}/></button>
+              <a className="button button-white" href="/docs.html">{t.primary}<ArrowUpRight size={16}/></a>
+              <button className="button button-ghost" onClick={()=>scrollTo("screens")}>{t.secondary}<ArrowDownRight size={16}/></button>
             </div>
-            <div className="hero-meta"><span><i/> INTELLIGENCE, ENGINEERED.</span><span className="hero-meta-num">01 / 04</span></div>
+            <div className="hero-meta"><span><i/> {t.heroMeta}</span><span className="hero-meta-num">{t.heroSource}</span></div>
           </div>
-          <div className="hero-visual">
-            <div className="visual-glow"/>
-            <div className="visual-caption"><span>OPERATIONAL INTELLIGENCE</span><span>FIG. 001</span></div>
-            <div className="visual-core">
-              <div className="core-ring ring-a"/><div className="core-ring ring-b"/><div className="core-ring ring-c"/>
-              <div className="core-center"><ZebraMark/><span>AI</span></div>
-              <div className="orbit-node node-a"><Activity size={15}/></div><div className="orbit-node node-b"><Database size={15}/></div><div className="orbit-node node-c"><Network size={15}/></div><div className="orbit-node node-d"><Zap size={15}/></div>
-              <div className="orbit-line line-a"/><div className="orbit-line line-b"/>
-            </div>
-            <div className="visual-bottom"><span>PERCEIVE</span><span>THINK</span><span className="v-active">ACT</span><span>VERIFY</span></div>
-          </div>
+          <figure className="hero-shot">
+            <img src="/shots/tasks-detail.jpg" alt={t.heroShotAlt}/>
+            <figcaption><span>{t.heroShotCaption}</span><span>DEMO DATA</span></figcaption>
+          </figure>
         </div>
         <div className="hero-bottom page-width">
-          {t.metrics.map((m,i)=><div className="hero-metric" key={m[1]}><div><b>{m[0]}</b><small>{m[1]}</small></div><ArrowUpRight size={14}/></div>)}
+          {t.metrics.map((m)=><div className="hero-metric" key={m[1]}><div><b>{m[0]}</b><small>{m[1]}</small></div></div>)}
         </div>
       </section>
 
       <section className="capabilities section-light" id="capabilities">
         <div className="page-width">
-          <div className="section-heading split-heading">
-            <div><h2>{t.capabilityTitle}</h2></div>
+          <div className="cap-head">
+            <h2>{t.capabilityTitle}</h2>
             <p>{t.capabilityDesc}</p>
           </div>
-          <div className="feature-grid">
-            {t.features.map((f,i)=>{const Icon=f[5];return <article className="feature-card" key={f[0]}>
-              <div className="feature-top"><div className="feature-icon"><Icon size={19} strokeWidth={1.5}/></div></div>
-              <h3>{f[1]}</h3><p>{f[2]}</p>
-              <div className="feature-foot"><span>{f[3]}</span></div>
-            </article>})}
+          <div className="cap-index">
+            {t.features.map((f)=><div className="cap-row" key={f[0]}>
+              <span className="cap-num">{f[0]}</span>
+              <div className="cap-row-main"><h3>{f[1]}</h3><p>{f[2]}</p></div>
+              <span className="cap-en">{f[3]}</span>
+            </div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="screens section-light" id="screens">
+        <div className="page-width">
+          <div className="screens-head">
+            <h2>{t.screensTitle}</h2>
+            <p>{t.screensDesc}</p>
+          </div>
+          <div className="shot-grid">
+            {t.screens.map(([title, desc, src], i)=><figure className={`ui-shot ${i===0?"ui-shot-lead":""}`} key={title}>
+              <img src={src} alt={title}/>
+              <figcaption><b>{title}</b><span>{desc}</span></figcaption>
+            </figure>)}
           </div>
         </div>
       </section>
 
       <section className="how dark-section" id="how">
-        <div className="page-width ai-layout">
+        <div className="page-width how-intro">
           <div className="ai-copy">
             <h2>{t.aiTitle}</h2><p>{t.aiDesc}</p>
             <ul>{t.aiPoints.map(x=><li key={x}><Check size={15}/>{x}</li>)}</ul>
-          </div>
-          <div className="console-wrap">
-            <div className="console-top"><div className="console-title"><span className="console-logo"><ZebraMark/></span><div><b>{t.consoleLabel}</b><small>AGENT SESSION / 000184</small></div></div><span className="console-mockup-note">{t.mockupNote}</span><span className="console-status"><i/>{t.consoleStatus}</span></div>
-            <div className="console-content">
-              <div className="console-user"><span className="prompt-icon"><Terminal size={14}/></span><div><small>YOU ASKED</small><p>{t.consolePrompt}</p></div></div>
-              <div className="console-ai"><div className="ai-avatar"><Sparkles size={16}/></div><div className="ai-response"><small>ZEBRA AI <span>· ANALYSIS COMPLETE</span></small><p>{t.consoleAnswer}</p><div className="response-action"><span><CircleDot size={13}/>{t.consoleAction}</span></div></div></div>
-              <div className="console-confidence"><span>{t.confidence}</span><div className="confidence-bar"><i/></div><b>94%</b></div>
-            </div>
-            <div className="console-bottom"><span><i/>{t.ready}</span><button onClick={()=>scrollTo("contact")}>{t.runbook}<ArrowUpRight size={13}/></button></div>
-            <div className="console-index">AI / 01</div>
           </div>
         </div>
         <div className="page-width how-flow">
@@ -168,7 +165,7 @@ function App() {
             </div>})}
           </div>
           <div className="how-envs">
-            <div className="env-tags">{t.useCases.map((u)=>{const Icon=u[2];return <span className="env-tag" key={u[0]}><Icon size={14} strokeWidth={1.5}/>{u[0]}</span>})}</div>
+            <span className="env-line">{t.useCases.map(u=>u[0]).join("  ·  ")}</span>
           </div>
         </div>
       </section>
@@ -176,7 +173,6 @@ function App() {
       <section className="open-svc section-light" id="opensource">
         <div className="page-width os-layout">
           <div className="os-copy">
-            <SectionLabel>{t.openSourceEyebrow}</SectionLabel>
             <h2>{t.openSourceTitle}</h2>
             <p>{t.openSourceDesc}</p>
             <div className="os-links">
@@ -198,7 +194,6 @@ function App() {
       <section className="closing dark-section" id="contact">
         <div className="closing-grid"/>
         <div className="page-width closing-inner">
-          
           <h2>{t.closingTitle}</h2><p>{t.closingDesc}</p>
           <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
           <a className="closing-mail" href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
@@ -219,7 +214,6 @@ function App() {
           <div className="footer-col"><b>{t.footerResources}</b>
             <a href="/docs.html">{t.footerResourceItems[0]}</a>
             <a href="#how">{t.footerResourceItems[1]}</a>
-            <a href="/logo/README-品牌规范.md">{t.footerResourceItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerAbout}</b>
             <a href="/brand.html">{t.footerAboutItems[0]}</a>
