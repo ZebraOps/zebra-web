@@ -308,7 +308,7 @@ Retrieve: question ─▶ embedding ─▶ vector recall ─▶ threshold filter
         head={["Stage", "Capability", "Boundary"]}
         rows={[
           ["Intake", "Alertmanager / Zabbix / CloudEvents / generic HTTP / field-mapping templates", "Signals only; it does not store metrics or logs"],
-          ["Probing", "http / tcp / promql, configuration-driven with a consecutive-failure/success state machine", "Reports flapping, not every network blip"],
+          ["Probing", "http / tcp / promql, configuration-driven; N consecutive failures to fire, M consecutive successes to recover (defaults N=2, M=1)", "Single blips only change counters; no false alert or premature recovery"],
           ["Governance", "Entity-fingerprint dedupe · silence · flapping suppression · parent alerts suppress children", "Suppression is not discard; suppressed children remain queryable"],
           ["Correlation", "Recent changes (CICD) · topology impact snapshot (agent_api)", "Does not decide root cause; only supplies evidence"],
           ["Delivery", "Tiered routing · P0 escalation · daily digest (P2 + flapping)", "Flapping drops to the digest; recovery is pushed"],
