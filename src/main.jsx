@@ -193,24 +193,6 @@ function App() {
             ))}
           </div>
         </div>
-        <div className="page-width svc-block" id="services">
-          <div className="svc-head">
-            <div><SectionLabel>{t.servicesEyebrow}</SectionLabel><h3>{t.servicesTitle}</h3></div>
-            <p>{t.servicesDesc}</p>
-          </div>
-          <div className="services-grid">
-            {t.services.map(([title, kicker, desc]) => (
-              <article className="service-card" key={title}>
-                <div className="service-top"><span className="service-kicker">{kicker}</span></div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-              </article>
-            ))}
-          </div>
-          <div className="services-cta">
-            <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.servicesCta}<ArrowUpRight size={16}/></a>
-          </div>
-        </div>
       </section>
 
       <section className="closing dark-section" id="contact">
@@ -232,7 +214,7 @@ function App() {
           <div className="footer-col"><b>{t.footerProduct}</b>
             <a href="#capabilities">{t.footerItems[0]}</a>
             <a href="#opensource">{t.footerItems[1]}</a>
-            <a href="#services">{t.footerItems[2]}</a>
+            <a href="#contact">{t.footerItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerResources}</b>
             <a href="/docs.html">{t.footerResourceItems[0]}</a>

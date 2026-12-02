@@ -566,8 +566,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
         small
       />
       <P>
-        Contributions welcome: open an issue, send code, or talk to us about enterprise
-        adoption (consulting / customization / private deployment).
+        Contributions welcome: open an issue, send code, or reach out to the author.
       </P>
     </section>
 

@@ -19,7 +19,7 @@ There are no test or lint scripts, and no test framework or linter is installed 
 
 Static marketing site for ZebraOps (an AI-ops product) with three independent HTML entries: home, brand story, and system docs. No backend, no data fetching, no router, no state management library.
 
-- `src/main.jsx` (≈260 lines) — home-page UI: `App` plus local components (`ZebraMark`, `Logo`, `SectionLabel`, `DashboardMock`); renders directly via `createRoot`, no separate `App.jsx`. Home has five sections: `#hero`, `#capabilities`, `#how` (AI console + four-stage flow + environment tags), `#opensource` (with `#services` inside), `#contact`. `DashboardMock` is defined but never rendered, and most `dash-*` classes have no styles.
+- `src/main.jsx` (≈260 lines) — home-page UI: `App` plus local components (`ZebraMark`, `Logo`, `SectionLabel`, `DashboardMock`); renders directly via `createRoot`, no separate `App.jsx`. Home has five sections: `#hero`, `#capabilities`, `#how` (AI console + four-stage flow + environment tags), `#opensource`, `#contact`. `DashboardMock` is defined but never rendered, and most `dash-*` classes have no styles.
 - `src/style.css` — home-page global stylesheet; each section is one long minified rule line. No CSS modules, no Tailwind, no preprocessor. Keep edits in the same compact one-line-per-section format.
 - `docs.html` + `src/docs.jsx` — 独立的系统文档页（15 章，中英双语；英文内容在 `src/docs-en.jsx`，共用小组件在 `src/doc-ui.jsx`），样式在 `src/docs.css`；页头中/EN 切换会同步更新 `<title>` 与 `<html lang>`。
 - `brand.html` + `src/brand.jsx`（样式 `src/brand.css`）— 独立的品牌故事页，复用 `style.css` 的 `section.brand` 版式与 token；顶部导航「品牌故事」直达。
@@ -39,7 +39,7 @@ Two non-obvious conventions:
   - `metrics`: `[title, subtitle]`
 - `copy.en.features` stores its alternative-language text in the opposite slots from `copy.zh.features`, matching the ternary above.
 
-Navigation is one shared component (`src/site-header.jsx`) used by all three entries; it switches between in-page scrolling (home mode) and `/#…` links (subpages), highlights the active page, and owns the mobile drawer. Home anchors are `hero`, `capabilities`, `how`, `opensource`, `services`, `contact` — reordering sections requires updating the shared nav.
+Navigation is one shared component (`src/site-header.jsx`) used by all three entries; it switches between in-page scrolling (home mode) and `/#…` links (subpages), highlights the active page, and owns the mobile drawer. Home anchors are `hero`, `capabilities`, `how`, `opensource`, `contact` — reordering sections requires updating the shared nav.
 
 ### Design system
 

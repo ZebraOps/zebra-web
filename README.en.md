@@ -41,11 +41,11 @@ server (http://127.0.0.1:5180 by default). There are no test or lint scripts.
 
 | Page | Source | Content |
 |---|---|---|
-| Home | `index.html` → `src/main.jsx` | Positioning, capability cards, a "how it works" section (AI console + four stages + environment tags), open source, professional services, contact (~6 screens) |
+| Home | `index.html` → `src/main.jsx` | Positioning, capability cards, a "how it works" section (AI console + four stages + environment tags), open source, contact (~5 screens) |
 | Brand story | `brand.html` → `src/brand.jsx` | Twelve years on the front line, the name, mission / vision / value proposition, values and beliefs |
 | System docs | `docs.html` → `src/docs.jsx` | 15 chapters with a Chinese/English toggle, from architecture and permissions to the demo stack and known limits |
 
-Home sections, by anchor: `#hero`, `#capabilities`, `#how` (AI console + collect → understand → decide → act + environment tags), `#opensource` (with services at `#services`), `#contact`. The brand story now lives on its own page, `/brand.html`, linked from the top nav.
+Home sections, by anchor: `#hero`, `#capabilities`, `#how` (AI console + collect → understand → decide → act + environment tags), `#opensource`, `#contact`. The brand story now lives on its own page, `/brand.html`, linked from the top nav.
 
 The docs page covers: overview, architecture and services, identity and permissions, the write-operation loop,
 the AI tool surface, knowledge base and retrieval, alerting and response, release and infrastructure, audit and

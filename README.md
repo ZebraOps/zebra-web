@@ -12,7 +12,7 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，�
 
 | 页面 | 内容 |
 |---|---|
-| 首页 `index.html` → `src/main.jsx` | 品牌主张、能力卡、如何工作（AI 控制台 + 四阶段 + 环境标签）、开源、专业服务、联系（约 6 屏） |
+| 首页 `index.html` → `src/main.jsx` | 品牌主张、能力卡、如何工作（AI 控制台 + 四阶段 + 环境标签）、开源、联系（约 5 屏） |
 | 品牌故事 `brand.html` → `src/brand.jsx` | 十二年一线经历、命名由来、使命 / 愿景 / 价值主张、价值观与信念 |
 | 系统文档 `docs.html` → `src/docs.jsx` | 15 章，支持中英文切换：架构与服务、身份与权限、写操作闭环、AI 工具面、知识库、告警、发布、审计回放、演示栈、部署、设计系统、仓库地图与已知边界 |
 | 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-legacy.md` |
@@ -66,7 +66,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 | Hero | 品牌主张 + 同心圆能力图 + 4 个定位指标 | `#hero` |
 | 产品能力 | 6 项能力卡片（统一入口与审计 / 发布治理 / AI 根因 / 智能助手 / 自动化 / 资产拓扑） | `#capabilities` |
 | 如何工作 | 深色区：AI 控制台示意 + COLLECT → UNDERSTAND → DECIDE → ACT 四阶段 + 4 类环境标签 | `#how` |
-| 开源与服务 | 开源核心与 Apache-2.0 许可 + 咨询 / 定制 / 私有化部署 / 持续支持 | `#opensource`（服务在 `#services`） |
+| 开源 | 开放核心能力与 Apache-2.0 许可 | `#opensource` |
 | 联系 | 邮件与预约交流入口 | `#contact` |
 
 品牌故事已独立为 `/brand.html`，顶部导航「品牌故事」直达。
