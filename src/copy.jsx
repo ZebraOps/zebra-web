@@ -6,9 +6,9 @@ import {
 export const copy = {
   zh: {
     nav: ["首页", "产品能力", "如何工作", "开源", "品牌故事"], docsNav: "系统文档",
-    login: "联系", heroTag: "OPEN SOURCE · 个人作品集",
+    login: "联系", heroTag: "OPEN SOURCE · APACHE-2.0",
     heroTitle: <>黑白分明<br/><em>运维有道</em></>,
-    heroDesc: "ZebraOps 是一个开源的智能运维平台，也是我的求职作品集：网关、权限、发布、知识库、告警、调度、智能体 8 个服务，从架构、编码到部署和文档都由我一个人完成。下面的架构、界面和数字，都来自真实运行的环境。",
+    heroDesc: "ZebraOps 是一个开源的智能运维平台：网关、权限、发布、知识库、告警、调度、智能体 8 个服务，从架构、编码到部署和文档都由一个人完成。下面的架构、界面和数字，都来自真实运行的环境。",
     primary: "查看系统文档", secondary: "看真实界面",
     metrics: [["257", "条路由"], ["43", "个 AI 工具"], ["129", "个写操作"], ["122", "条验证规则"]],
     heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "数字取自系统地图与权限库实测",
@@ -73,7 +73,7 @@ export const copy = {
       "AI 应该帮助人，而不是制造更多噪音。",
       "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
-    openSourceTitle: "开源项目 + 求职作品集",
+    openSourceTitle: "Apache-2.0 开源：代码、文档、演示栈",
     openSourceDesc: "核心能力以 Apache-2.0 开放：网关、权限、发布、知识库、告警、调度与智能体。8 个服务、13 个容器的演示栈一条命令起，不需要任何 API key，也不连外网模型。源码在 GitLab（需申请访问），文档与演示栈公开。",
     openSourceItems: [
       ["许可", "Apache-2.0"],
@@ -96,9 +96,9 @@ export const copy = {
   },
   en: {
     nav: ["Home", "Capabilities", "How it works", "Open Source", "Brand Story"], docsNav: "System Docs",
-    login: "Contact", heroTag: "OPEN SOURCE · PORTFOLIO",
+    login: "Contact", heroTag: "OPEN SOURCE · APACHE-2.0",
     heroTitle: <>Distinctive Clarity<br/><em>Masterful Operations</em></>,
-    heroDesc: "ZebraOps is an open-source intelligent operations platform, and my personal engineering portfolio: eight services — gateway, permissions, release, knowledge base, alerting, scheduling, agent — designed, built, deployed and documented end to end by one person. Every architecture detail, screen and number here comes from a running system.",
+    heroDesc: "ZebraOps is an open-source intelligent operations platform: eight services — gateway, permissions, release, knowledge base, alerting, scheduling, agent — designed, built, deployed and documented end to end by one person. Every architecture detail, screen and number here comes from a running system.",
     primary: "Read the docs", secondary: "See the real UI",
     metrics: [["257", "routes"], ["43", "AI tools"], ["129", "write ops"], ["122", "verify rules"]],
     heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "Numbers measured from the system map and permission store",
@@ -163,7 +163,7 @@ export const copy = {
       "AI should help people, not add more noise.",
       "Good operations means a system that stays clear, stable and controllable."
     ],
-    openSourceTitle: "Open source, built as a portfolio",
+    openSourceTitle: "Apache-2.0, with docs and a demo stack",
     openSourceDesc: "The core is open under Apache-2.0: gateway, permissions, release, knowledge base, alerting, scheduling and the agent. The demo stack — 13 containers — starts with one command, needs no API key and never calls an external model. Source lives on GitLab (access on request); docs and the demo are public.",
     openSourceItems: [
       ["License", "Apache-2.0"],
