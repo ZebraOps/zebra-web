@@ -643,7 +643,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["用户手册 / FAQ / 术语表", "zebra-ops/docs/user-guide/、docs/glossary.md"],
                 ["文档总规划（索引 42 项）", "zebra-ops/docs/DOCS-PLAN.md"],
                 ["各服务的数据表 / 配置 / 错误码", "各仓 docs/schema.md、docs/configuration.md、docs/errors.md"],
-                ["源码", "GitLab：gitlab.com/zebra-ops（需访问权限）"]
+                ["源码", "GitHub：github.com/ZebraOps（当前为私有仓，需授权访问）"]
               ]}
               small
             />
