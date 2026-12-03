@@ -45,7 +45,7 @@ export const copy = {
     useDesc: "从基础设施到云原生应用，在一个平台上理解全局运行状态。",
     useCases: [["云原生与 Kubernetes", "掌握集群、工作负载与服务依赖状态。", Cloud], ["基础设施与主机", "统一管理主机、网络、资源与运行状态。", Gauge], ["数据库与中间件", "关联关键组件指标、日志与性能变化。", Database], ["企业业务系统", "将技术异常与业务影响建立关联。", ShieldCheck]],
     brandEyebrow: "BRAND / STORY · 品牌故事",
-    brandTitle: <>我们为什么做这件事</>,
+    brandTitle: <>为什么做这件事</>,
     brandDesc: "一个一线运维人的十二年，以及一个关于下一代运维的想法。",
     storyLead: "从桌面运维起步，走向开发，再到成为一名 SRE。十二年里，我见过太多深夜里突如其来的告警、散落在不同平台的监控、重复执行的日常操作，以及技术越复杂、运维人越被复杂性追着跑的现实。",
     storyChapters: [
@@ -135,7 +135,7 @@ export const copy = {
     useDesc: "Understand the health of your technology stack, from infrastructure to cloud-native applications.",
     useCases: [["Cloud Native & Kubernetes", "See clusters, workloads and service dependencies.", Cloud], ["Infrastructure & Hosts", "Manage hosts, networks, resources and runtime health.", Gauge], ["Databases & Middleware", "Correlate key component metrics, logs and performance.", Database], ["Enterprise Applications", "Connect technical incidents with business impact.", ShieldCheck]],
     brandEyebrow: "BRAND / STORY",
-    brandTitle: <>Why we build this</>,
+    brandTitle: <>Why build this</>,
     brandDesc: "One operations engineer's twelve years, and an idea about the next generation of operations.",
     storyLead: "From desktop support to development to SRE, twelve years have walked through nearly every stage of IT operations. I've seen too many 3am alerts, dashboards scattered across platforms, repetitive tasks, and teams forever racing against complexity.",
     storyChapters: [
