@@ -8,6 +8,22 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，�
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
+<!-- zebra-platform-map: 各仓库同一份，改一处要跟着改其余 9 个 -->
+> **ZebraOps 平台的一个服务。** 官网 <https://web.zops.org.cn> · 系统文档 <https://web.zops.org.cn/docs.html> · 一条命令起全套演示见 [ZebraDemo](https://gitlab.com/zebra-ops/zebraops)
+
+| 服务 | 职责 | 端口 |
+| --- | --- | --- |
+| [ZebraGateway](https://gitlab.com/zebra-ops/zebra-gateway) | 唯一入口：JWT 认证、动态路由、白名单、访问日志 | 4121 |
+| [ZebraRBAC](https://gitlab.com/zebra-ops/zebra-rbac) | 用户 / 部门 / 角色 / 权限点 / 菜单树 | 4122 |
+| [ZebraCICD](https://gitlab.com/zebra-ops/zebra-cicd) | 应用、构建、发布、K8s 集群与主机 | 4123 |
+| [ZebraRAG](https://gitlab.com/zebra-ops/zebra-rag) | 知识库、切片、检索、评测 | 4124 |
+| [ZebraAgent](https://gitlab.com/zebra-ops/zebra-agent) | 智能体、MCP 工具面、小马助手 | 4125 |
+| [ZebraAlert](https://gitlab.com/zebra-ops/zebraalert) | 告警接入、归一、降噪、值班、事件 | 4127 |
+| [ZebraJob](https://gitlab.com/zebra-ops/zebrajob) | 调度内核、多步编排、审批、重试 | 4128 |
+| [ZebraAdmin](https://gitlab.com/zebra-ops/zebra-admin) | 控制台（React，唯一前端） | 4120 |
+| [**ZebraWeb**](https://gitlab.com/zebra-ops/zebraweb) | 官网（静态单页，双语） | 5173 |
+| [ZebraDemo](https://gitlab.com/zebra-ops/zebraops) | 演示栈编排 + 项目总览 | 8080 |
+
 ## 📊 现状
 
 | 页面 | 内容 |
@@ -115,6 +131,13 @@ zebra-web/
 页面内用锚点跳转、没有前端路由，因此不需要 history fallback；三个 HTML 入口都要能直接访问。
 公网实例 `web.zops.org.cn` 走 Cloudflare Tunnel 到 5173，前置 Cloudflare Access。
 
+
+## 🚧 已知限制
+
+- **截图是静态文件**（`public/shots/`），产品改版后要手动重截；没有自动截图流水线。
+- **文档页与各服务 README 是两份文本**，靠人同步：路由数、工具数这类数字改了要两边一起改。
+- 纯静态单页，没有站内搜索索引，文档里检索只能靠浏览器 Ctrl+F。
+- 官网不接任何分析脚本（没有 GA / 埋点），流量只能看 nginx 日志。
 ## 📄 License
 
 [Apache-2.0](./LICENSE)，署名见 [NOTICE](./NOTICE)。
