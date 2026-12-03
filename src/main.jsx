@@ -9,6 +9,7 @@ import {
 import "./style.css";
 
 import { copy } from "./copy.jsx";
+import ArchDiagram from "./arch.jsx";
 import { SiteHeader } from "./site-header.jsx";
 import { readLang, saveLang } from "./lang.js";
 
@@ -105,9 +106,10 @@ function App() {
             </div>
             <div className="hero-meta"><span><i/> {t.heroMeta}</span><span className="hero-meta-num">{t.heroSource}</span></div>
           </div>
-          <figure className="hero-shot">
-            <img src="/shots/tasks-detail.jpg" alt={t.heroShotAlt}/>
-            <figcaption><span>{t.heroShotCaption}</span><span>DEMO DATA</span></figcaption>
+          <figure className="hero-arch">
+            <div className="hero-arch-head"><span>{t.archLabel}</span><span>{t.archMeta}</span></div>
+            <ArchDiagram lang={lang}/>
+            <figcaption><span>{t.archCaption}</span><span>SELF-HOSTED</span></figcaption>
           </figure>
         </div>
         <div className="hero-bottom page-width">

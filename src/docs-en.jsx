@@ -37,7 +37,7 @@ export function EnContent() {
       <Table
         head={["Metric", "Value", "How it was checked"]}
         rows={[
-          ["Routes / exposed", "253 / 237", "contracts/routes_actual.yaml"],
+          ["Routes / exposed", "257 / 240", "contracts/routes_actual.yaml"],
           ["Callable actions", "237 (read 108 / write 93 / destructive 36)", "counts expanded from catalog.yaml"],
           ["Tools", "43 (read 13 / write 6 / destructive 24)", "catalog.yaml"],
           ["Write operations / verification rules", "129 writes / 122 rules (strong 48 · medium 13 · weak 61)", "gen_verify_all.py --check"],
@@ -47,9 +47,9 @@ export function EnContent() {
         small
       />
       <Note title="Why interface count is not tool count">
-        253 → 43 is <strong>convergence</strong>, not deletion. One <code>cicd_k8s</code> tool
+        257 → 43 is <strong>convergence</strong>, not deletion. One <code>cicd_k8s</code> tool
         covers ten actions such as list / get_pods / delete / restart; parameters decide the
-        behavior. The model sees “restart a service”, not 253 URLs.
+        behavior. The model sees “restart a service”, not 257 URLs.
       </Note>
     </section>
 

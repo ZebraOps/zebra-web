@@ -153,7 +153,7 @@ function Docs() {
             <Table
               head={["指标", "数值", "怎么核的"]}
               rows={[
-                ["路由 / 暴露", "253 / 237", "contracts/routes_actual.yaml"],
+                ["路由 / 暴露", "257 / 240", "contracts/routes_actual.yaml"],
                 ["可调用动作", "237（read 108 / write 93 / destructive 36）", "catalog.yaml 展开计数"],
                 ["工具", "43（read 13 / write 6 / destructive 24）", "catalog.yaml"],
                 ["写操作 / 验证规则", "129 个写操作 / 122 条规则（strong 48 · medium 13 · weak 61）", "gen_verify_all.py --check"],
@@ -163,9 +163,9 @@ function Docs() {
               small
             />
             <Note title="为什么接口数不等于工具数">
-              253 → 43 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
+              257 → 43 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
               list / get_pods / delete / restart 等 10 个动作，参数决定行为；
-              模型看到的是「重启服务」，不是 253 条 URL。
+              模型看到的是「重启服务」，不是 257 条 URL。
             </Note>
           </section>
 

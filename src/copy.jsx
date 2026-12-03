@@ -6,19 +6,22 @@ import {
 export const copy = {
   zh: {
     nav: ["首页", "产品能力", "如何工作", "开源", "品牌故事"], docsNav: "系统文档",
-    login: "联系", heroTag: "OPEN SOURCE · APACHE-2.0",
+    login: "联系", heroTag: "OPEN SOURCE · 个人作品集",
     heroTitle: <>黑白分明<br/><em>运维有道</em></>,
-    heroDesc: "ZebraOps 是一个开源的智能运维平台：统一入口、RBAC 权限、AI 分析与可审计执行。这里记录它真实的架构、界面与实测数据。",
+    heroDesc: "ZebraOps 是一个开源的智能运维平台，也是我的求职作品集：网关、权限、发布、知识库、告警、调度、智能体 8 个服务，从架构、编码到部署和文档都由我一个人完成。下面的架构、界面和数字，都来自真实运行的环境。",
     primary: "查看系统文档", secondary: "看真实界面",
-    metrics: [["253", "条路由"], ["43", "个 AI 工具"], ["129", "个写操作"], ["122", "条验证规则"]],
-    heroMeta: "SYSTEM RECORD · 2026-11", heroSource: "数据来自系统文档实测",
+    metrics: [["257", "条路由"], ["43", "个 AI 工具"], ["129", "个写操作"], ["122", "条验证规则"]],
+    heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "数字取自系统地图与权限库实测",
+    archLabel: "SERVICE ARCHITECTURE", archMeta: "SELF-HOSTED · 8 SERVICES",
+    archCaption: "整套服务的真实拓扑：浏览器只经网关，服务之间不直连。",
     heroShotAlt: "ZebraOps 后台构建任务界面", heroShotCaption: "真实后台 · 构建任务（演示数据）",
     screensTitle: "真实界面",
-    screensDesc: "下面的截图来自运行中的演示环境，不是设计稿。",
+    screensDesc: "截图取自实际运行的环境（作者本机全栈与演示栈），不是设计稿。",
     screens: [
-      ["构建任务", "发布失败、审批、回滚都留在同一条历史里。", "/shots/tasks.jpg"],
-      ["项目管理", "项目、仓库、语言与环境登记。", "/shots/projects.jpg"],
-      ["用户权限", "用户、部门、角色与权限点。", "/shots/users.jpg"]
+      ["平台状态", "未恢复告警、待审批、集群健康与 7 天发布趋势，一屏看完。", "/shots/dashboard.jpg"],
+      ["告警中心", "归一、去重、抖动降噪与事件聚合，同一条告警只推一次。", "/shots/alerts.jpg"],
+      ["发布任务", "构建、部署、审批、回滚留成一条历史，失败原因直接可见。", "/shots/publish.jpg"],
+      ["知识检索", "答案带出处与相似度，语义 / 关键词命中路径可回查。", "/shots/knowledge.jpg"]
     ],
     capabilityTitle: "一个入口，六个关键动作",
     capabilityDesc: "从权限、发布到 AI 分析与自动化，全部落在同一条可审计的链路上。",
@@ -70,13 +73,13 @@ export const copy = {
       "AI 应该帮助人，而不是制造更多噪音。",
       "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
-    openSourceTitle: "Apache-2.0 开源，文档与演示栈公开",
-    openSourceDesc: "ZebraOps 的核心能力以 Apache-2.0 开放：权限、网关、发布、知识库、告警、调度与 AI 工具面。源码在 GitLab（需访问权限），系统文档与一键演示栈可直接查看。",
+    openSourceTitle: "开源项目 + 求职作品集",
+    openSourceDesc: "核心能力以 Apache-2.0 开放：网关、权限、发布、知识库、告警、调度与智能体。8 个服务、13 个容器的演示栈一条命令起，不需要任何 API key，也不连外网模型。源码在 GitLab（需申请访问），文档与演示栈公开。",
     openSourceItems: [
       ["许可", "Apache-2.0"],
-      ["规模", "253 条路由 / 237 个动作 / 43 个 AI 工具"],
-      ["验证", "129 个写操作 / 122 条验证规则"],
-      ["源码", "私有 GitLab，可申请访问"]
+      ["规模", "257 条路由 / 240 个动作 / 43 个 AI 工具"],
+      ["验证", "129 个写操作 / 122 条验证规则 / 未覆盖 0"],
+      ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
     openSourceLinks: [["源码仓库（GitLab）", "https://gitlab.com/zebra-ops"], ["系统文档", "/docs.html"], ["快速开始", "/docs.html#demo"], ["联系", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
@@ -93,19 +96,22 @@ export const copy = {
   },
   en: {
     nav: ["Home", "Capabilities", "How it works", "Open Source", "Brand Story"], docsNav: "System Docs",
-    login: "Contact", heroTag: "OPEN SOURCE · APACHE-2.0",
+    login: "Contact", heroTag: "OPEN SOURCE · PORTFOLIO",
     heroTitle: <>Distinctive Clarity<br/><em>Masterful Operations</em></>,
-    heroDesc: "ZebraOps is an open-source intelligent operations platform: one entry point, RBAC, AI analysis and auditable execution. This site documents its real architecture, UI and measured data.",
+    heroDesc: "ZebraOps is an open-source intelligent operations platform, and my personal engineering portfolio: eight services — gateway, permissions, release, knowledge base, alerting, scheduling, agent — designed, built, deployed and documented end to end by one person. Every architecture detail, screen and number here comes from a running system.",
     primary: "Read the docs", secondary: "See the real UI",
-    metrics: [["253", "routes"], ["43", "AI tools"], ["129", "write ops"], ["122", "verify rules"]],
-    heroMeta: "SYSTEM RECORD · 2026-11", heroSource: "Numbers measured in the system docs",
+    metrics: [["257", "routes"], ["43", "AI tools"], ["129", "write ops"], ["122", "verify rules"]],
+    heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "Numbers measured from the system map and permission store",
+    archLabel: "SERVICE ARCHITECTURE", archMeta: "SELF-HOSTED · 8 SERVICES",
+    archCaption: "The real topology: the browser only talks to the gateway, services never call each other directly.",
     heroShotAlt: "ZebraOps admin build-task screen", heroShotCaption: "Real admin UI · build tasks (demo data)",
     screensTitle: "Real interface",
-    screensDesc: "Screenshots from the running demo environment, not design mockups.",
+    screensDesc: "Screenshots from environments that actually run (the author's full stack and the demo stack), not design mockups.",
     screens: [
-      ["Build tasks", "Failures, approvals and rollbacks share one history.", "/shots/tasks.jpg"],
-      ["Projects", "Repositories, languages and environments registered in one place.", "/shots/projects.jpg"],
-      ["Users & permissions", "Users, departments, roles and permission points.", "/shots/users.jpg"]
+      ["Platform status", "Firing alerts, pending approvals, cluster health and a 7-day release trend in one screen.", "/shots/dashboard.jpg"],
+      ["Alert center", "Normalize, dedupe, flap suppression and event grouping: one alert, one notification.", "/shots/alerts.jpg"],
+      ["Release tasks", "Build, deploy, approval and rollback in one history, with the failure reason in plain sight.", "/shots/publish.jpg"],
+      ["Knowledge search", "Answers with citations and similarity, and a hit path you can re-check.", "/shots/knowledge.jpg"]
     ],
     capabilityTitle: "One entry point for six operational jobs",
     capabilityDesc: "Permissions, release, AI analysis and automation all sit on the same auditable chain.",
@@ -157,13 +163,13 @@ export const copy = {
       "AI should help people, not add more noise.",
       "Good operations means a system that stays clear, stable and controllable."
     ],
-    openSourceTitle: "Apache-2.0, with docs and a demo stack",
-    openSourceDesc: "ZebraOps' core is open under Apache-2.0: permissions, gateway, release, knowledge base, alerting, scheduling and the AI tool surface. Source lives on GitLab (access required); the docs and one-command demo are public.",
+    openSourceTitle: "Open source, built as a portfolio",
+    openSourceDesc: "The core is open under Apache-2.0: gateway, permissions, release, knowledge base, alerting, scheduling and the agent. The demo stack — 13 containers — starts with one command, needs no API key and never calls an external model. Source lives on GitLab (access on request); docs and the demo are public.",
     openSourceItems: [
       ["License", "Apache-2.0"],
-      ["Scale", "253 routes / 237 actions / 43 AI tools"],
-      ["Verification", "129 write operations / 122 verification rules"],
-      ["Source", "Private GitLab, access on request"]
+      ["Scale", "257 routes / 240 actions / 43 AI tools"],
+      ["Verification", "129 write ops / 122 verification rules / 0 uncovered"],
+      ["Demo", "13 containers · zero API key · loopback only"]
     ],
     openSourceLinks: [["Source (GitLab)", "https://gitlab.com/zebra-ops"], ["Docs", "/docs.html"], ["Quick start", "/docs.html#demo"], ["Contact", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
