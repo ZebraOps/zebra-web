@@ -153,19 +153,19 @@ function Docs() {
             <Table
               head={["指标", "数值", "怎么核的"]}
               rows={[
-                ["路由 / 暴露", "257 / 240", "contracts/routes_actual.yaml"],
-                ["可调用动作", "237（read 108 / write 93 / destructive 36）", "catalog.yaml 展开计数"],
-                ["工具", "43（read 13 / write 6 / destructive 24）", "catalog.yaml"],
-                ["写操作 / 验证规则", "129 个写操作 / 122 条规则（strong 48 · medium 13 · weak 61）", "gen_verify_all.py --check"],
+                ["路由 / 暴露", "287 / 270", "contracts/routes_actual.yaml"],
+                ["可调用动作", "270（read 126 / write 107 / destructive 37）", "catalog.yaml 展开计数"],
+                ["工具", "46（read 13 / write 8 / destructive 25）", "catalog.yaml"],
+                ["写操作 / 验证规则", "144 个写操作 / 126 条规则（strong 47 · medium 13 · weak 66）· 18 条不可验证", "gen_verify_all.py --check"],
                 ["知识库语料", "23 篇 / 80 块 / 12,975 字", "chunks 表"],
                 ["管理端页面", "13 个一级菜单 / 62 条路由", "ZebraAdmin/src/router/routes.tsx"]
               ]}
               small
             />
             <Note title="为什么接口数不等于工具数">
-              257 → 43 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
+              287 → 46 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
               list / get_pods / delete / restart 等 10 个动作，参数决定行为；
-              模型看到的是「重启服务」，不是 257 条 URL。
+              模型看到的是「重启服务」，不是 287 条 URL。
             </Note>
           </section>
 
@@ -210,7 +210,7 @@ ZebraAdmin :4120 ──fetch──▶ ZebraGateway :4121
               └───────────────┴───────┬───────┴──────────────┘
                                       ▼
                               PostgreSQL :15432`}</Code>
-            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（43 工具）
+            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（46 工具）
              ──HTTP + on-behalf-of JWT──▶ Gateway :4121`}</Code>
             <H3>数据分层</H3>
             <Table
@@ -309,7 +309,7 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
             />
             <H3>验证强度：不假装都能验</H3>
             <P>
-              129 个写操作，122 条验证规则，<strong>未覆盖 0</strong>。规则按可信度分三档：
+              144 个写操作，126 条验证规则，<strong>未覆盖 0</strong>。规则按可信度分三档：
               <strong>strong 48</strong>（断言具体字段值）、<strong>medium 13</strong>（用返回的 id 回查）、
               <strong>weak 61</strong>（只证明接口返回 2xx，<em>不证明事情做对了</em>）。
               另有 7 个动作（<code>exec</code> / <code>connect</code> 类）明确标为不可验证，
@@ -347,7 +347,7 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
               rows={[
                 ["工具总数", "43"],
                 ["read 工具 / write 工具 / destructive 工具", "13 / 6 / 24"],
-                ["动作总数（read / write / destructive）", "237（108 / 93 / 36）"]
+                ["动作总数（read / write / destructive）", "270（126 / 107 / 37）"]
               ]}
               small
             />
@@ -615,7 +615,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["边界", "现状"]}
               rows={[
-                ["验证强度", "122 条规则里 61 条是 weak（只证明 2xx），strong 48；weak 还在继续收敛"],
+                ["验证强度", "126 条规则里 66 条是 weak（只证明 2xx），strong 47；weak 还在继续收敛"],
                 ["删除类动作", "写模式只放开 read / write，delete 仍不暴露给模型"],
                 ["外部 MCP 服务器", "只能登记与探测，没有接入 runtime"],
                 ["多租户", "没有做租户隔离，一套部署服务一个团队"],

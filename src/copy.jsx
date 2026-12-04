@@ -10,7 +10,7 @@ export const copy = {
     heroTitle: <>黑白分明<br/><em>运维有道</em></>,
     heroDesc: <>一套开箱即用的开源 AIOps 底座，打通网关鉴权、CI/CD 发布、<span className="nw">知识库检索</span>到智能体自治的完整运维链路。拒绝概念包装，下方展示的<span className="nw">架构拓扑</span>、控制台界面与指标，全部源自真实运行的环境。</>,
     primary: "查看系统文档", secondary: "看真实界面",
-    metrics: [["257", "条路由"], ["43", "个 AI 工具"], ["129", "个写操作"], ["122", "条验证规则"]],
+    metrics: [["287", "条路由"], ["46", "个 AI 工具"], ["144", "个写操作"], ["126", "条验证规则"]],
     heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "数字取自系统地图与权限库实测",
     archLabel: "SERVICE ARCHITECTURE", archMeta: "SELF-HOSTED · 8 SERVICES",
     archCaption: "整套服务的真实拓扑：浏览器只经网关，服务之间不直连。",
@@ -77,8 +77,8 @@ export const copy = {
     openSourceDesc: "核心能力以 Apache-2.0 开放：网关、权限、发布、知识库、告警、调度与智能体。8 个服务、13 个容器的演示栈一条命令起，不需要任何 API key，也不连外网模型。源码在 GitLab（需申请访问），文档与演示栈公开。",
     openSourceItems: [
       ["许可", "Apache-2.0"],
-      ["规模", "257 条路由 / 240 个动作 / 43 个 AI 工具"],
-      ["验证", "129 个写操作 / 122 条验证规则 / 未覆盖 0"],
+      ["规模", "287 条路由 / 270 个动作 / 46 个 AI 工具"],
+      ["验证", "144 个写操作 / 126 条验证规则 / 未覆盖 0"],
       ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
     openSourceLinks: [["源码仓库（GitHub）", "https://github.com/ZebraOps"], ["系统文档", "/docs.html"], ["快速开始", "/docs.html#demo"], ["联系", "#contact"]],
@@ -100,7 +100,7 @@ export const copy = {
     heroTitle: <>Distinctive Clarity<br/><em>Masterful Operations</em></>,
     heroDesc: <>An out-of-the-box open-source AIOps foundation: one chain from gateway auth to CI/CD, knowledge retrieval and agent autonomy. No concept packaging — the topology, console and metrics below all come from a system that actually runs.</>,
     primary: "Read the docs", secondary: "See the real UI",
-    metrics: [["257", "routes"], ["43", "AI tools"], ["129", "write ops"], ["122", "verify rules"]],
+    metrics: [["287", "routes"], ["46", "AI tools"], ["144", "write ops"], ["126", "verify rules"]],
     heroMeta: "SYSTEM RECORD · 2026-12", heroSource: "Numbers measured from the system map and permission store",
     archLabel: "SERVICE ARCHITECTURE", archMeta: "SELF-HOSTED · 8 SERVICES",
     archCaption: "The real topology: the browser only talks to the gateway, services never call each other directly.",
@@ -167,8 +167,8 @@ export const copy = {
     openSourceDesc: "The core is open under Apache-2.0: gateway, permissions, release, knowledge base, alerting, scheduling and the agent. The demo stack — 13 containers — starts with one command, needs no API key and never calls an external model. Source lives on GitLab (access on request); docs and the demo are public.",
     openSourceItems: [
       ["License", "Apache-2.0"],
-      ["Scale", "257 routes / 240 actions / 43 AI tools"],
-      ["Verification", "129 write ops / 122 verification rules / 0 uncovered"],
+      ["Scale", "287 routes / 270 actions / 46 AI tools"],
+      ["Verification", "144 write ops / 126 verification rules / 0 uncovered"],
       ["Demo", "13 containers · zero API key · loopback only"]
     ],
     openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps"], ["Docs", "/docs.html"], ["Quick start", "/docs.html#demo"], ["Contact", "#contact"]],

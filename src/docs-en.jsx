@@ -37,19 +37,19 @@ export function EnContent() {
       <Table
         head={["Metric", "Value", "How it was checked"]}
         rows={[
-          ["Routes / exposed", "257 / 240", "contracts/routes_actual.yaml"],
-          ["Callable actions", "237 (read 108 / write 93 / destructive 36)", "counts expanded from catalog.yaml"],
-          ["Tools", "43 (read 13 / write 6 / destructive 24)", "catalog.yaml"],
-          ["Write operations / verification rules", "129 writes / 122 rules (strong 48 · medium 13 · weak 61)", "gen_verify_all.py --check"],
+          ["Routes / exposed", "287 / 270", "contracts/routes_actual.yaml"],
+          ["Callable actions", "270 (read 126 / write 107 / destructive 37)", "counts expanded from catalog.yaml"],
+          ["Tools", "46 (read 13 / write 8 / destructive 25)", "catalog.yaml"],
+          ["Write operations / verification rules", "144 writes / 126 rules (strong 47 · medium 13 · weak 66) · 18 unverifiable", "gen_verify_all.py --check"],
           ["Knowledge-base corpus", "23 documents / 80 chunks / 12,975 characters", "chunks table"],
           ["Admin console pages", "13 top-level menus / 62 routes", "ZebraAdmin/src/router/routes.tsx"]
         ]}
         small
       />
       <Note title="Why interface count is not tool count">
-        257 → 43 is <strong>convergence</strong>, not deletion. One <code>cicd_k8s</code> tool
+        287 → 46 is <strong>convergence</strong>, not deletion. One <code>cicd_k8s</code> tool
         covers ten actions such as list / get_pods / delete / restart; parameters decide the
-        behavior. The model sees “restart a service”, not 257 URLs.
+        behavior. The model sees “restart a service”, not 287 URLs.
       </Note>
     </section>
 
