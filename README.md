@@ -24,6 +24,8 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，�
 | [**ZebraWeb**](https://gitlab.com/zebra-ops/zebraweb) | 官网（静态单页，双语） | 5173 |
 | [ZebraDemo](https://gitlab.com/zebra-ops/zebraops) | 演示栈编排 + 项目总览 | 8080 |
 
+[![ci](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml)
+
 ## 📊 现状
 
 | 页面 | 内容 |

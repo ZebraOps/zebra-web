@@ -25,6 +25,8 @@ no backend, no data fetching, no client-side router — and lives in its own rep
 | [**ZebraWeb**](https://gitlab.com/zebra-ops/zebraweb) | Website (static single page, bilingual) | 5173 |
 | [ZebraDemo](https://gitlab.com/zebra-ops/zebraops) | Demo stack orchestration + project overview | 8080 |
 
+[![ci](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml)
+
 ## 🛠️ Stack
 
 | Piece | Choice |
