@@ -1,0 +1,12 @@
+# Workers 静态资源默认给所有文件 max-age=0 + must-revalidate，
+# 边缘虽然缓存（cf-cache-status: HIT），但每次都要回源校验。
+# Vite 产物文件名带 hash，内容一变名字就变，所以可以放心长缓存。
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 图片同理（文件名不带 hash，但换图频率极低；真要强更就改名）
+/shots/*
+  Cache-Control: public, max-age=604800
+
+/brand/*
+  Cache-Control: public, max-age=604800
