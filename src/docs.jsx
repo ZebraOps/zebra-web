@@ -535,14 +535,16 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           <section className="doc-section">
             <H2 id="deploy" num="11">部署与入口</H2>
             <P>
-              当前是「本机跑通」形态：所有服务绑 127.0.0.1，公网访问经 Cloudflare Tunnel 进来，
+              官网是纯静态产物，跑在 Cloudflare Workers 上，与这台机器无关；
+              运维台和 Jenkins 是「本机跑通」形态：服务绑 127.0.0.1，经 Cloudflare Tunnel 进来，
               不做端口映射、不需要公网 IP。
             </P>
             <Table
               head={["域名", "指向", "保护"]}
               rows={[
+                ["zops.org.cn / www.zops.org.cn", "Cloudflare Workers 静态资源（dist）", "公开"],
+                ["web.zops.org.cn", "同上（旧入口，保留兼容）", "公开"],
                 ["zebra.zops.org.cn", "本机 18080（nginx：托管前端 dist + 反代 API）", "访问控制（SSO / Access）"],
-                ["web.zops.org.cn", "本机 5173（官网 ZebraWeb dev server）", "访问控制（SSO / Access）"],
                 ["jenkins.zops.org.cn", "本机 9080", "访问控制（SSO / Access）"],
               ]}
             />

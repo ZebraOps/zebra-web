@@ -452,8 +452,9 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
       <Table
         head={["Domain", "Points to", "Protection"]}
         rows={[
+          ["zops.org.cn / www.zops.org.cn", "Cloudflare Workers static assets (dist)", "Public"],
+          ["web.zops.org.cn", "Same worker (legacy entry, kept for links)", "Public"],
           ["zebra.zops.org.cn", "Local 18080 (nginx: serves the frontend dist + proxies the API)", "Access control (SSO / Access)"],
-          ["web.zops.org.cn", "Local 5173 (ZebraWeb dev server)", "Access control (SSO / Access)"],
           ["jenkins.zops.org.cn", "Local 9080", "Access control (SSO / Access)"]
         ]}
       />
