@@ -129,9 +129,27 @@ zebra-web/
 
 ## 🌐 部署
 
-`npm run build` 后的 `dist/` 是纯静态文件，任意静态服务器 / Nginx / CDN 均可。
-页面内用锚点跳转、没有前端路由，因此不需要 history fallback；三个 HTML 入口都要能直接访问。
-公网实例 `web.zops.org.cn` 走 Cloudflare Tunnel 到 5173，前置 Cloudflare Access。
+`npm run build` 后的 `dist/` 是纯静态文件。页面内用锚点跳转、没有前端路由，
+因此不需要 history fallback；三个 HTML 入口（`index.html` / `docs.html` / `brand.html`）都要能直接访问。
+
+**线上跑在 Cloudflare Workers（静态资源）+ 自定义域名**，三个域名指向同一个 Worker：
+
+| 域名 | 说明 |
+|---|---|
+| `zops.org.cn` | 主入口（apex） |
+| `www.zops.org.cn` | 同上 |
+| `web.zops.org.cn` | 旧入口，保留兼容 |
+
+```bash
+npm run build
+CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler deploy
+```
+
+`wrangler.toml` 里用 `[assets]` 指向 `./dist`，三个域名用 `[[routes]] … custom_domain = true` 绑定——
+证书和 DNS 记录由 Cloudflare 自己签发，不需要手写 CNAME。
+
+> 为什么不用 Cloudflare Pages：`cf` CLI 已经不支持 legacy Pages（会提示改用 `cf deploy`），
+> Workers + assets 是同一条线且自定义域名更省事。也不要再用 Tunnel 把 Vite dev server 暴露到公网。
 
 
 ## 🚧 已知限制

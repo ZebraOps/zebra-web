@@ -1,0 +1,32 @@
+# Cloudflare Workers 静态资源部署（zops.org.cn 官网）
+#
+# 为什么用 Workers 而不是 Pages：cf CLI 已经不支持 legacy Pages（提示
+# "To deploy to the new version of Pages on Workers, use cf deploy"）。
+# Workers + assets 是同一条线，自定义域名也是同一套 API。
+name = "zebraops-site"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+# 站点是 hash 路由 + 多入口 html（index/docs/brand），不需要 SPA 兜底：
+# 访问不存在的路径就该 404，而不是回 index 造成"页面存在"的错觉。
+not_found_handling = "404-page"
+
+# 自定义域名：apex + www 都直接绑到这个 Worker（custom_domain 让 Cloudflare
+# 自己签发证书并建 DNS 记录，不需要手动加 CNAME）
+[[routes]]
+pattern = "zops.org.cn"
+custom_domain = true
+zone_name = "zops.org.cn"
+
+[[routes]]
+pattern = "www.zops.org.cn"
+custom_domain = true
+zone_name = "zops.org.cn"
+
+# 旧的官网入口（web.）也指到同一个 Worker：原来它 CNAME 到隧道里的 Vite
+# dev server，公网不该出现 dev server
+[[routes]]
+pattern = "web.zops.org.cn"
+custom_domain = true
+zone_name = "zops.org.cn"
