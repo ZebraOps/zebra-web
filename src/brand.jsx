@@ -102,7 +102,6 @@ function BrandPage() {
           <div className="footer-col"><b>{t.footerProduct}</b>
             <a href="/#capabilities">{t.footerItems[0]}</a>
             <a href="/#opensource">{t.footerItems[1]}</a>
-            <a href="/#services">{t.footerItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerResources}</b>
             <a href="/docs.html">{t.footerResourceItems[0]}</a>

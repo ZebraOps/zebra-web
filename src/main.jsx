@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Activity, Bot, BrainCircuit,
   Check, ChevronDown, CircleDot, Cloud, Command, Database, Gauge,
-  GitBranch, Layers3, Network, Play, Radar, ShieldCheck,
+  GitBranch, Github, Layers3, Network, Play, Radar, ShieldCheck,
   Sparkles, Terminal, Workflow, Zap
 } from "lucide-react";
 import "./style.css";
@@ -178,8 +178,12 @@ function App() {
             <h2>{t.openSourceTitle}</h2>
             <p>{t.openSourceDesc}</p>
             <div className="os-links">
-              {t.openSourceLinks.map(([label, href]) => (
-                <a className="button button-ghost" key={label} href={href}>{label}<ArrowUpRight size={15}/></a>
+              {t.openSourceLinks.map(([label, href, icon]) => (
+                <a className="button button-ghost" key={label} href={href}>
+                  {icon === "github" ? <Github size={15} strokeWidth={1.9}/> : null}
+                  {label}
+                  {icon === "github" ? null : <ArrowUpRight size={15}/>}
+                </a>
               ))}
             </div>
           </div>
@@ -211,7 +215,6 @@ function App() {
           <div className="footer-col"><b>{t.footerProduct}</b>
             <a href="#capabilities">{t.footerItems[0]}</a>
             <a href="#opensource">{t.footerItems[1]}</a>
-            <a href="#contact">{t.footerItems[2]}</a>
           </div>
           <div className="footer-col"><b>{t.footerResources}</b>
             <a href="/docs.html">{t.footerResourceItems[0]}</a>

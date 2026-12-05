@@ -74,14 +74,14 @@ export const copy = {
       "好的运维，是让整个系统始终清晰、稳定、可控。"
     ],
     openSourceTitle: "Apache-2.0 开源：代码、文档、演示栈",
-    openSourceDesc: "核心能力以 Apache-2.0 开放：网关、权限、发布、知识库、告警、调度与智能体。8 个服务、13 个容器的演示栈一条命令起，不需要任何 API key，也不连外网模型。源码在 GitLab（需申请访问），文档与演示栈公开。",
+    openSourceDesc: "核心能力以 Apache-2.0 开放：网关、权限、发布、知识库、告警、调度与智能体。8 个服务、13 个容器的演示栈一条命令起，不需要任何 API key，也不连外网模型。源码托管在 GitHub 的 ZebraOps 账号下（暂为私有仓，可申请访问），文档与演示栈公开。",
     openSourceItems: [
       ["许可", "Apache-2.0"],
       ["规模", "287 条路由 / 270 个动作 / 46 个 AI 工具"],
       ["验证", "144 个写操作 / 126 条验证规则 / 未覆盖 0"],
       ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
-    openSourceLinks: [["源码仓库（GitHub）", "https://github.com/ZebraOps"], ["系统文档", "/docs.html"], ["快速开始", "/docs.html#demo"], ["联系", "#contact"]],
+    openSourceLinks: [["源码仓库（GitHub）", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["联系", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统<br/><em>清晰交给团队</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
@@ -164,14 +164,14 @@ export const copy = {
       "Good operations means a system that stays clear, stable and controllable."
     ],
     openSourceTitle: "Apache-2.0, with docs and a demo stack",
-    openSourceDesc: "The core is open under Apache-2.0: gateway, permissions, release, knowledge base, alerting, scheduling and the agent. The demo stack — 13 containers — starts with one command, needs no API key and never calls an external model. Source lives on GitLab (access on request); docs and the demo are public.",
+    openSourceDesc: "The core is open under Apache-2.0: gateway, permissions, release, knowledge base, alerting, scheduling and the agent. The demo stack — 13 containers — starts with one command, needs no API key and never calls an external model. Source is hosted on GitHub under the ZebraOps account (private for now, access on request); docs and the demo are public.",
     openSourceItems: [
       ["License", "Apache-2.0"],
       ["Scale", "287 routes / 270 actions / 46 AI tools"],
       ["Verification", "144 write ops / 126 verification rules / 0 uncovered"],
       ["Demo", "13 containers · zero API key · loopback only"]
     ],
-    openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps"], ["Docs", "/docs.html"], ["Quick start", "/docs.html#demo"], ["Contact", "#contact"]],
+    openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Contact", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity<br/><em>Give teams clarity</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
