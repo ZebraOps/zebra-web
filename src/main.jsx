@@ -179,7 +179,8 @@ function App() {
             <p>{t.openSourceDesc}</p>
             <div className="os-links">
               {t.openSourceLinks.map(([label, href, icon]) => (
-                <a className="button button-ghost" key={label} href={href}>
+                <a className="button button-ghost" key={label} href={href}
+                   {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {icon === "github" ? <Github size={15} strokeWidth={1.9}/> : null}
                   {label}
                   {icon === "github" ? null : <ArrowUpRight size={15}/>}

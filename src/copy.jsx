@@ -81,7 +81,7 @@ export const copy = {
       ["验证", "144 个写操作 / 126 条验证规则 / 未覆盖 0"],
       ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
-    openSourceLinks: [["源码仓库（GitHub）", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["联系", "#contact"]],
+    openSourceLinks: [["源码", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["联系", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统<br/><em>清晰交给团队</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
@@ -171,7 +171,7 @@ export const copy = {
       ["Verification", "144 write ops / 126 verification rules / 0 uncovered"],
       ["Demo", "13 containers · zero API key · loopback only"]
     ],
-    openSourceLinks: [["Source (GitHub)", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Contact", "#contact"]],
+    openSourceLinks: [["Source", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Contact", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity<br/><em>Give teams clarity</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
