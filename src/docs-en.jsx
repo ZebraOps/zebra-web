@@ -562,7 +562,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           ["User guide / FAQ / glossary", "zebra-ops/docs/user-guide/, docs/glossary.md"],
           ["Documentation master plan (42 indexed items)", "zebra-ops/docs/DOCS-PLAN.md"],
           ["Per-service schemas / configuration / error codes", "each repo's docs/schema.md, docs/configuration.md, docs/errors.md"],
-          ["Source code", "GitHub: github.com/ZebraOps (private for now, access on request)"]
+          ["Source code", "GitHub: github.com/ZebraOps (11 repositories, public, Apache-2.0)"]
         ]}
         small
       />
