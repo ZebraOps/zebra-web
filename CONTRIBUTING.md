@@ -2,8 +2,8 @@
 
 贡献总纲（行为准则、PR 流程、提交规范、多仓协作约定、许可）见：
 
-- https://gitlab.com/zebra-ops/zebra-ops/-/blob/main/CONTRIBUTING.md
-- 行为准则：https://gitlab.com/zebra-ops/zebra-ops/-/blob/main/CODE_OF_CONDUCT.md
+- https://github.com/ZebraOps/zebraops/blob/main/CONTRIBUTING.md
+- 行为准则：https://github.com/ZebraOps/zebraops/blob/main/CODE_OF_CONDUCT.md
 
 > 以上链接指向私有 GitLab，需相应访问权限。
 
