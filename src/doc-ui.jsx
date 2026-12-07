@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 export function H2({ id, num, children }) {
   return (
@@ -31,9 +31,25 @@ export function Table({ head, rows, small }) {
   );
 }
 export function Code({ children, label }) {
+  const [copied, setCopied] = useState(false);
+  const copyCode = async () => {
+    const text = typeof children === "string" ? children : String(children ?? "");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* 非安全上下文或无剪贴板权限时静默忽略 */
+    }
+  };
   return (
     <figure className="doc-code">
-      {label && <figcaption>{label}</figcaption>}
+      <figcaption>
+        <span>{label || "CODE"}</span>
+        <button type="button" className={`doc-copy ${copied ? "is-copied" : ""}`} onClick={copyCode} aria-label="Copy code">
+          {copied ? "COPIED" : "COPY"}
+        </button>
+      </figcaption>
       <pre><code>{children}</code></pre>
     </figure>
   );

@@ -1,3 +1,10 @@
+# 全站基础安全响应头
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 # Workers 静态资源默认给所有文件 max-age=0 + must-revalidate，
 # 边缘虽然缓存（cf-cache-status: HIT），但每次都要回源校验。
 # Vite 产物文件名带 hash，内容一变名字就变，所以可以放心长缓存。

@@ -1,27 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight } from "lucide-react";
 import "./style.css";
 import "./brand.css";
 import { copy } from "./copy.jsx";
 import { SiteHeader } from "./site-header.jsx";
-import { readLang, saveLang } from "./lang.js";
-
-function Wordmark({ onDark = false }) {
-  return <a className="brand" href="/" aria-label="ZebraOps home">
-    <img className="brand-logo" src={onDark ? "/brand/logo-on-dark.png" : "/brand/logo-on-light.png"} alt="ZebraOps" />
-  </a>;
-}
+import { SiteFooter } from "./site-footer.jsx";
+import { useLang } from "./lang.js";
 
 function BrandPage() {
-  const [lang, setLang] = useState(readLang);
+  const [lang, toggleLang] = useLang();
   const t = copy[lang];
   const isZh = lang === "zh";
-  const toggleLang = () => setLang(prev => {
-    const next = prev === "zh" ? "en" : "zh";
-    saveLang(next);
-    return next;
-  });
   useEffect(() => {
     document.documentElement.lang = isZh ? "zh-CN" : "en";
     document.title = isZh ? "品牌故事 — ZebraOps" : "Brand Story — ZebraOps";
@@ -40,7 +29,7 @@ function BrandPage() {
           <div className="section-heading split-heading">
             <div>
               <div className="section-label"><span className="label-dot" />{t.brandEyebrow}</div>
-              <h2>{t.brandTitle}</h2>
+              <h1>{t.brandTitle}</h1>
             </div>
             <p>{t.brandDesc}</p>
           </div>
@@ -95,26 +84,7 @@ function BrandPage() {
       </section>
     </main>
 
-    <footer className="footer">
-      <div className="page-width">
-        <div className="footer-main">
-          <div className="footer-brand"><Wordmark /><p>{t.footerDesc}</p><div className="footer-slogan">{t.footerLine}</div></div>
-          <div className="footer-col"><b>{t.footerProduct}</b>
-            <a href="/#capabilities">{t.footerItems[0]}</a>
-            <a href="/#opensource">{t.footerItems[1]}</a>
-          </div>
-          <div className="footer-col"><b>{t.footerResources}</b>
-            <a href="/docs.html">{t.footerResourceItems[0]}</a>
-            <a href="/#how">{t.footerResourceItems[1]}</a>
-          </div>
-          <div className="footer-col"><b>{t.footerAbout}</b>
-            <a href="/brand.html">{t.footerAboutItems[0]}</a>
-            <a href="/#contact">{t.footerAboutItems[1]}</a>
-          </div>
-        </div>
-        <div className="footer-bottom"><span>{t.footerCopy}</span><span>BUILT FOR CLARITY <span className="footer-cross">✳</span></span></div>
-      </div>
-    </footer>
+    <SiteFooter lang={lang} />
   </div>;
 }
 

@@ -29,9 +29,18 @@ export function SiteHeader({ lang = "zh", onToggleLang, active, solid = false, h
     if (solid) return;
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [solid]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   const go = (id) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,22 +60,22 @@ export function SiteHeader({ lang = "zh", onToggleLang, active, solid = false, h
   return <header className={`header ${solid || scrolled ? "scrolled" : ""}`}>
     <div className="nav-wrap">
       <Logomark home={home} />
-      <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+      <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label={isZh ? "主导航" : "Primary navigation"}>
         {items.map((n) => n.page
-          ? <a key={n.key} className={active === n.page ? "is-active" : ""} href={n.href}>{n.label}</a>
+          ? <a key={n.key} className={active === n.page ? "is-active" : ""} aria-current={active === n.page ? "page" : undefined} href={n.href}>{n.label}</a>
           : home
-            ? <button key={n.key} onClick={() => go(n.id)}>{n.label}</button>
+            ? <button type="button" key={n.key} onClick={() => go(n.id)}>{n.label}</button>
             : <a key={n.key} href={n.key === "home" ? "/" : `/#${n.id}`}>{n.label}</a>)}
         {home
-          ? <button className="mobile-contact" onClick={() => go("contact")}>{t.login}<ArrowUpRight size={14} /></button>
+          ? <button type="button" className="mobile-contact" onClick={() => go("contact")}>{t.login}<ArrowUpRight size={14} /></button>
           : <a className="mobile-contact" href="/#contact">{t.login}<ArrowUpRight size={14} /></a>}
       </nav>
       <div className="nav-actions">
-        {showLang && <button className="lang-switch" onClick={onToggleLang} aria-label="Switch language"><span className={isZh ? "active" : ""}>中</span><i>/</i><span className={isZh ? "" : "active"}>EN</span></button>}
+        {showLang && <button type="button" className="lang-switch" onClick={onToggleLang} aria-label="Switch language"><span className={isZh ? "active" : ""}>中</span><i>/</i><span className={isZh ? "" : "active"}>EN</span></button>}
         {home
-          ? <button className="nav-cta" onClick={() => go("contact")}>{t.login}<ArrowUpRight size={14} /></button>
+          ? <button type="button" className="nav-cta" onClick={() => go("contact")}>{t.login}<ArrowUpRight size={14} /></button>
           : <a className="nav-cta" href="/#contact">{t.login}<ArrowUpRight size={14} /></a>}
-        <button className={`menu-toggle ${menuOpen ? "is-open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (isZh ? "关闭菜单" : "Close menu") : (isZh ? "打开菜单" : "Open menu")} aria-expanded={menuOpen}><span /><span /><span /></button>
+        <button type="button" className={`menu-toggle ${menuOpen ? "is-open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (isZh ? "关闭菜单" : "Close menu") : (isZh ? "打开菜单" : "Open menu")} aria-expanded={menuOpen}><span /><span /><span /></button>
       </div>
     </div>
   </header>;

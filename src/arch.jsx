@@ -9,12 +9,12 @@ import { useMemo } from "react";
  */
 
 const SERVICES = [
-  { name: "ZebraRBAC", sub: "用户 · 角色 · 权限", port: "4122" },
-  { name: "ZebraCICD", sub: "构建 · 发布 · 集群", port: "4123" },
-  { name: "ZebraRAG", sub: "检索 · 切片 · 评测", port: "4124" },
-  { name: "ZebraAlert", sub: "归一 · 降噪 · 值班", port: "4127" },
-  { name: "ZebraJob", sub: "调度 · 编排 · 审批", port: "4128" },
-  { name: "ZebraAgent", sub: "工具面 · 小马", port: "4125", ai: true },
+  { name: "ZebraRBAC", sub: "用户 · 角色 · 权限", subEn: "Users · Roles · RBAC", port: "4122" },
+  { name: "ZebraCICD", sub: "构建 · 发布 · 集群", subEn: "Build · Deploy · K8s", port: "4123" },
+  { name: "ZebraRAG", sub: "检索 · 切片 · 评测", subEn: "Search · Chunk · Eval", port: "4124" },
+  { name: "ZebraAlert", sub: "归一 · 降噪 · 值班", subEn: "Dedupe · Mute · On-call", port: "4127" },
+  { name: "ZebraJob", sub: "调度 · 编排 · 审批", subEn: "Cron · Flow · Approve", port: "4128" },
+  { name: "ZebraAgent", sub: "工具面 · 小马", subEn: "MCP Tools · Xiaoma", port: "4125", ai: true },
 ];
 
 const CHIP_W = 186;
@@ -76,7 +76,7 @@ export default function ArchDiagram({ lang = "zh" }) {
           <rect x={c.x} y={c.y} width={CHIP_W} height={CHIP_H} className={c.ai ? "arch-chip arch-chip-ai" : "arch-chip"} />
           <text x={c.x + 11} y={c.y + 21} className="arch-name arch-name-sm">{c.name}</text>
           <text x={c.x + CHIP_W - 11} y={c.y + 21} className="arch-port" textAnchor="end">{c.port}</text>
-          <text x={c.x + 11} y={c.y + 38} className="arch-sub arch-sub-sm">{c.sub}</text>
+          <text x={c.x + 11} y={c.y + 38} className="arch-sub arch-sub-sm">{en ? c.subEn : c.sub}</text>
         </g>
       ))}
 

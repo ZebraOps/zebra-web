@@ -103,7 +103,7 @@ function Docs() {
       <div className="doc-shell">
         <aside className="doc-aside">
           <div className="doc-aside-title">{lang === "zh" ? "系统文档" : "System Docs"}</div>
-          <div className="doc-aside-meta">v1.0 · 2026-11</div>
+          <div className="doc-aside-meta">v1.0 · 2026-12</div>
           <ol className="doc-toc">
             {toc.map(([id, num, zh, en]) => (
               <li key={id} className={active === id ? "is-active" : ""}>
