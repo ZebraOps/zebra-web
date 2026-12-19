@@ -2,28 +2,29 @@
 
 English | [中文](./README.md)
 
-ZebraWeb is the public face of ZebraOps, an AI-native intelligent operations platform: a single-page
-bilingual marketing site plus a separate system-documentation page. It is a standalone static site —
-no backend, no data fetching, no client-side router — and lives in its own repository,
-`https://github.com/ZebraOps/zebra-web`, inside the private `zebra-ops` GitLab group.
+ZebraWeb is the public face of ZebraOps, an AI-native intelligent operations platform: a static
+multi-page bilingual site with four standalone Rollup HTML entries (`index.html`, `docs.html`,
+`brand.html`, `services.html`). It has no backend, no runtime data fetching, and no client-side
+router, and is open-sourced under Apache-2.0 at `https://github.com/ZebraOps/zebra-web`.
 
 > Distinctive Clarity, Masterful Operations.
 
-<!-- zebra-platform-map: identical in all 10 repos; change one, change them all -->
-> **One service of the ZebraOps platform.** Website <https://zops.org.cn> · Docs <https://zops.org.cn/docs> · One-command full demo: [ZebraDemo](https://github.com/ZebraOps/zebraops)
+<!-- zebra-platform-map: identical in all 11 repos; change one, change them all -->
+> **ZebraOps platform map (11 public repos, Apache-2.0).** Website <https://zops.org.cn> · Docs <https://zops.org.cn/docs> · One-command full demo: [zebraops](https://github.com/ZebraOps/zebraops) (source: [ZebraDemo](https://github.com/ZebraOps/zebra-demo))
 
-| Service | Responsibility | Port |
+| Repo / Service | Responsibility | Port |
 | --- | --- | --- |
 | [ZebraGateway](https://github.com/ZebraOps/zebra-gateway) | Single entry: JWT auth, dynamic routes, allowlist, access log | 4121 |
 | [ZebraRBAC](https://github.com/ZebraOps/zebra-rbac) | Users, departments, roles, permission points, menu tree | 4122 |
 | [ZebraCICD](https://github.com/ZebraOps/zebra-cicd) | Applications, builds, releases, K8s clusters and hosts | 4123 |
 | [ZebraRAG](https://github.com/ZebraOps/zebra-rag) | Knowledge base, chunking, retrieval, evaluation | 4124 |
-| [ZebraAgent](https://github.com/ZebraOps/zebra-agent) | Agent, MCP tool surface, XiaoMa assistant | 4125 |
+| [ZebraAgent](https://github.com/ZebraOps/zebra-agent) | Agent control plane, MCP tool surface, XiaoMa assistant | 4125 / 4126 |
 | [ZebraAlert](https://github.com/ZebraOps/zebra-alert) | Alert ingest, normalize, noise control, on-call, incidents | 4127 |
 | [ZebraJob](https://github.com/ZebraOps/zebra-job) | Scheduler kernel, multi-step orchestration, approvals, retries | 4128 |
 | [ZebraAdmin](https://github.com/ZebraOps/zebra-admin) | Web console (React, the only frontend) | 4120 |
-| [**ZebraWeb**](https://github.com/ZebraOps/zebra-web) | Website (static single page, bilingual) | 5173 |
-| [ZebraDemo](https://github.com/ZebraOps/zebraops) | Demo stack orchestration + project overview | 8080 |
+| [**ZebraWeb**](https://github.com/ZebraOps/zebra-web) | Public website & system docs (static multi-page, bilingual) | — |
+| [ZebraDemo](https://github.com/ZebraOps/zebra-demo) | One-command demo stack source (13 containers, seed, acceptance) | 8080 (demo) |
+| [zebraops](https://github.com/ZebraOps/zebraops) | Project front door, operations & governance docs, synced demo stack | — |
 
 [![ci](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml)
 
@@ -35,10 +36,10 @@ no backend, no data fetching, no client-side router — and lives in its own rep
 | Build | Vite 6 with `@vitejs/plugin-react` (Fast Refresh) |
 | Icons | `lucide-react` |
 | Styling | Plain CSS managed with custom properties on `:root`; one global stylesheet per page, no Tailwind or CSS-in-JS |
-| Routing | None — in-page anchors only; the docs page is a second HTML entry |
-| CI | GitLab CI on `node:20-alpine`: `npm ci && npm run build` (npmmirror registry) |
+| Routing | None — four standalone HTML entries (`index.html`, `docs.html`, `brand.html`, `services.html`) with in-page anchors |
+| CI | GitHub Actions (`.github/workflows/ci.yml`): `npm ci && npm run build` |
 
-All three entries share one header component (`src/site-header.jsx`): identical menu items, mobile drawer, language switch and contact CTA. The language choice persists in `localStorage` (`zebra-lang`) and applies to every page; the English docs bundle is loaded on demand. `vite.config.js` declares three Rollup inputs, so a single build produces `dist/index.html`, `dist/docs.html` and `dist/brand.html`. The docs and brand pages are separate HTML entries, not client-side routes.
+All four entries share one header component (`src/site-header.jsx`): identical menu items, mobile drawer, language switch and contact CTA. The language choice persists in `localStorage` (`zebra-lang`) and applies to every page; the English docs bundle is loaded on demand. `vite.config.js` declares four Rollup HTML inputs, so a single build produces `dist/index.html`, `dist/docs.html`, `dist/brand.html` and `dist/services.html` — standalone static HTML entries rather than client-side SPA routes.
 
 ## 🚀 Run locally
 
@@ -52,18 +53,19 @@ npm run preview    # serves the build on http://localhost:4173
 ```
 
 Both dev and preview bind `0.0.0.0`; `server.allowedHosts` permits `*.zops.org.cn` and `*.trycloudflare.com`
-so the site can be reached through a tunnel. On Windows, `serve-local.cmd` hosts `dist/` with Python's static
+for local preview tunnels. On Windows, `serve-local.cmd` hosts `dist/` with Python's static
 server (http://127.0.0.1:5180 by default). There are no test or lint scripts.
 
 ## 🧩 Pages
 
 | Page | Source | Content |
 |---|---|---|
-| Home | `index.html` → `src/main.jsx` | Positioning, a real admin screenshot and measured numbers, a capability index, a real-UI section, how it works, open source, contact (~6 screens) |
+| Home | `index.html` → `src/main.jsx` | Positioning, full service architecture diagram and measured numbers, capability index, real UI screenshots, how it works, open source & services, contact (~6 screens) |
 | Brand story | `brand.html` → `src/brand.jsx` | Twelve years on the front line, the name, mission / vision / value proposition, values and beliefs |
 | System docs | `docs.html` → `src/docs.jsx` | 15 chapters with a Chinese/English toggle, from architecture and permissions to the demo stack and known limits |
+| Services | `services.html` → `src/services.jsx` | Open Core commercial support and professional SRE / AI-ops consulting catalog |
 
-Home sections, by anchor: `#hero` (real screenshot + measured numbers), `#capabilities` (index list), `#screens` (real admin screenshots), `#how` (AI copy + collect → understand → decide → act + environments), `#opensource`, `#contact`. The brand story lives on its own page, `/brand.html`, linked from the top nav.
+Home sections, by anchor: `#hero` (service architecture diagram + measured numbers), `#capabilities` (index list), `#screens` (real admin screenshots), `#how` (AI copy + collect → understand → decide → act + environments), `#opensource`, `#contact`. The brand story (`/brand.html`) and commercial support catalog (`/services.html`) live on their own pages, linked from the top nav.
 
 The docs page covers: overview, architecture and services, identity and permissions, the write-operation loop,
 the AI tool surface, knowledge base and retrieval, alerting and response, release and infrastructure, audit and
@@ -94,29 +96,30 @@ least 0.25× its height. Brand originals and rules live in `logo/`; the site loa
 Motion respects `prefers-reduced-motion`: when a user asks for reduced motion, animations and smooth scrolling
 are turned off.
 
-Copy is not in locale files: all strings live in the `copy.zh` / `copy.en` objects in `src/copy.jsx` (shared by the
-home and brand pages) and must be edited in pairs. Several entries are positional array tuples, so reordering an element breaks
-rendering (see `CLAUDE.md`).
+Copy is not in external locale JSON files: strings live in `src/copy.jsx` (shared by the home and brand pages), `src/services.jsx`, and `src/docs*.jsx`, and must be edited in Chinese/English pairs. Several entries are positional array tuples, so reordering an element breaks rendering (see `CLAUDE.md`).
 
 ## 🖼️ Assets
 
 `public/brand/` holds the web-sized logo and symbol derivatives; `public/shots/` holds the real admin-console
-screenshots used by the hero and the `#screens` section (`tasks-detail.jpg` is a crop of the task table). `logo/`
+screenshots used by the `#screens` section (`tasks-detail.jpg` is a crop of the task table). `logo/`
 is the untouched brand kit, including `logo/README-品牌规范.md`.
 
 ## 🌐 Deployment
 
-`dist/` is plain static output; any static server, Nginx or CDN can host it. Because navigation is anchor-based
-and there is no client-side router, no history-fallback rule is needed — all three HTML entries must simply be
-reachable. The public instance is `web.zops.org.cn`: Cloudflare Tunnel to port 5173, behind Cloudflare Access.
+`dist/` is plain static output deployed on **Cloudflare Workers static assets** (`wrangler.toml` `[assets]` pointing at `./dist`), publicly served at `https://zops.org.cn` and `https://www.zops.org.cn` (with `web.zops.org.cn` retained for link compatibility):
+
+```bash
+npm run build
+CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler deploy
+```
+
+Because navigation is anchor-based and there is no client-side router, no SPA history-fallback rule is needed — all four HTML entries (`index.html`, `docs.html`, `brand.html`, `services.html`) are served directly.
 
 ## 📌 Known limitations
 
-- **The docs page is static**: it describes the platform, it does not query it. Numbers that change often
-  (tool counts, rule counts) are dated in the text.
-- **Deployment is behind Cloudflare Access** — there is no public, unauthenticated entry point.
-- **Bilingual coverage is partial**: the marketing and docs pages are bilingual, but section anchors and a few
-  diagram captions are Chinese-only.
+- **The docs page is static**: it describes the platform rather than querying live databases. Measured counts (routes, tools, verification rules) are dated `2026-12` in the text and updated alongside releases.
+- **No full-text search index**: searching within the docs relies on the chapter sidebar and browser find (`Ctrl+F`).
+- **No third-party analytics**: no GA or tracking scripts are embedded; traffic is observed solely from Cloudflare Workers edge metrics.
 
 ## 📄 License
 
@@ -124,5 +127,4 @@ Apache License 2.0. See [`LICENSE`](LICENSE); attribution notices are in [`NOTIC
 
 ## 🔗 Related repositories
 
-The platform is split across repositories in the private `zebra-ops` GitLab group; see [`../zebra-ops`](../zebra-ops)
-for the full map. This repository is the website, the brand story page and the system documentation page and holds no business logic.
+ZebraOps is open-sourced across 11 public repositories under the GitHub [`ZebraOps`](https://github.com/ZebraOps) organization (Apache-2.0); see [`zebraops`](https://github.com/ZebraOps/zebraops) for the full map. This repository holds the public website, brand story, system documentation and services catalog, with no backend business logic.

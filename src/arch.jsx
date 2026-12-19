@@ -35,7 +35,7 @@ export default function ArchDiagram({ lang = "zh" }) {
     consoleSub: en ? "React · single page app" : "React · 单页应用",
     gateway: en ? "ZebraGateway · single entry" : "ZebraGateway · 统一入口",
     gatewaySub: en ? "JWT · routes · allowlist" : "JWT 鉴权 · 动态路由 · 白名单",
-    svcLabel: en ? "SERVICES × 6" : "业务服务 × 6",
+    svcLabel: en ? "BACKEND SERVICES × 6" : "后端服务 × 6",
     data: en ? "PostgreSQL (pgvector) · Redis" : "PostgreSQL（pgvector）· Redis",
     ext: en
       ? "External: Kubernetes · GitLab/Jenkins/Harbor · LLM provider"

@@ -2,27 +2,28 @@
 
 [English](./README.en.md) | 中文
 
-ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，单页、双语，
-着色黑白灰为基底、**安全橙**作强调色。独立仓库：`https://github.com/ZebraOps/zebra-web`
-（私有 GitLab `zebra-ops` 组），只有静态前端，不含业务逻辑。
+ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，4 个独立 HTML 多页入口、中英双语，
+着色黑白灰为基底、**安全橙**作强调色。公开开源仓库：`https://github.com/ZebraOps/zebra-web`
+（GitHub `ZebraOps` 组织，Apache-2.0），纯静态前端，不含后端业务逻辑。
 
 > 黑白分明，运维有道。<br>Distinctive Clarity, Masterful Operations.
 
-<!-- zebra-platform-map: 各仓库同一份，改一处要跟着改其余 9 个 -->
-> **ZebraOps 平台的一个服务。** 官网 <https://zops.org.cn> · 系统文档 <https://zops.org.cn/docs> · 一条命令起全套演示见 [ZebraDemo](https://github.com/ZebraOps/zebraops)
+<!-- zebra-platform-map: 各仓库同一份，改一处要跟着改其余 10 个 -->
+> **ZebraOps 平台仓库导航（11 个公开仓，Apache-2.0）。** 官网 <https://zops.org.cn> · 系统文档 <https://zops.org.cn/docs> · 一条命令起全套演示见 [zebraops](https://github.com/ZebraOps/zebraops)（源仓 [ZebraDemo](https://github.com/ZebraOps/zebra-demo)）
 
-| 服务 | 职责 | 端口 |
+| 仓库 / 服务 | 职责 | 端口 |
 | --- | --- | --- |
 | [ZebraGateway](https://github.com/ZebraOps/zebra-gateway) | 唯一入口：JWT 认证、动态路由、白名单、访问日志 | 4121 |
 | [ZebraRBAC](https://github.com/ZebraOps/zebra-rbac) | 用户 / 部门 / 角色 / 权限点 / 菜单树 | 4122 |
 | [ZebraCICD](https://github.com/ZebraOps/zebra-cicd) | 应用、构建、发布、K8s 集群与主机 | 4123 |
 | [ZebraRAG](https://github.com/ZebraOps/zebra-rag) | 知识库、切片、检索、评测 | 4124 |
-| [ZebraAgent](https://github.com/ZebraOps/zebra-agent) | 智能体、MCP 工具面、小马助手 | 4125 |
+| [ZebraAgent](https://github.com/ZebraOps/zebra-agent) | 智能体控制面、MCP 工具面、小马助手 | 4125 / 4126 |
 | [ZebraAlert](https://github.com/ZebraOps/zebra-alert) | 告警接入、归一、降噪、值班、事件 | 4127 |
 | [ZebraJob](https://github.com/ZebraOps/zebra-job) | 调度内核、多步编排、审批、重试 | 4128 |
-| [ZebraAdmin](https://github.com/ZebraOps/zebra-admin) | 控制台（React，唯一前端） | 4120 |
-| [**ZebraWeb**](https://github.com/ZebraOps/zebra-web) | 官网（静态单页，双语） | 5173 |
-| [ZebraDemo](https://github.com/ZebraOps/zebraops) | 演示栈编排 + 项目总览 | 8080 |
+| [ZebraAdmin](https://github.com/ZebraOps/zebra-admin) | 管理控制台（React，唯一前端） | 4120 |
+| [**ZebraWeb**](https://github.com/ZebraOps/zebra-web) | 对外官网与系统文档（静态多页，双语） | — |
+| [ZebraDemo](https://github.com/ZebraOps/zebra-demo) | 一键演示栈源仓（13 容器编排、种子、验收） | 8080 (demo) |
+| [zebraops](https://github.com/ZebraOps/zebraops) | 项目门面、架构与运维总文档、同步演示栈 | — |
 
 [![ci](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebra-web/actions/workflows/ci.yml)
 
@@ -30,15 +31,16 @@ ZebraOps（斑马智能运维平台）的对外官网：React 18.3 + Vite 6，�
 
 | 页面 | 内容 |
 |---|---|
-| 首页 `index.html` → `src/main.jsx` | 品牌主张 + 真实后台截图 + 实测数据、能力索引、真实界面、如何工作、开源、联系（约 6 屏） |
+| 首页 `index.html` → `src/main.jsx` | 品牌主张 + 整服务架构图 + 实测数据、能力索引、真实界面、如何工作、开源与服务、联系（约 6 屏） |
 | 品牌故事 `brand.html` → `src/brand.jsx` | 十二年一线经历、命名由来、使命 / 愿景 / 价值主张、价值观与信念 |
 | 系统文档 `docs.html` → `src/docs.jsx` | 15 章，支持中英文切换：架构与服务、身份与权限、写操作闭环、AI 工具面、知识库、告警、发布、审计回放、演示栈、部署、设计系统、仓库地图与已知边界 |
+| 技术服务 `services.html` → `src/services.jsx` | Open Core 商业支持与专业技术服务目录（SRE 咨询、AI 运维落地、私有化部署、定制开发与年度支持） |
 | 品牌规范 | `docs/BRAND-STRATEGY.md`、`docs/BRAND.md`、`docs/DESIGN-legacy.md` |
 
-公网：`web.zops.org.cn`（Cloudflare Tunnel → 5173，前置 Cloudflare Access）。
+公网：`https://zops.org.cn` / `https://www.zops.org.cn`（Cloudflare Workers 静态资源托管，`web.zops.org.cn` 保留兼容，公开访问）。
 
-`vite.config.js` 配了三个 Rollup 入口，一次构建同时产出 `dist/index.html`、`dist/docs.html` 与 `dist/brand.html`；
-文档页和品牌页都是独立 HTML 入口，不是 SPA 路由。
+`vite.config.js` 配了四个 Rollup HTML 入口，一次构建同时产出 `dist/index.html`、`dist/docs.html`、`dist/brand.html` 与 `dist/services.html`；
+各页均为独立静态 HTML 入口，不是客户端 SPA 路由。
 
 ## 🚀 快速开始
 
@@ -51,9 +53,9 @@ npm run build      # 产出 dist/
 npm run preview    # 预览构建产物 http://localhost:4173
 ```
 
-- 开发 / 预览都绑定 `0.0.0.0`；`server.allowedHosts` 放行 `*.zops.org.cn` 与 `*.trycloudflare.com`，便于经隧道访问。
+- 开发 / 预览都绑定 `0.0.0.0`；`server.allowedHosts` 放行 `*.zops.org.cn` 与 `*.trycloudflare.com`，便于本地联调访问。
 - Windows 下可用 `serve-local.cmd` 以 Python 静态服务器托起 `dist/`（默认 http://127.0.0.1:5180）。
-- 仓库没有测试 / lint 脚本。CI（`.gitlab-ci.yml`）在 `node:20-alpine` 上跑 `npm ci && npm run build`，用 npmmirror 源加速。
+- 仓库没有测试 / lint 脚本。GitHub Actions CI（`.github/workflows/ci.yml`）执行 `npm ci && npm run build` 校验生产构建。
 
 ## 🎨 设计系统
 
@@ -81,56 +83,62 @@ npm run preview    # 预览构建产物 http://localhost:4173
 
 | 区块 | 内容 | 锚点 |
 | --- | --- | --- |
-| Hero | 品牌主张 + 真实后台截图（任务表裁切）+ 4 个实测数字 | `#hero` |
+| Hero | 品牌主张 + 整服务架构图 + 4 个实测数字 | `#hero` |
 | 产品能力 | 6 项能力索引（编号列表，非卡片） | `#capabilities` |
 | 真实界面 | 3 张真实后台截图（构建任务 / 项目管理 / 用户权限），非设计稿 | `#screens` |
 | 如何工作 | AI 能力说明 + COLLECT → UNDERSTAND → DECIDE → ACT 四阶段 + 适用环境 | `#how` |
-| 开源 | Apache-2.0、真实项目规模、系统文档与演示栈入口 | `#opensource` |
+| 开源 | Apache-2.0、真实项目规模、系统文档、演示栈与技术服务入口 | `#opensource` |
 | 联系 | 邮件入口 | `#contact` |
 
-品牌故事已独立为 `/brand.html`，顶部导航「品牌故事」直达。
+品牌故事独立为 `/brand.html`，技术服务目录独立为 `/services.html`，顶部导航均可直达。
 
 文档页 `/docs.html` 共 15 章，从架构、权限、写操作闭环，到 AI 工具面、知识库、告警、发布、
 审计回放、演示栈、部署、设计系统、仓库地图与已知边界；通过页头的中/EN 按钮切换中英文。
 
 ## ✍️ 文案与联系方式
 
-- 所有文案在 `src/copy.jsx` 的 `copy.zh` / `copy.en`（首页与品牌页共用），两种语言必须同步改。
+- 文案维护在 `src/copy.jsx`（首页与品牌页共用）、`src/services.jsx` 与 `src/docs*.jsx`，中英两种语言必须同步修改。
   `features` / `stages` / `useCases` / `metrics` 是**按位置解构的数组元组**，改顺序会错位，见 `CLAUDE.md`。
 - 联系方式：`iamnumachen@gmail.com`（底部 CTA 与页脚「联系方式」）。换邮箱时全局搜索该地址。
-- 语言选择保存在浏览器 `localStorage`（键 `zebra-lang`），首页 / 品牌 / 文档三页共享，并随页面切换保留。
+- 语言选择保存在浏览器 `localStorage`（键 `zebra-lang`），全站四个独立 HTML 页面共享，并随页面切换保留。
 
 ## 📁 目录
 
 ```text
 zebra-web/
 ├── index.html              # 首页入口
-├── docs.html               # 文档页入口
-├── brand.html              # 品牌故事入口
-├── vite.config.js          # 三入口 + 0.0.0.0 + 隧道 allowedHosts
+├── docs.html               # 系统文档页入口
+├── brand.html              # 品牌故事页入口
+├── services.html           # 技术服务页入口
+├── vite.config.js          # 四入口 Rollup 构建配置
+├── wrangler.toml           # Cloudflare Workers 静态资源部署配置
 ├── serve-local.cmd         # Windows 下用 Python 托管 dist/
 ├── public/
 │   ├── brand/              # 网页用 logo / symbol
-│   ├── shots/              # 真实后台截图（首页 Hero / 真实界面）；tasks-detail.jpg 为任务表裁切
+│   ├── shots/              # 真实后台截图（首页真实界面区块）
 │   └── favicon*            # 安全橙底 + 白 Z
 ├── logo/                   # 品牌资产包（原始文件 + 规范）
 └── src/
     ├── main.jsx            # 首页 UI
+    ├── arch.jsx            # 首屏整服务架构图（SVG）
     ├── copy.jsx            # 双语文案（首页 / 品牌页共用）
-    ├── site-header.jsx     # 全站共用导航（首页 / 品牌 / 文档三页复用）
-    ├── style.css           # 首页全局样式（按区块一行一条规则）
+    ├── site-header.jsx     # 全站共用导航（四页复用）
+    ├── site-footer.jsx     # 全站共用页脚
+    ├── style.css           # 首页全局样式
     ├── docs.jsx            # 文档页骨架 + 中文 15 章内容
     ├── docs-en.jsx         # 文档页英文 15 章内容
     ├── doc-ui.jsx          # 文档页共用的小组件（标题/表格/代码/提示）
     ├── docs.css            # 文档页样式
     ├── brand.jsx           # 品牌故事页
-    └── brand.css           # 品牌页样式
+    ├── brand.css           # 品牌页样式
+    ├── services.jsx        # 技术服务与商业支持页
+    └── services.css        # 技术服务页样式
 ```
 
 ## 🌐 部署
 
 `npm run build` 后的 `dist/` 是纯静态文件。页面内用锚点跳转、没有前端路由，
-因此不需要 history fallback；三个 HTML 入口（`index.html` / `docs.html` / `brand.html`）都要能直接访问。
+因此不需要 history fallback；四个 HTML 入口（`index.html` / `docs.html` / `brand.html` / `services.html`）都要能直接访问。
 
 **线上跑在 Cloudflare Workers（静态资源）+ 自定义域名**，三个域名指向同一个 Worker：
 
@@ -151,18 +159,18 @@ CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler deploy
 > 为什么不用 Cloudflare Pages：`cf` CLI 已经不支持 legacy Pages（会提示改用 `cf deploy`），
 > Workers + assets 是同一条线且自定义域名更省事。也不要再用 Tunnel 把 Vite dev server 暴露到公网。
 
-
 ## 🚧 已知限制
 
 - **截图是静态文件**（`public/shots/`），产品改版后要手动重截；没有自动截图流水线。
-- **文档页与各服务 README 是两份文本**，靠人同步：路由数、工具数这类数字改了要两边一起改。
-- 纯静态单页，没有站内搜索索引，文档里检索只能靠浏览器 Ctrl+F。
-- 官网不接任何分析脚本（没有 GA / 埋点），流量只能看 nginx 日志。
+- **文档页与各服务 README 是两份文本**，靠人同步：路由数、工具数这类数字改了要两边一起改（当前基线 `2026-12`）。
+- 纯静态多页站，没有站内全文搜索索引，文档里检索依靠左侧章节目录与浏览器 `Ctrl+F`。
+- 官网不接任何第三方分析脚本（没有 GA / 埋点），流量只看 Cloudflare Workers 边缘指标。
+
 ## 📄 License
 
 [Apache-2.0](./LICENSE)，署名见 [NOTICE](./NOTICE)。
 
 ## 🔗 相关仓库
 
-平台按仓库拆分，托管在私有 GitLab（`zebra-ops` 组），完整清单见 [`../zebra-ops`](../zebra-ops) 的仓库地图。
-本仓库是官网、品牌故事页与系统文档页，不含业务逻辑。
+平台共 11 个公开仓库，以 Apache-2.0 协议托管在 GitHub [`ZebraOps`](https://github.com/ZebraOps) 组织，完整清单见 [`zebraops`](https://github.com/ZebraOps/zebraops) 的仓库地图。
+本仓库是对外官网、品牌故事页、系统文档页与技术服务目录，不含后端业务逻辑。

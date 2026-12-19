@@ -12,7 +12,7 @@ export function EnContent() {
         implementation details, measured numbers, and the parts that are not finished yet.
       </p>
       <div className="doc-hero-meta">
-        <span>15 chapters</span><span>·</span><span>2026-11</span><span>·</span>
+        <span>15 chapters</span><span>·</span><span>2026-12</span><span>·</span>
         <span>Platform v1.0</span>
       </div>
     </div>
@@ -33,23 +33,25 @@ export function EnContent() {
           ["Writes must close the loop", "dry-run + approval + Verify + rollback declaration; missing any one disqualifies the tool", "The tool never enters the model's visible list"]
         ]}
       />
-      <H3>Current scale (measured 2026-11)</H3>
+      <H3>Current scale (measured 2026-12)</H3>
       <Table
         head={["Metric", "Value", "How it was checked"]}
         rows={[
           ["Routes / exposed", "287 / 270", "contracts/routes_actual.yaml"],
           ["Callable actions", "270 (read 126 / write 107 / destructive 37)", "counts expanded from catalog.yaml"],
-          ["Tools", "46 (read 13 / write 8 / destructive 25)", "catalog.yaml"],
+          ["Tools", "46 (read 13 / write 8 / destructive 25); MCP adds 4 control-plane + 1 rag_query = 51", "catalog.yaml + server.py"],
           ["Write operations / verification rules", "144 writes / 126 rules (strong 47 · medium 13 · weak 66) · 18 unverifiable", "gen_verify_all.py --check"],
           ["Knowledge-base corpus", "23 documents / 80 chunks / 12,975 characters", "chunks table"],
-          ["Admin console pages", "13 top-level menus / 62 routes", "ZebraAdmin/src/router/routes.tsx"]
+          ["Admin console pages", "7 top-level menu groups (61 menu items) / 69 frontend routes", "ZebraAdmin/src/router/routes.tsx"]
         ]}
         small
       />
       <Note title="Why interface count is not tool count">
-        287 → 46 is <strong>convergence</strong>, not deletion. One <code>cicd_k8s</code> tool
-        covers ten actions such as list / get_pods / delete / restart; parameters decide the
-        behavior. The model sees “restart a service”, not 287 URLs.
+        287 → 46 is <strong>convergence</strong>, not deletion. Broad K8s routes were split by
+        resource into 15 focused tools such as <code>cicd_k8s_pods</code>, <code>cicd_k8s_workloads</code>
+        {" "}and <code>cicd_k8s_cluster</code>; a single <code>cicd_k8s_workloads</code> tool aggregates
+        six actions across queries, Pod listing, resource quotas, scaling and rolling restarts.
+        Parameters decide the behavior, so the model sees “restart a workload”, not 287 scattered URLs.
       </Note>
     </section>
 
@@ -57,9 +59,10 @@ export function EnContent() {
     <section className="doc-section">
       <H2 id="architecture" num="02">Architecture and services</H2>
       <P>
-        Nine first-party services plus five infrastructure pieces. Every external request
-        enters through the gateway, and no frontend connects directly to a business service —
-        that is the precondition for the permission model.
+        Eight platform services (nine running processes, with ZebraAgent split into control plane
+        and Xiaoma) plus five infrastructure pieces. Every external request enters through the
+        gateway, and no frontend connects directly to a backend service — that is the precondition
+        for the permission model.
       </P>
       <Table
         head={["Service", "Port", "Stack", "Responsibility"]}
@@ -73,7 +76,7 @@ export function EnContent() {
           ["Xiaoma assistant", "4126", "FastAPI + SSE", "Conversation runtime: loop / tools / memory / billing"],
           ["ZebraAlert", "4127", "FastAPI", "Alert intake / normalization / correlation / suppression / routing / playbook trigger"],
           ["ZebraJob", "4128", "FastAPI", "Scheduling and orchestration: conditions, verification, human approval, parameterization"],
-          ["PostgreSQL", "15432", "PG 16 + pgvector", "Four business databases + all audit tables"],
+          ["PostgreSQL", "15432", "PG 16 + pgvector", "Six business databases + all audit tables"],
           ["Redis", "6379", "Redis", "CICD async queues and cache"],
           ["Jenkins", "9080", "Self-built LTS image", "Pipeline execution"],
           ["registry", "5000", "registry:2", "Image registry"],
@@ -88,24 +91,26 @@ ZebraAdmin :4120 ──fetch──▶ ZebraGateway :4121
                               │ 1. verify JWT
                               │ 2. method + uri → RBAC decision (TTL cache)
                               │ 3. reverse proxy
-              ┌───────────────┼───────────────┬──────────────┐
-              ▼               ▼               ▼              ▼
-        ZebraRBAC       ZebraCICD       ZebraRAG      ZebraAgent
-          :4122           :4123           :4124          :4125
-              └───────────────┴───────┬───────┴──────────────┘
-                                      ▼
-                              PostgreSQL :15432`}</Code>
-      <Code label="Xiaoma is a separate path with the same destination">{`Xiaoma :4126 ──MCP(stdio)──▶ MCP server (43 tools)
+      ┌───────────┬───────────┼───────────┬───────────┬───────────┐
+      ▼           ▼           ▼           ▼           ▼           ▼
+  ZebraRBAC   ZebraCICD   ZebraRAG   ZebraAgent  ZebraAlert   ZebraJob
+    :4122       :4123       :4124       :4125       :4127       :4128
+      └───────────┴───────────┴─────┬─────┴───────────┴───────────┘
+                                    ▼
+                            PostgreSQL :15432`}</Code>
+      <Code label="Xiaoma is a separate path with the same destination">{`Xiaoma :4126 ──MCP(stdio)──▶ MCP server (46 tools; +4 control-plane +1 rag_query = 51)
              ──HTTP + on-behalf-of JWT──▶ Gateway :4121`}</Code>
       <H3>Data layers</H3>
       <Table
         head={["Database", "Contents"]}
         rows={[
           ["zebra_rbac", "Users, groups, roles, permission points, menus, organizations, positions"],
-          ["zebra_gateway", "Dynamic route table, allowlist"],
-          ["zebra_cicd", "Repositories, applications, environments, templates, deployment records, K8s clusters, machines"],
-          ["zebra_rag", "Documents, chunks, embeddings (pgvector, 1536 dimensions)"],
-          ["zebra_cicd (17 agent_* tables, key ones below)", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
+          ["zebra_gateway", "Dynamic route table, allowlist, access logs"],
+          ["zebra_cicd", "Repositories, applications, environments, templates, deployment records, approvals (deploy_approvals), K8s clusters, machines"],
+          ["zebra_rag", "Documents, chunks, embeddings (pgvector, 1536 dimensions), retrieval & platform_config (30 items)"],
+          ["zebra_alert", "Alert sources, alert instances, event timelines, notification logs, silences, active probes, channels/routes/on-call, playbook bindings"],
+          ["zebra_job", "Job definitions, execution history (job_runs), leader leases (job_locks), approval requests and domain routing rules"],
+          ["zebra_cicd (agent_* control-plane tables, key ones below)", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
         ]}
       />
       <Note title="Why audit tables share the release database">
@@ -201,13 +206,14 @@ RBAC decides: does this person's role hold this permission?`}</Code>
       />
       <H3>Verification strength: no pretending everything can be verified</H3>
       <P>
-        129 write operations, 122 verification rules, <strong>0 uncovered</strong>. Rules are
-        graded by confidence: <strong>strong 48</strong> (assert specific field values),
-        <strong>medium 13</strong> (re-read using the returned id), and
-        <strong>weak 61</strong> (only proves the endpoint returned 2xx,
-        <em>not that the change was correct</em>). Another 7 actions
-        (<code>exec</code> / <code>connect</code> kinds) are explicitly marked unverifiable,
-        because their output exists only on the target machine.
+        144 write operations, 126 verification rules, 18 explicitly marked unverifiable, <strong>0 uncovered</strong>. Rules are
+        graded by confidence: <strong>strong 47</strong> (assert specific field values),
+        {" "}<strong>medium 13</strong> (re-read using the returned id), and
+        {" "}<strong>weak 66</strong> (only proves the endpoint returned 2xx,
+        {" "}<em>not that the change was correct</em>). Another 18 actions
+        (<code>exec</code> / <code>connect</code> / one-shot trigger kinds) are explicitly marked unverifiable,
+        because their output exists only on the target machine or transient stream (<code>126 + 18 = 144</code>;
+        merging handwritten and generated rule files yields 131 effective runtime rules).
       </P>
       <Note tone="warn" title="State this clearly">
         Dressing a weak verification up as strong is handing yourself a fake acceptance
@@ -225,26 +231,30 @@ RBAC decides: does this person's role hold this permission?`}</Code>
         tool declaration hard-codes three things: the action list, each action's risk level,
         and the risk ceiling.
       </P>
-      <Code label="tools/catalog.yaml excerpt">{`cicd_k8s:
-  name_zh: Kubernetes clusters
+      <Code label="tools/catalog.yaml excerpt">{`- name: cicd_k8s_pods
+  service: cicd
+  resource: k8s_pods
   risk_max: destructive
   actions:
-    list:     { method: GET,    path: /cicd/api/k8s/clusters }
-    get_pods: { method: GET,    path: /cicd/api/k8s/clusters/{id}/pods }
-    delete:   { method: DELETE, path: /cicd/api/k8s/clusters/{id}/pods/{name} }
-    restart:  { method: POST,   path: /cicd/api/k8s/clusters/{id}/deployments/{name}/restart }`}</Code>
+    - { id: get_pods, action: get,    risk: read,        method: GET,    gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods }
+    - { id: get_logs, action: get,    risk: read,        method: GET,    gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{pod}/logs }
+    - { id: delete,   action: delete, risk: destructive, method: DELETE, gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{namespace}/{name} }
+    - { id: exec,     action: exec,   risk: destructive, method: POST,   gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{pod}/exec }`}</Code>
       <P>
-        The model sees <code>cicd_k8s(action="get_pods", cluster_id=1)</code>, not a
-        hand-assembled URL. <strong>The risk ceiling decides visibility</strong>: destructive
-        tools never appear in the tools list in read mode, so the model never even gets the
-        chance to “want to call” them.
+        The model sees <code>cicd_k8s_pods(action="get_pods", cluster_id=1)</code>, not a
+        hand-assembled URL. <strong>Visibility is trimmed per action risk</strong>: read-only mode
+        does not blindly hide an entire mixed tool; instead it strips non-<code>read</code> write and
+        destructive entries directly out of the tool's <code>action</code> enum (hiding the tool only
+        when zero readable actions remain), so the model never gets the chance to pass a mutating
+        action. Beyond the 46 contract tools, the MCP server registers 4 control-plane tools and 1
+        {" "}<code>rag_query</code> tool (51 MCP tools total).
       </P>
       <Table
         head={["Current tool surface", "Value"]}
         rows={[
-          ["Total tools", "43"],
-          ["read / write / destructive tools", "13 / 6 / 24"],
-          ["Total actions (read / write / destructive)", "237 (108 / 93 / 36)"]
+          ["Total tools", "46"],
+          ["read / write / destructive tools", "13 / 8 / 25"],
+          ["Total actions (read / write / destructive)", "270 (126 / 107 / 37)"]
         ]}
         small
       />
@@ -283,7 +293,7 @@ Retrieve: question ─▶ embedding ─▶ vector recall ─▶ threshold filter
           ["Embedding model", "text-embedding-v4 for all chunks", "chunks.embedding_model"],
           ["Evaluation", "Recall 100% / MRR 0.967 / refusal 100% / false refusal 0%", "logs/kb-eval/v10-chunker-fix.json"],
           ["Full rebuild", "23 documents in 10.5 seconds", "rebuild-embeddings.py --apply"],
-          ["API", "16 business endpoints", "/openapi.json"]
+          ["API", "28 business endpoints (31 routes total)", "/openapi.json"]
         ]}
         small
       />
@@ -358,13 +368,13 @@ Retrieve: question ─▶ embedding ─▶ vector recall ─▶ threshold filter
           ["Trigger", "Manual / batch / scheduled; a version can be pinned (commit / tag / timestamp)", "deploy_task"],
           ["Build", "Jenkins pipeline, build template + parameter template", "build log + image tag"],
           ["Deploy", "K8s Deployment / native services, separated by environment", "application_deployment"],
-          ["Approval", "Production releases can require human approval, with auto-reject on timeout", "agent_approval / approval record"],
+          ["Approval", "Production releases can require human approval, with auto-reject on timeout", "deploy_approvals"],
           ["Verify", "Post-deploy health checks (Pod readiness, /healthz probe)", "verify result written back to the task"],
           ["Rollback", "Roll back by version, preserving the rollback_of relation", "task chain"]
         ]}
       />
       <P>
-        Task state machine: <code>pending → running → success | failed | cancelled</code>.
+        Task state machine: <code>PENDING / PENDING_APPROVAL → BUILDING → PUSHING → DEPLOYING → SUCCESS | FAILED | CANCELLED</code>.
         Failure is not a dead end — every row in the table has “redeploy”.
       </P>
       <H3>K8s and hosts</H3>
@@ -408,12 +418,12 @@ Retrieve: question ─▶ embedding ─▶ vector recall ─▶ threshold filter
     <section className="doc-section">
       <H2 id="demo" num="10">One-command demo stack</H2>
       <P>
-        The whole platform fits into 12 long-running containers plus a one-shot seed. It starts
+        The whole platform fits into 13 long-running containers plus a one-shot seed. It starts
         with one command and needs no model key — the model runs against an in-container stub.
       </P>
-      <Code label="Up / verify / down">{`cd zebra-ops
+      <Code label="Up / verify / down">{`cd zebraops
 bash demo/up.sh          # build + start the stack + seed data
-bash demo/verify.sh      # acceptance: health, login, data, SSE
+bash demo/verify.sh      # acceptance (13 assertion sections): health, login, data, SSE, etc.
 docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
       <Table
         head={["Service", "Demo port", "Dev port"]}
@@ -427,7 +437,8 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           ["xiaoma", "5126", "4126"],
           ["alert", "5127", "4127"],
           ["job", "5128", "4128"],
-          ["stub (stub model)", "5199", "—"],
+          ["stub (stub model)", "5199", "4199"],
+          ["slow (in-network slow target)", "5133 (in-container)", "—"],
           ["postgres", "55432", "15432"],
           ["redis", "56379", "6379"]
         ]}
@@ -446,8 +457,10 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
     <section className="doc-section">
       <H2 id="deploy" num="11">Deployment and entry points</H2>
       <P>
-        The current form is “running on one machine”: every service binds 127.0.0.1, public
-        access comes in through Cloudflare Tunnel, and there is no port mapping or public IP.
+        The public website is a pure static bundle running on Cloudflare Workers static assets,
+        independent of the host machine; the admin console and Jenkins run in “single-machine”
+        form: every service binds 127.0.0.1, public access comes in through Cloudflare Tunnel,
+        and there is no port mapping or public IP.
       </P>
       <Table
         head={["Domain", "Points to", "Protection"]}
@@ -508,18 +521,21 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
           ["zebra-rbac", "Permission center: users, groups, roles, menus, organizations", "FastAPI + PG"],
           ["zebra-cicd", "Release center + infrastructure + K8s operations", "Go / Gin"],
           ["zebra-rag", "Knowledge base: ingestion, retrieval, evaluation", "FastAPI + pgvector"],
-          ["zebra-agent", "Tool surface (MCP), control plane, Xiaoma assistant, docs", "Python"],
+          ["zebra-agent", "Tool surface (MCP), control plane, Xiaoma assistant, architecture docs", "Python"],
           ["zebra-alert", "Alert intake / governance / routing / on-call / incident aggregation", "FastAPI + PG"],
           ["zebra-job", "Scheduling kernel: timers, orchestration, approval, risk tiering", "FastAPI + PG"],
-          ["zebra-ops", "One-command demo stack: orchestration, seed, acceptance", "Docker Compose"],
-          ["zebra-web", "Public website (this page lives here)", "React 18 + Vite"]
+          ["zebra-demo", "One-command demo stack source: 13-container orchestration, seed, 13-section acceptance", "Docker Compose"],
+          ["zebraops", "Project front door + synced demo stack + platform operations & governance docs", "Docs + Docker Compose"],
+          ["zebra-web", "Public website (4 standalone HTML entries; this page lives here)", "React 18 + Vite"]
         ]}
       />
       <P>
-        Ten repositories, one database. The original architecture and design documents live
-        under ZebraAgent's <code>docs/</code> (ARCHITECTURE, AI-NATIVE, RAG-ARCHITECTURE,
-        KNOWN-ISSUES and more); this page is their public-facing consolidation. The code for
-        this page lives in the zebra-web repository.
+        Eleven public repositories (hosted under the GitHub <code>ZebraOps</code> organization,
+        Apache-2.0), one PostgreSQL instance (six business databases). The original architecture
+        and operations documents live under ZebraAgent's <code>docs/</code> and zebraops's
+        {" "}<code>docs/</code> (ARCHITECTURE, AI-NATIVE, RAG-ARCHITECTURE, operations and more);
+        this page is their public-facing consolidation. The code for this page lives in the
+        zebra-web repository.
       </P>
     </section>
 
@@ -530,9 +546,9 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
       <Table
         head={["Limit", "Current state"]}
         rows={[
-          ["Verification strength", "Of 122 rules, 61 are weak (prove 2xx only) and 48 are strong; weak rules are still converging"],
+          ["Verification strength", "Of 126 rules, 66 are weak (prove 2xx only), 47 are strong and 13 are medium; weak rules are still converging"],
           ["Delete-type actions", "Write mode only opens read / write; delete is still not exposed to the model"],
-          ["External MCP servers", "Can be registered and probed, but not connected to the runtime"],
+          ["External MCP servers", "Connected to the Xiaoma runtime via persistent stdio / HTTP sessions; tool catalogs currently use a 60s cache without push invalidation"],
           ["Multi-tenancy", "No tenant isolation; one deployment serves one team"],
           ["High availability", "All single-instance; PG has no replica; a restart interrupts service"],
           ["Permission cache", "The gateway caches with a TTL, so permission changes take up to one TTL to apply"],
@@ -557,12 +573,13 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
       <Table
         head={["To learn about", "Where to go"]}
         rows={[
-          ["License / security / contributing / trademark", "zebra-ops: LICENSE, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, TRADEMARK.md"],
-          ["Deployment / upgrade / backup-restore / troubleshooting / configuration / capacity", "zebra-ops/docs/operations/"],
-          ["User guide / FAQ / glossary", "zebra-ops/docs/user-guide/, docs/glossary.md"],
-          ["Documentation master plan (42 indexed items)", "zebra-ops/docs/DOCS-PLAN.md"],
+          ["License / security / contributing / trademark", <><a href="https://github.com/ZebraOps/zebraops" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops</a>: LICENSE, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, TRADEMARK.md</>],
+          ["Deployment / upgrade / backup-restore / troubleshooting / configuration / capacity", <a href="https://github.com/ZebraOps/zebraops/tree/main/docs/operations" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/operations/</a>],
+          ["User guide / FAQ / glossary", <><a href="https://github.com/ZebraOps/zebraops/tree/main/docs/user-guide" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/user-guide/</a>, <a href="https://github.com/ZebraOps/zebraops/blob/main/docs/glossary.md" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>docs/glossary.md</a></>],
+          ["Documentation master plan (42 indexed items)", <a href="https://github.com/ZebraOps/zebraops/blob/main/docs/DOCS-PLAN.md" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/DOCS-PLAN.md</a>],
+          ["Demo stack source (orchestration / seed / acceptance)", <a href="https://github.com/ZebraOps/zebra-demo" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-demo</a>],
           ["Per-service schemas / configuration / error codes", "each repo's docs/schema.md, docs/configuration.md, docs/errors.md"],
-          ["Source code", "GitHub: github.com/ZebraOps (11 repositories, public, Apache-2.0)"]
+          ["Source code (11 public repos, Apache-2.0)", <>GitHub: <a href="https://github.com/ZebraOps" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>github.com/ZebraOps</a> (<a href="https://github.com/ZebraOps/zebraops" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops</a> · <a href="https://github.com/ZebraOps/zebra-demo" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-demo</a> · <a href="https://github.com/ZebraOps/zebra-admin" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-admin</a> · <a href="https://github.com/ZebraOps/zebra-gateway" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-gateway</a> · <a href="https://github.com/ZebraOps/zebra-rbac" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-rbac</a> · <a href="https://github.com/ZebraOps/zebra-cicd" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-cicd</a> · <a href="https://github.com/ZebraOps/zebra-rag" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-rag</a> · <a href="https://github.com/ZebraOps/zebra-agent" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-agent</a> · <a href="https://github.com/ZebraOps/zebra-alert" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-alert</a> · <a href="https://github.com/ZebraOps/zebra-job" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-job</a> · <a href="https://github.com/ZebraOps/zebra-web" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-web</a>)</>]
         ]}
         small
       />

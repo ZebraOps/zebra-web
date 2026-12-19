@@ -129,7 +129,7 @@ function Docs() {
               实测数字，以及还没做好的地方。
             </p>
             <div className="doc-hero-meta">
-              <span>15 章</span><span>·</span><span>2026-11</span><span>·</span>
+              <span>15 章</span><span>·</span><span>2026-12</span><span>·</span>
               <span>平台 v1.0</span>
             </div>
           </div>
@@ -149,23 +149,23 @@ function Docs() {
                 ["写操作必须闭环", "dry-run + 审批 + Verify + 回滚声明，缺一项不给模型调用资格", "该工具不进模型的可见列表"]
               ]}
             />
-            <H3>当前规模（2026-11 实测）</H3>
+            <H3>当前规模（2026-12 实测）</H3>
             <Table
               head={["指标", "数值", "怎么核的"]}
               rows={[
                 ["路由 / 暴露", "287 / 270", "contracts/routes_actual.yaml"],
                 ["可调用动作", "270（read 126 / write 107 / destructive 37）", "catalog.yaml 展开计数"],
-                ["工具", "46（read 13 / write 8 / destructive 25）", "catalog.yaml"],
+                ["工具", "46（read 13 / write 8 / destructive 25）；MCP 另含 4 控制面 + 1 rag_query = 51", "catalog.yaml + server.py"],
                 ["写操作 / 验证规则", "144 个写操作 / 126 条规则（strong 47 · medium 13 · weak 66）· 18 条不可验证", "gen_verify_all.py --check"],
                 ["知识库语料", "23 篇 / 80 块 / 12,975 字", "chunks 表"],
-                ["管理端页面", "13 个一级菜单 / 62 条路由", "ZebraAdmin/src/router/routes.tsx"]
+                ["管理端页面", "7 个一级菜单组（61 个菜单项）/ 69 条前端路由", "ZebraAdmin/src/router/routes.tsx"]
               ]}
               small
             />
             <Note title="为什么接口数不等于工具数">
-              287 → 46 是<strong>收敛</strong>，不是删减。一个 <code>cicd_k8s</code> 工具覆盖
-              list / get_pods / delete / restart 等 10 个动作，参数决定行为；
-              模型看到的是「重启服务」，不是 287 条 URL。
+              287 → 46 是<strong>收敛</strong>，不是删减。原先宽泛的 K8s 路由按资源拆分为 <code>cicd_k8s_pods</code>、
+              <code>cicd_k8s_workloads</code>、<code>cicd_k8s_cluster</code> 等 15 个精细工具；单个 <code>cicd_k8s_workloads</code>
+              就聚合了查询、Pod 列表、资源配额、扩缩容与滚动重启 6 个动作，参数决定行为，模型看到的是「重启工作负载」而非 287 条散乱 URL。
             </Note>
           </section>
 
@@ -173,8 +173,8 @@ function Docs() {
           <section className="doc-section">
             <H2 id="architecture" num="02">架构与服务</H2>
             <P>
-              九个自有服务 + 五个基础设施。所有外部请求只进网关，前端不直连任何业务服务 ——
-              这是权限模型成立的前提。
+              八个平台服务（九个运行进程，其中 ZebraAgent 拆分为控制面与小马两进程）+ 五个基础设施。
+              所有外部请求只进网关，前端不直连任何后端服务 —— 这是权限模型成立的前提。
             </P>
             <Table
               head={["服务", "端口", "技术栈", "职责"]}
@@ -188,7 +188,7 @@ function Docs() {
                 ["小马 assistant", "4126", "FastAPI + SSE", "对话 runtime：loop / 工具 / 记忆 / 计费"],
                 ["ZebraAlert", "4127", "FastAPI", "告警接入 / 归一 / 关联 / 抑制 / 推送 / 预案点火"],
                 ["ZebraJob", "4128", "FastAPI", "定时与编排：条件、验证、人工审批、参数化"],
-                ["PostgreSQL", "15432", "PG 16 + pgvector", "四个业务库 + 全部审计表"],
+                ["PostgreSQL", "15432", "PG 16 + pgvector", "六个业务库 + 全部审计表"],
                 ["Redis", "6379", "Redis", "CICD 异步队列与缓存"],
                 ["Jenkins", "9080", "LTS 自建镜像", "流水线执行"],
                 ["registry", "5000", "registry:2", "镜像仓库"],
@@ -203,24 +203,26 @@ ZebraAdmin :4120 ──fetch──▶ ZebraGateway :4121
                               │ 1. 验 JWT
                               │ 2. method + uri → RBAC 判定（带 TTL 缓存）
                               │ 3. 反代
-              ┌───────────────┼───────────────┬──────────────┐
-              ▼               ▼               ▼              ▼
-        ZebraRBAC       ZebraCICD       ZebraRAG      ZebraAgent
-          :4122           :4123           :4124          :4125
-              └───────────────┴───────┬───────┴──────────────┘
-                                      ▼
-                              PostgreSQL :15432`}</Code>
-            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（46 工具）
+      ┌───────────┬───────────┼───────────┬───────────┬───────────┐
+      ▼           ▼           ▼           ▼           ▼           ▼
+  ZebraRBAC   ZebraCICD   ZebraRAG   ZebraAgent  ZebraAlert   ZebraJob
+    :4122       :4123       :4124       :4125       :4127       :4128
+      └───────────┴───────────┴─────┬─────┴───────────┴───────────┘
+                                    ▼
+                            PostgreSQL :15432`}</Code>
+            <Code label="小马是另一条链路，但终点相同">{`小马 :4126 ──MCP(stdio)──▶ MCP server（46 契约工具 + 4 控制面 + 1 rag_query = 51）
              ──HTTP + on-behalf-of JWT──▶ Gateway :4121`}</Code>
             <H3>数据分层</H3>
             <Table
               head={["库", "内容"]}
               rows={[
                 ["zebra_rbac", "用户、组、角色、权限点、菜单、组织、岗位"],
-                ["zebra_gateway", "动态路由表、白名单"],
-                ["zebra_cicd", "仓库、应用、环境、模板、部署记录、K8s 集群、机器"],
-                ["zebra_rag", "文档、chunk、embedding（pgvector，1536 维）"],
-                ["zebra_cicd（agent_* 17 张，主要如下）", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
+                ["zebra_gateway", "动态路由表、白名单、访问日志"],
+                ["zebra_cicd", "仓库、应用、环境、模板、部署记录、审批记录（deploy_approvals）、K8s 集群、机器"],
+                ["zebra_rag", "文档、chunk、embedding（pgvector，1536 维）、检索与配置（platform_config 30 项）"],
+                ["zebra_alert", "告警源、告警实例、事件时间线、推送记录、静默、主动探针、通道/路由/值班表、预案绑定"],
+                ["zebra_job", "任务定义、执行历史（job_runs）、选主租约（job_locks）、审批单与业务域路由规则"],
+                ["zebra_cicd（agent_* 控制面表，主要如下）", "trace / tool_call / approval / incident / session / message / tool / skill / capability / memory / model / llm_call / mcp_server"]
               ]}
             />
             <Note title="审计表为什么和发布表同库">
@@ -309,11 +311,11 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
             />
             <H3>验证强度：不假装都能验</H3>
             <P>
-              144 个写操作，126 条验证规则，<strong>未覆盖 0</strong>。规则按可信度分三档：
-              <strong>strong 48</strong>（断言具体字段值）、<strong>medium 13</strong>（用返回的 id 回查）、
-              <strong>weak 61</strong>（只证明接口返回 2xx，<em>不证明事情做对了</em>）。
-              另有 7 个动作（<code>exec</code> / <code>connect</code> 类）明确标为不可验证，
-              因为输出只存在于目标机器上。
+              144 个写操作，126 条验证规则，18 个明确标为不可验证，<strong>未覆盖 0</strong>。规则按可信度分三档：
+              <strong>strong 47</strong>（断言具体字段值）、<strong>medium 13</strong>（用返回的 id 回查）、
+              <strong>weak 66</strong>（只证明接口返回 2xx，<em>不证明事情做对了</em>）。
+              另有 18 个动作（<code>exec</code> / <code>connect</code> / 一次性触发类）明确标为不可验证，
+              因为输出只存在于目标机器或瞬时通道上（<code>126 + 18 = 144</code>；运行时合并手写与自动规则去重后共 131 条有效规则）。
             </P>
             <Note tone="warn" title="这条要写清楚">
               把 weak 验证包装成 strong，等于给自己发一张假的验收单。
@@ -329,24 +331,26 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
               工具不是接口的镜像，是动作的语义聚合。工具声明里写死三件事：动作清单、每个动作的
               风险等级、风险上限。
             </P>
-            <Code label="tools/catalog.yaml 摘录">{`cicd_k8s:
-  name_zh: Kubernetes 集群
+            <Code label="tools/catalog.yaml 摘录">{`- name: cicd_k8s_pods
+  service: cicd
+  resource: k8s_pods
   risk_max: destructive
   actions:
-    list:     { method: GET,    path: /cicd/api/k8s/clusters }
-    get_pods: { method: GET,    path: /cicd/api/k8s/clusters/{id}/pods }
-    delete:   { method: DELETE, path: /cicd/api/k8s/clusters/{id}/pods/{name} }
-    restart:  { method: POST,   path: /cicd/api/k8s/clusters/{id}/deployments/{name}/restart }`}</Code>
+    - { id: get_pods, action: get,    risk: read,        method: GET,    gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods }
+    - { id: get_logs, action: get,    risk: read,        method: GET,    gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{pod}/logs }
+    - { id: delete,   action: delete, risk: destructive, method: DELETE, gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{namespace}/{name} }
+    - { id: exec,     action: exec,   risk: destructive, method: POST,   gw_path: /cicd/api/k8s/clusters/{cluster_id}/pods/{pod}/exec }`}</Code>
             <P>
-              模型看到的是 <code>cicd_k8s(action="get_pods", cluster_id=1)</code>，不是拼 URL。
-              <strong>风险上限决定可见性</strong>：destructive 的工具在读模式下不会出现在 tools 列表里，
-              模型连「想调用」的机会都没有。
+              模型看到的是 <code>cicd_k8s_pods(action="get_pods", cluster_id=1)</code>，不是拼 URL。
+              <strong>按动作风险裁剪可见性</strong>：只读模式下并不是粗暴隐藏整个工具，而是将工具内非 <code>read</code>
+              的写 / 高危动作直接从 <code>action</code> 枚举中裁掉（裁剪后若无可读动作才整工具隐藏），
+              模型连传入写动作参数的机会都没有。除 46 个契约工具外，MCP Server 另注册 4 个控制面工具与 1 个 <code>rag_query</code>，共 51 个 MCP 工具。
             </P>
             <Table
               head={["当前工具面", "数值"]}
               rows={[
-                ["工具总数", "43"],
-                ["read 工具 / write 工具 / destructive 工具", "13 / 6 / 24"],
+                ["工具总数", "46"],
+                ["read 工具 / write 工具 / destructive 工具", "13 / 8 / 25"],
                 ["动作总数（read / write / destructive）", "270（126 / 107 / 37）"]
               ]}
               small
@@ -384,7 +388,7 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
                 ["块所属模型", "全部 text-embedding-v4", "chunks.embedding_model"],
                 ["评测", "Recall 100% / MRR 0.967 / 拒答 100% / 误拒 0%", "logs/kb-eval/v10-chunker-fix.json"],
                 ["全量重建", "23 篇 10.5 秒", "rebuild-embeddings.py --apply"],
-                ["接口", "16 条业务接口", "/openapi.json"]
+                ["接口", "28 条业务接口（总路由 31 条）", "/openapi.json"]
               ]}
               small
             />
@@ -451,13 +455,13 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
                 ["触发", "手动 / 批量 / 定时；可指定版本（commit / tag / 时间戳）", "deploy_task"],
                 ["构建", "Jenkins 流水线，构建模板 + 参数模板", "构建日志 + 镜像 tag"],
                 ["部署", "K8s Deployment / 原生服务，按环境区分", "application_deployment"],
-                ["审批", "生产发布可要求人工审批，超时自动拒绝", "agent_approval / 审批记录"],
+                ["审批", "生产发布可要求人工审批，超时自动拒绝", "deploy_approvals"],
                 ["验证", "部署后健康检查（Pod 就绪、/healthz 探测）", "verify 结果写回任务"],
                 ["回滚", "按版本回滚，保留 rollback_of 关系", "任务链"]
               ]}
             />
             <P>
-              任务状态机：<code>pending → running → success | failed | cancelled</code>，
+              任务状态机：<code>PENDING / PENDING_APPROVAL → BUILDING → PUSHING → DEPLOYING → SUCCESS | FAILED | CANCELLED</code>，
               失败不是死路 —— 表格里每一行都有「重新发布」。
             </P>
             <H3>K8s 与主机</H3>
@@ -499,12 +503,12 @@ RBAC 判定：这个人的角色有没有这条权限`}</Code>
           <section className="doc-section">
             <H2 id="demo" num="10">一键演示栈</H2>
             <P>
-              把整套平台装进 12 个常驻容器 + 1 个一次性种子，一条命令起，不需要模型 key
+              把整套平台装进 13 个常驻容器 + 1 个一次性种子，一条命令起，不需要模型 key
               —— 模型走容器内的桩服务。
             </P>
-            <Code label="起 / 验 / 停">{`cd zebra-ops
+            <Code label="起 / 验 / 停">{`cd zebraops
 bash demo/up.sh          # 构建 + 起栈 + 种数据
-bash demo/verify.sh      # 验收：健康检查、登录、数据、SSE
+bash demo/verify.sh      # 验收（13 段断言）：健康检查、登录、数据、SSE 等
 docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["服务", "演示端口", "开发端口"]}
@@ -518,7 +522,8 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["xiaoma", "5126", "4126"],
                 ["alert", "5127", "4127"],
                 ["job", "5128", "4128"],
-                ["stub（桩模型）", "5199", "—"],
+                ["stub（桩模型）", "5199", "4199"],
+                ["slow（内网慢端点演练靶）", "容器内 5133", "—"],
                 ["postgres", "55432", "15432"],
                 ["redis", "56379", "6379"]
               ]}
@@ -594,30 +599,32 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
                 ["zebra-rbac", "权限中心：用户、组、角色、菜单、组织", "FastAPI + PG"],
                 ["zebra-cicd", "发布中心 + 基础设施 + K8s 操作", "Go / Gin"],
                 ["zebra-rag", "知识库：入库、检索、评测", "FastAPI + pgvector"],
-                ["zebra-agent", "工具面（MCP）、控制面、小马助手、文档", "Python"],
+                ["zebra-agent", "工具面（MCP）、控制面、小马助手、架构文档", "Python"],
                 ["zebra-alert", "告警接入 / 治理 / 路由 / 值班 / 事件聚合", "FastAPI + PG"],
                 ["zebra-job", "调度内核：定时、编排、审批、风险定档", "FastAPI + PG"],
-                ["zebra-ops", "一键演示栈：编排、种子、验收", "Docker Compose"],
-                ["zebra-web", "对外官网（本页所在仓库）", "React 18 + Vite"]
+                ["zebra-demo", "一键演示栈源仓：13 常驻容器编排、种子、13 段验收", "Docker Compose"],
+                ["zebraops", "项目门面 + 同步演示栈 + 平台运维与开源治理文档", "Docs + Docker Compose"],
+                ["zebra-web", "对外官网（4 个独立 HTML 多页入口，本页所在仓库）", "React 18 + Vite"]
               ]}
             />
             <P>
-              十个仓库、一套数据库。架构与设计说明的原始文档放在 ZebraAgent 的 <code>docs/</code> 下
-              （ARCHITECTURE、AI-NATIVE、RAG-ARCHITECTURE、KNOWN-ISSUES 等），这份文档是它们的对外整理版。
+              十一个公开仓库（托管于 GitHub <code>ZebraOps</code> 组织，Apache-2.0）、一套 PostgreSQL 实例（6 个业务库）。
+              架构与设计说明的原始文档放在 ZebraAgent 的 <code>docs/</code> 与 zebraops 的 <code>docs/</code> 下
+              （ARCHITECTURE、AI-NATIVE、RAG-ARCHITECTURE、operations 等），这份文档是它们的对外整理版。
               本页代码在 zebra-web 仓库。
             </P>
           </section>
 
-          {/* 13 */}
+          {/* 14 */}
           <section className="doc-section">
             <H2 id="limits" num="14">已知边界</H2>
             <P>这一节只写没做好的地方，不做修饰。</P>
             <Table
               head={["边界", "现状"]}
               rows={[
-                ["验证强度", "126 条规则里 66 条是 weak（只证明 2xx），strong 47；weak 还在继续收敛"],
+                ["验证强度", "126 条规则里 66 条是 weak（只证明 2xx），strong 47、medium 13；weak 还在继续收敛"],
                 ["删除类动作", "写模式只放开 read / write，delete 仍不暴露给模型"],
-                ["外部 MCP 服务器", "只能登记与探测，没有接入 runtime"],
+                ["外部 MCP 服务器", "已支持 stdio / HTTP 常驻会话接入小马 runtime，暂做 60s 清单缓存（无热推送通知）"],
                 ["多租户", "没有做租户隔离，一套部署服务一个团队"],
                 ["高可用", "全部单实例，PG 无主从，重启即中断"],
                 ["权限缓存", "网关侧带 TTL 缓存，改权限后最长 TTL 才生效"],
@@ -640,12 +647,13 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v`}</Code>
             <Table
               head={["想了解", "去哪里"]}
               rows={[
-                ["开源许可证 / 安全 / 贡献 / 商标", "zebra-ops：LICENSE、SECURITY.md、CONTRIBUTING.md、CODE_OF_CONDUCT.md、TRADEMARK.md"],
-                ["部署 / 升级 / 备份恢复 / 排障 / 配置 / 容量", "zebra-ops/docs/operations/"],
-                ["用户手册 / FAQ / 术语表", "zebra-ops/docs/user-guide/、docs/glossary.md"],
-                ["文档总规划（索引 42 项）", "zebra-ops/docs/DOCS-PLAN.md"],
+                ["开源许可证 / 安全 / 贡献 / 商标", <><a href="https://github.com/ZebraOps/zebraops" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops</a>：LICENSE、SECURITY.md、CONTRIBUTING.md、CODE_OF_CONDUCT.md、TRADEMARK.md</>],
+                ["部署 / 升级 / 备份恢复 / 排障 / 配置 / 容量", <a href="https://github.com/ZebraOps/zebraops/tree/main/docs/operations" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/operations/</a>],
+                ["用户手册 / FAQ / 术语表", <><a href="https://github.com/ZebraOps/zebraops/tree/main/docs/user-guide" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/user-guide/</a>、<a href="https://github.com/ZebraOps/zebraops/blob/main/docs/glossary.md" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>docs/glossary.md</a></>],
+                ["文档总规划（索引 42 项）", <a href="https://github.com/ZebraOps/zebraops/blob/main/docs/DOCS-PLAN.md" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops/docs/DOCS-PLAN.md</a>],
+                ["演示栈源仓（编排 / 种子 / 验收）", <a href="https://github.com/ZebraOps/zebra-demo" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-demo</a>],
                 ["各服务的数据表 / 配置 / 错误码", "各仓 docs/schema.md、docs/configuration.md、docs/errors.md"],
-                ["源码", "GitHub：github.com/ZebraOps（11 个仓已开源，Apache-2.0）"]
+                ["源码（11 个公开仓，Apache-2.0）", <>GitHub：<a href="https://github.com/ZebraOps" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>github.com/ZebraOps</a>（<a href="https://github.com/ZebraOps/zebraops" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebraops</a> · <a href="https://github.com/ZebraOps/zebra-demo" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-demo</a> · <a href="https://github.com/ZebraOps/zebra-admin" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-admin</a> · <a href="https://github.com/ZebraOps/zebra-gateway" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-gateway</a> · <a href="https://github.com/ZebraOps/zebra-rbac" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-rbac</a> · <a href="https://github.com/ZebraOps/zebra-cicd" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-cicd</a> · <a href="https://github.com/ZebraOps/zebra-rag" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-rag</a> · <a href="https://github.com/ZebraOps/zebra-agent" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-agent</a> · <a href="https://github.com/ZebraOps/zebra-alert" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-alert</a> · <a href="https://github.com/ZebraOps/zebra-job" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-job</a> · <a href="https://github.com/ZebraOps/zebra-web" target="_blank" rel="noreferrer" style={{ color: "inherit", textUnderlineOffset: "3px" }}>zebra-web</a>）</>]
               ]}
               small
             />
