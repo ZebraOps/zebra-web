@@ -81,11 +81,27 @@ export const copy = {
       ["验证", "144 个写操作 / 126 条验证规则 / 未覆盖 0"],
       ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
-    openSourceLinks: [["源码", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["联系", "#contact"]],
+    openSourceLinks: [["源码", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["商业支持与交流", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统<br/><em>清晰交给团队</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
-    contact: "联系", footerLine: "黑白分明 运维有道",
+    contact: "邮件联系",
+    contactChannels: [
+      {
+        kicker: "COMMUNITY · 技术连载与交流群",
+        title: "微信公众号「名笔记」",
+        desc: "作者：斑马运维（微信号 mingnotes）。后台回复【加群】加入 ZebraOps & AIOps 实战交流群，回复【书单】领取 18 本开源免费技术书导航。",
+        meta: "微信搜索：名笔记"
+      },
+      {
+        kicker: "SERVICES · 架构咨询与私有化交付",
+        title: "Open Core 专业技术服务",
+        desc: "由核心作者亲自评估交付：企业内网 RAG 与本地大模型部署、MCP 安全治理评审、K8s / 可观测体系落地与 ZebraOps 定制集成。",
+        linkLabel: "查看完整服务目录",
+        href: "https://github.com/ZebraOps/zebraops/blob/main/docs/commercial/services.md"
+      }
+    ],
+    footerLine: "黑白分明 运维有道",
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "产品", footerResources: "资源", footerAbout: "了解 ZebraOps",
     footerItems: ["产品能力", "开源", "联系"],
@@ -171,11 +187,27 @@ export const copy = {
       ["Verification", "144 write ops / 126 verification rules / 0 uncovered"],
       ["Demo", "13 containers · zero API key · loopback only"]
     ],
-    openSourceLinks: [["Source", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Contact", "#contact"]],
+    openSourceLinks: [["Source", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Services & Contact", "#contact"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity<br/><em>Give teams clarity</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
-    contact: "Contact", footerLine: "Distinctive Clarity Masterful Operations",
+    contact: "Email us",
+    contactChannels: [
+      {
+        kicker: "COMMUNITY · ENGINEERING NOTES",
+        title: "WeChat Official Account: 名笔记",
+        desc: "Maintained by 斑马运维 (ID: mingnotes). Follow for MCP governance deep-dives, cloud-native notes, and the ZebraOps engineering community.",
+        meta: "Search WeChat: 名笔记"
+      },
+      {
+        kicker: "SERVICES · CONSULTING & SELF-HOSTING",
+        title: "Open Core Professional Services",
+        desc: "Direct delivery by the core maintainer: internal RAG & local LLM setup, MCP governance reviews, Kubernetes/observability consulting and ZebraOps private deployment.",
+        linkLabel: "View Service Catalog",
+        href: "https://github.com/ZebraOps/zebraops/blob/main/docs/commercial/services.md"
+      }
+    ],
+    footerLine: "Distinctive Clarity Masterful Operations",
     footerDesc: "AI-Native Intelligent Operations Platform.",
     footerProduct: "Product", footerResources: "Resources", footerAbout: "ZebraOps",
     footerItems: ["Capabilities", "Open Source", "Contact"],

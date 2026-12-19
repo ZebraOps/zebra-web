@@ -154,6 +154,18 @@ function App() {
           <h2>{t.closingTitle}</h2><p>{t.closingDesc}</p>
           <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
           <a className="closing-mail" href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
+          <div className="closing-channels">
+            {t.contactChannels.map((c) => (
+              <div className="closing-channel" key={c.title}>
+                <span className="closing-channel-kicker">{c.kicker}</span>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+                {c.href
+                  ? <a className="closing-channel-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.linkLabel}<ArrowUpRight size={14}/></a>
+                  : <span className="closing-channel-meta">{c.meta}</span>}
+              </div>
+            ))}
+          </div>
           <div className="closing-mark"><ZebraMark/></div>
         </div>
       </section>
