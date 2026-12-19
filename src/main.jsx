@@ -20,12 +20,39 @@ function App() {
   const [lang, toggleLang] = useLang();
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [copiedKey, setCopiedKey] = useState("");
+  const [copyFailed, setCopyFailed] = useState(false);
   const t = copy[lang];
   const handleCopy = (key, value) => {
-    navigator.clipboard?.writeText(value).then(() => {
+    const done = () => {
+      setCopyFailed(false);
       setCopiedKey(key);
       setTimeout(() => setCopiedKey((cur) => (cur === key ? "" : cur)), 2000);
-    });
+    };
+    const fail = () => {
+      setCopiedKey("");
+      setCopyFailed(true);
+      setTimeout(() => setCopyFailed(false), 2500);
+    };
+    // 剪贴板 API 不可用或被拒时的兜底：隐藏 textarea + execCommand
+    const legacyCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value).then(done, () => (legacyCopy() ? done() : fail()));
+    } else if (legacyCopy()) {
+      done();
+    } else {
+      fail();
+    }
   };
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -229,6 +256,7 @@ function App() {
         </div>
       </div>
     )}
+    {copyFailed && <div className="copy-toast" role="status" aria-live="polite">{t.copyFailed}</div>}
   </div>;
 }
 

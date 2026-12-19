@@ -90,6 +90,7 @@ export const copy = {
     copyEmail: "复制邮箱",
     copyWechat: "复制微信号 mingnotes",
     copied: "已复制",
+    copyFailed: "复制失败，请手动复制",
     contactChannels: [
       {
         kicker: "COMMUNITY · 技术连载与交流群",
@@ -201,6 +202,7 @@ export const copy = {
     copyEmail: "Copy email",
     copyWechat: "Copy ID: mingnotes",
     copied: "Copied",
+    copyFailed: "Copy failed — please copy manually",
     contactChannels: [
       {
         kicker: "COMMUNITY · ENGINEERING NOTES",
