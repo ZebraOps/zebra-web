@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowDownRight, ArrowUpRight, Check, Github } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Github, Maximize2, X } from "lucide-react";
 import "./style.css";
 
 import { copy } from "./copy.jsx";
@@ -18,7 +18,25 @@ function SectionLabel({ children, light = false }) {
 
 function App() {
   const [lang, toggleLang] = useLang();
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [copiedKey, setCopiedKey] = useState("");
   const t = copy[lang];
+  const handleCopy = (key, value) => {
+    navigator.clipboard?.writeText(value).then(() => {
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((cur) => (cur === key ? "" : cur)), 2000);
+    });
+  };
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      else if (e.key === "ArrowRight") setLightboxIdx((i) => (i + 1) % t.screens.length);
+      else if (e.key === "ArrowLeft") setLightboxIdx((i) => (i - 1 + t.screens.length) % t.screens.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIdx, t.screens.length]);
   useEffect(() => {
     const zh = lang === "zh";
     document.documentElement.lang = zh ? "zh-CN" : "en";
@@ -88,10 +106,13 @@ function App() {
           </div>
           <div className="shot-grid">
             {t.screens.map(([title, desc, src], i)=><figure className={`ui-shot ${i===0?"ui-shot-lead":""}`} key={title}>
-              <picture>
-                <source srcSet={src.replace(/\.jpg$/, ".webp")} type="image/webp"/>
-                <img src={src} alt={title} width={2400} height={1505} loading="lazy" decoding="async"/>
-              </picture>
+              <button type="button" className="ui-shot-trigger" onClick={()=>setLightboxIdx(i)} aria-label={`${title} - ${t.zoomHint}`}>
+                <picture>
+                  <source srcSet={src.replace(/\.jpg$/, ".webp")} type="image/webp"/>
+                  <img src={src} alt={title} width={2400} height={1505} decoding="async"/>
+                </picture>
+                <span className="ui-shot-zoom"><Maximize2 size={13}/>{t.zoomHint}</span>
+              </button>
               <figcaption><b>{title}</b><span>{desc}</span></figcaption>
             </figure>)}
           </div>
@@ -152,7 +173,13 @@ function App() {
         <div className="closing-grid"/>
         <div className="page-width closing-inner">
           <h2>{t.closingTitle}</h2><p>{t.closingDesc}</p>
-          <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
+          <div className="closing-cta-row">
+            <a className="button button-white" href="mailto:iamnumachen@gmail.com">{t.contact}<ArrowUpRight size={16}/></a>
+            <button type="button" className={`button button-ghost closing-copy-btn ${copiedKey === "email" ? "is-copied" : ""}`} onClick={() => handleCopy("email", "iamnumachen@gmail.com")}>
+              {copiedKey === "email" ? <Check size={15}/> : <Copy size={15}/>}
+              {copiedKey === "email" ? t.copied : t.copyEmail}
+            </button>
+          </div>
           <a className="closing-mail" href="mailto:iamnumachen@gmail.com">iamnumachen@gmail.com</a>
           <div className="closing-channels">
             {t.contactChannels.map((c) => (
@@ -161,8 +188,16 @@ function App() {
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
                 {c.href
-                  ? <a className="closing-channel-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.linkLabel}<ArrowUpRight size={14}/></a>
-                  : <span className="closing-channel-meta">{c.meta}</span>}
+                  ? <a className="closing-channel-link" href={c.href} {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.linkLabel}<ArrowUpRight size={14}/></a>
+                  : <div className="closing-channel-foot">
+                      <span className="closing-channel-meta">{c.meta}</span>
+                      {c.copyValue && (
+                        <button type="button" className={`closing-mini-copy ${copiedKey === c.copyValue ? "is-copied" : ""}`} onClick={() => handleCopy(c.copyValue, c.copyValue)}>
+                          {copiedKey === c.copyValue ? <Check size={12}/> : <Copy size={12}/>}
+                          {copiedKey === c.copyValue ? t.copied : t.copyWechat}
+                        </button>
+                      )}
+                    </div>}
               </div>
             ))}
           </div>
@@ -172,6 +207,28 @@ function App() {
     </main>
 
     <SiteFooter lang={lang} home />
+
+    {lightboxIdx !== null && (
+      <div className="shot-lightbox" role="dialog" aria-modal="true" aria-label={t.screens[lightboxIdx][0]} onClick={() => setLightboxIdx(null)}>
+        <div className="shot-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+          <div className="shot-lightbox-bar">
+            <div>
+              <b>{t.screens[lightboxIdx][0]}</b>
+              <span>{t.screens[lightboxIdx][1]}</span>
+            </div>
+            <div className="shot-lightbox-ctrl">
+              <button type="button" aria-label="Previous" onClick={() => setLightboxIdx((lightboxIdx - 1 + t.screens.length) % t.screens.length)}><ChevronLeft size={18}/></button>
+              <button type="button" aria-label="Next" onClick={() => setLightboxIdx((lightboxIdx + 1) % t.screens.length)}><ChevronRight size={18}/></button>
+              <button type="button" aria-label="Close" onClick={() => setLightboxIdx(null)}><X size={18}/></button>
+            </div>
+          </div>
+          <picture>
+            <source srcSet={t.screens[lightboxIdx][2].replace(/\.jpg$/, ".webp")} type="image/webp"/>
+            <img src={t.screens[lightboxIdx][2]} alt={t.screens[lightboxIdx][0]} />
+          </picture>
+        </div>
+      </div>
+    )}
   </div>;
 }
 

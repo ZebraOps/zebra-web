@@ -5,7 +5,7 @@ import {
 
 export const copy = {
   zh: {
-    nav: ["首页", "产品能力", "如何工作", "开源", "品牌故事"], docsNav: "系统文档",
+    nav: ["首页", "产品能力", "如何工作", "开源", "品牌故事"], servicesNav: "技术服务", docsNav: "系统文档",
     login: "联系", heroTag: "OPEN SOURCE · APACHE-2.0",
     heroTitle: <>黑白分明<br/><em>运维有道</em></>,
     heroDesc: <>一套开箱即用的开源 AIOps 底座，打通网关鉴权、CI/CD 发布、<span className="nw">知识库检索</span>到智能体自治的完整运维链路。拒绝概念包装，下方展示的<span className="nw">架构拓扑</span>、控制台界面与指标，全部源自真实运行的环境。</>,
@@ -16,7 +16,8 @@ export const copy = {
     archCaption: "整套服务的真实拓扑：浏览器只经网关，服务之间不直连。",
     heroShotAlt: "ZebraOps 后台构建任务界面", heroShotCaption: "真实后台 · 构建任务（演示数据）",
     screensTitle: "真实界面",
-    screensDesc: "截图取自实际运行的环境（作者本机全栈与演示栈），不是设计稿。",
+    screensDesc: "截图取自实际运行的环境（作者本机全栈与演示栈），不是设计稿。点击任意图片可放大查看高清细节。",
+    zoomHint: "点击查看大图",
     screens: [
       ["平台状态", "未恢复告警、待审批、集群健康与 7 天发布趋势，一屏看完。", "/shots/dashboard.jpg"],
       ["告警中心", "归一、去重、抖动降噪与事件聚合，同一条告警只推一次。", "/shots/alerts.jpg"],
@@ -81,16 +82,20 @@ export const copy = {
       ["验证", "144 个写操作 / 126 条验证规则 / 未覆盖 0"],
       ["演示", "13 个容器 · 零 API key · 只绑 127.0.0.1"]
     ],
-    openSourceLinks: [["源码", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["商业支持与交流", "#contact"]],
+    openSourceLinks: [["源码", "https://github.com/ZebraOps", "github"], ["系统文档", "/docs.html"], ["技术服务", "/services.html"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>复杂留给系统<br/><em>清晰交给团队</em></>,
     closingDesc: "用 ZebraOps 构建更主动、更可靠、更高效的智能运维体系。",
     contact: "邮件联系",
+    copyEmail: "复制邮箱",
+    copyWechat: "复制微信号 mingnotes",
+    copied: "已复制",
     contactChannels: [
       {
         kicker: "COMMUNITY · 技术连载与交流群",
         title: "微信公众号「名笔记」",
         desc: "作者：斑马运维（微信号 mingnotes）。后台回复【加群】加入 ZebraOps & AIOps 实战交流群，回复【书单】领取 18 本开源免费技术书导航。",
+        copyValue: "mingnotes",
         meta: "微信搜索：名笔记"
       },
       {
@@ -98,7 +103,7 @@ export const copy = {
         title: "Open Core 专业技术服务",
         desc: "由核心作者亲自评估交付：企业内网 RAG 与本地大模型部署、MCP 安全治理评审、K8s / 可观测体系落地与 ZebraOps 定制集成。",
         linkLabel: "查看完整服务目录",
-        href: "https://github.com/ZebraOps/zebraops/blob/main/docs/commercial/services.md"
+        href: "/services.html"
       }
     ],
     footerLine: "黑白分明 运维有道",
@@ -111,7 +116,7 @@ export const copy = {
     menu: "菜单"
   },
   en: {
-    nav: ["Home", "Capabilities", "How it works", "Open Source", "Brand Story"], docsNav: "System Docs",
+    nav: ["Home", "Capabilities", "How it works", "Open Source", "Brand Story"], servicesNav: "Services", docsNav: "System Docs",
     login: "Contact", heroTag: "OPEN SOURCE · APACHE-2.0",
     heroTitle: <>Distinctive Clarity<br/><em>Masterful Operations</em></>,
     heroDesc: <>An out-of-the-box open-source AIOps foundation: one chain from gateway auth to CI/CD, knowledge retrieval and agent autonomy. No concept packaging — the topology, console and metrics below all come from a system that actually runs.</>,
@@ -122,7 +127,8 @@ export const copy = {
     archCaption: "The real topology: the browser only talks to the gateway, services never call each other directly.",
     heroShotAlt: "ZebraOps admin build-task screen", heroShotCaption: "Real admin UI · build tasks (demo data)",
     screensTitle: "Real interface",
-    screensDesc: "Screenshots from environments that actually run (the author's full stack and the demo stack), not design mockups.",
+    screensDesc: "Screenshots from environments that actually run (the author's full stack and the demo stack), not design mockups. Click any screen to inspect full resolution.",
+    zoomHint: "Click to inspect",
     screens: [
       ["Platform status", "Firing alerts, pending approvals, cluster health and a 7-day release trend in one screen.", "/shots/dashboard.jpg"],
       ["Alert center", "Normalize, dedupe, flap suppression and event grouping: one alert, one notification.", "/shots/alerts.jpg"],
@@ -132,12 +138,12 @@ export const copy = {
     capabilityTitle: "One entry point for six operational jobs",
     capabilityDesc: "Permissions, release, AI analysis and automation all sit on the same auditable chain.",
     features: [
-      ["01", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", "统一入口与审计", "所有请求只经网关：身份、权限、访问日志、调用链回放，一处判定一处留痕。", Activity],
-      ["02", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end. Every change traces back to a person and a version.", "发布与变更治理", "构建、部署、审批、回滚全链路留痕；每一次变更都能追到人、追到版本。", Radar],
-      ["03", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to identify root causes.", "AI 根因分析", "结合拓扑、变更与历史知识，辅助定位故障根因与影响范围。", BrainCircuit],
-      ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "智能运维助手", "用自然语言理解系统状态、查询知识，并获得可追溯的分析建议。", Bot],
-      ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "自动化执行", "将诊断建议转化为标准化 Runbook，在权限与审批边界内安全执行。", Workflow],
-      ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "资产与拓扑", "关联基础设施、应用与业务依赖，理解故障背后的真实关系。", Network]
+      ["01", "Unified Entry & Audit", "Every request passes one gateway: identity, permission, access logs and replay in one place.", "GATEWAY · RBAC", "", Activity],
+      ["02", "Release & Change Governance", "Build, deploy, approval and rollback are recorded end to end. Every change traces back to a person and a version.", "CI/CD · ROLLBACK", "", Radar],
+      ["03", "AI Root Cause Analysis", "Connect topology, changes and historical knowledge to identify root causes.", "RAG · TOPOLOGY", "", BrainCircuit],
+      ["04", "AI Operations Copilot", "Ask in natural language and get traceable operational insights.", "XIAOMA · MCP", "", Bot],
+      ["05", "Automation & Runbooks", "Turn recommendations into governed, repeatable workflows.", "JOB · APPROVAL", "", Workflow],
+      ["06", "Assets & Topology", "Understand relationships across infrastructure, applications and services.", "K8S · HOSTS", "", Network]
     ],
     aiTitle: <>Put <span className="accent-ai">AI</span> in the decision loop, with every step governed</>,
     aiDesc: "ZebraOps connects operational data, domain knowledge and agents into a loop from sensing to understanding to action; recommendations stay explainable and execution stays auditable.",
@@ -187,16 +193,20 @@ export const copy = {
       ["Verification", "144 write ops / 126 verification rules / 0 uncovered"],
       ["Demo", "13 containers · zero API key · loopback only"]
     ],
-    openSourceLinks: [["Source", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Services & Contact", "#contact"]],
+    openSourceLinks: [["Source", "https://github.com/ZebraOps", "github"], ["Docs", "/docs.html"], ["Services", "/services.html"]],
     closingTag: "MAKE OPERATIONS INTELLIGENT",
     closingTitle: <>Let systems handle complexity<br/><em>Give teams clarity</em></>,
     closingDesc: "Build more proactive, reliable and efficient operations with ZebraOps.",
     contact: "Email us",
+    copyEmail: "Copy email",
+    copyWechat: "Copy ID: mingnotes",
+    copied: "Copied",
     contactChannels: [
       {
         kicker: "COMMUNITY · ENGINEERING NOTES",
         title: "WeChat Official Account: 名笔记",
         desc: "Maintained by 斑马运维 (ID: mingnotes). Follow for MCP governance deep-dives, cloud-native notes, and the ZebraOps engineering community.",
+        copyValue: "mingnotes",
         meta: "Search WeChat: 名笔记"
       },
       {
@@ -204,7 +214,7 @@ export const copy = {
         title: "Open Core Professional Services",
         desc: "Direct delivery by the core maintainer: internal RAG & local LLM setup, MCP governance reviews, Kubernetes/observability consulting and ZebraOps private deployment.",
         linkLabel: "View Service Catalog",
-        href: "https://github.com/ZebraOps/zebraops/blob/main/docs/commercial/services.md"
+        href: "/services.html"
       }
     ],
     footerLine: "Distinctive Clarity Masterful Operations",

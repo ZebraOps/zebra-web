@@ -1,0 +1,163 @@
+/* 商业支持与技术服务独立页：严格沿用 ZebraOps 黑白灰克制体系 */
+body { margin: 0; background: var(--surface); }
+.svc-hero { padding: 132px 0 76px; border-bottom: 1px solid var(--hair-light-soft); }
+.svc-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; }
+.svc-hero h1 {
+  margin: 22px 0 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
+  font-weight: 600;
+  color: var(--ink);
+}
+.svc-hero-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted-2);
+  text-wrap: pretty;
+}
+.svc-meta-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair-light-soft);
+}
+.svc-meta-cell {
+  padding: 20px 24px 20px 0;
+  border-right: 1px solid var(--hair-light-soft);
+}
+.svc-meta-cell:not(:first-child) { padding-left: 24px; }
+.svc-meta-cell:last-child { border-right: 0; padding-right: 0; }
+.svc-meta-cell small { display: block; font: 10.5px var(--mono); letter-spacing: .14em; color: var(--muted-2); text-transform: uppercase; }
+.svc-meta-cell strong { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+
+.svc-section { padding: 84px 0; border-bottom: 1px solid var(--hair-light-soft); }
+.svc-section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; }
+.svc-section-head h2 { margin: 12px 0 0; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.25; letter-spacing: -.02em; font-weight: 600; color: var(--ink); }
+.svc-section-head p { margin: 0; max-width: 460px; font-size: 13.5px; line-height: 1.85; color: var(--muted-2); }
+
+/* 服务一览表 */
+.svc-table-wrap { width: 100%; overflow-x: auto; border-top: 1px solid var(--ink); }
+.svc-table { width: 100%; border-collapse: collapse; text-align: left; }
+.svc-table th {
+  padding: 15px 16px;
+  font: 11px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  border-bottom: 1px solid var(--hair-light);
+  white-space: nowrap;
+}
+.svc-table th:first-child, .svc-table td:first-child { padding-left: 0; }
+.svc-table th:last-child, .svc-table td:last-child { padding-right: 0; }
+.svc-table td {
+  padding: 20px 16px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted-2);
+  border-bottom: 1px solid var(--hair-light-soft);
+  vertical-align: top;
+}
+.svc-table td.svc-name { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.svc-table td.svc-mono { font-family: var(--mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+
+/* 交付物卡片网格 */
+.svc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.svc-card {
+  padding: 26px 24px;
+  border: 1px solid var(--hair-light);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.svc-card-top { display: flex; justify-content: space-between; align-items: center; }
+.svc-card-num { font: 11px var(--mono); color: var(--accent); letter-spacing: .1em; }
+.svc-card-tag { font: 11px var(--mono); color: var(--muted-2); }
+.svc-card h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.svc-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.svc-card li { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.75; color: var(--muted-2); }
+.svc-card li svg { flex: none; margin-top: 4px; color: var(--accent); }
+
+/* SLA 与边界双栏 */
+.svc-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: start; }
+.svc-sla-box, .svc-boundary-box {
+  padding: 28px;
+  border: 1px solid var(--hair-light);
+  background: var(--surface-2);
+}
+.svc-sla-box h3, .svc-boundary-box h3 { margin: 0 0 16px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.svc-sla-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 120px;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair-light-soft);
+  font-size: 13px;
+  align-items: baseline;
+}
+.svc-sla-row b { font-family: var(--mono); color: var(--ink); }
+.svc-sla-row span { color: var(--muted-2); line-height: 1.6; }
+.svc-sla-row em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink); text-align: right; }
+.svc-boundary-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.svc-boundary-box li { font-size: 13px; line-height: 1.75; color: var(--muted-2); padding-left: 14px; position: relative; }
+.svc-boundary-box li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--accent); }
+.svc-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair-light-soft); font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+/* 合作流程（深色区块） */
+.svc-process { padding: 96px 0; }
+.svc-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.svc-step { padding: 26px; border: 1px solid var(--hair-dark); background: rgba(255,255,255,.025); }
+.svc-step-num { font: 11px var(--mono); color: var(--accent); letter-spacing: .12em; }
+.svc-step h3 { margin: 12px 0 10px; font-size: 17px; color: var(--surface); }
+.svc-step p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--dim); }
+
+.svc-contact-bar {
+  margin-top: 44px;
+  padding: 28px 30px;
+  border: 1px solid var(--hair-dark);
+  background: rgba(255,255,255,.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.svc-contact-info h3 { margin: 0 0 6px; font-size: 18px; color: var(--surface); }
+.svc-contact-info p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--dim); }
+.svc-contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.svc-copy-btn {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hair-dark);
+  background: transparent;
+  color: var(--surface);
+  font: 12px var(--mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: .2s;
+}
+.svc-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.svc-copy-btn.copied { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 960px) {
+  .svc-hero-grid, .svc-split { grid-template-columns: 1fr; gap: 28px; }
+  .svc-cards, .svc-steps { grid-template-columns: 1fr 1fr; }
+  .svc-section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 700px) {
+  .svc-hero { padding: 102px 0 56px; }
+  .svc-meta-bar { grid-template-columns: 1fr; margin-top: 32px; }
+  .svc-meta-cell, .svc-meta-cell:not(:first-child) { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--hair-light-soft); }
+  .svc-meta-cell:last-child { border-bottom: 0; }
+  .svc-section { padding: 60px 0; }
+  .svc-cards, .svc-steps { grid-template-columns: 1fr; }
+  .svc-sla-row { grid-template-columns: 60px 1fr; }
+  .svc-sla-row em { grid-column: 2; text-align: left; }
+  .svc-process { padding: 72px 0; }
+  .svc-contact-bar { padding: 22px 20px; }
+}

@@ -53,6 +53,7 @@ export function SiteHeader({ lang = "zh", onToggleLang, active, solid = false, h
     { key: "capabilities", label: t.nav[1], id: "capabilities" },
     { key: "how", label: t.nav[2], id: "how" },
     { key: "opensource", label: t.nav[3], id: "opensource" },
+    { key: "services", label: t.servicesNav, href: "/services.html", page: "services" },
     { key: "brand", label: t.nav[4], href: "/brand.html", page: "brand" },
     { key: "docs", label: t.docsNav, href: "/docs.html", page: "docs" }
   ];

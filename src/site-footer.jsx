@@ -19,6 +19,7 @@ export function SiteFooter({ lang = "zh", home = false }) {
             <b>{t.footerProduct}</b>
             <a href={`${prefix}#capabilities`}>{t.footerItems[0]}</a>
             <a href={`${prefix}#opensource`}>{t.footerItems[1]}</a>
+            <a href="/services.html">{t.servicesNav}</a>
           </div>
           <div className="footer-col">
             <b>{t.footerResources}</b>
