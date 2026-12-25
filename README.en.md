@@ -87,22 +87,56 @@ Noto Sans SC.
 | `--muted` | `#7C7C77` | Secondary text, hierarchy |
 | `--accent` | `#F97316` | Safety-orange accent |
 
-Logo rules: the metallic wordmark (`logo-on-light.png`) must never sit on a near-black background — contrast
-fails; use the reversed white version (`logo-on-dark.png`) there. The white monogram (`symbol-on-dark.png`) is
-for small marks on dark surfaces. Never stretch, rotate, skew or recolor a lockup, and keep clear space of at
+Logo rules: the metallic wordmark (`logo-on-light.png`, used in the light footer) must never sit on a near-black background — contrast
+fails. On dark surfaces, the site header (`src/site-header.jsx` + `src/style.css`) renders `mark-on-dark.png` (safety-orange mask) + `wordmark-on-dark.png` (while `logo-on-dark.png` is also provided as a full reversed lockup), and small badges use `symbol-on-dark.png`. Never stretch, rotate, skew or recolor a lockup, and keep clear space of at
 least 0.25× its height. Brand originals and rules live in `logo/`; the site loads cropped derivatives from
 `public/brand/`. The favicon is a safety-orange rounded plate with a white Z.
 
 Motion respects `prefers-reduced-motion`: when a user asks for reduced motion, animations and smooth scrolling
 are turned off.
 
-Copy is not in external locale JSON files: strings live in `src/copy.jsx` (shared by the home and brand pages), `src/services.jsx`, and `src/docs*.jsx`, and must be edited in Chinese/English pairs. Several entries are positional array tuples, so reordering an element breaks rendering (see `CLAUDE.md`).
+Copy is not in external locale JSON files: strings live in `src/copy.jsx` (shared by the home and brand pages), `src/services.jsx`, `src/docs*.jsx`, and inline bilingual labels in `src/site-footer.jsx` / `src/arch.jsx`, and must be edited in Chinese/English pairs. Several entries are positional array tuples, so reordering an element breaks rendering (see `CLAUDE.md`). Contact email: `iamnumachen@gmail.com` (bottom CTA and footer; search globally if changing).
 
 ## 🖼️ Assets
 
-`public/brand/` holds the web-sized logo and symbol derivatives; `public/shots/` holds the real admin-console
-screenshots used by the `#screens` section (`tasks-detail.jpg` is a crop of the task table). `logo/`
+`public/brand/` holds the web-sized logo, mark, wordmark, and symbol derivatives; `public/shots/` holds **4** real admin-console
+screenshots in JPG + WebP pairs (`dashboard` platform status / `alerts` alert center / `publish` release tasks / `knowledge` knowledge search) rendered in `#screens` with a click-to-zoom lightbox. `logo/`
 is the untouched brand kit, including `logo/README-品牌规范.md`.
+
+## 📁 Directory Structure
+
+```text
+zebra-web/
+├── index.html              # Home entry
+├── docs.html               # System documentation entry
+├── brand.html              # Brand story entry
+├── services.html           # Commercial support & services entry
+├── vite.config.js          # Four-entry Rollup build config
+├── wrangler.toml           # Cloudflare Workers static assets config
+├── serve-local.cmd         # Local Python static server for dist/ on Windows
+├── public/
+│   ├── brand/              # Web logo / mark / wordmark / symbol derivatives
+│   ├── shots/              # 4 real console screenshot pairs (JPG + WebP)
+│   └── favicon*            # Safety-orange plate + white Z
+├── docs/                   # Brand strategy & design notes (BRAND-STRATEGY / BRAND / DESIGN-legacy)
+├── logo/                   # Brand kit originals & guidelines
+└── src/
+    ├── main.jsx            # Home UI
+    ├── arch.jsx            # Hero full-service architecture SVG (inline bilingual labels)
+    ├── copy.jsx            # Bilingual copy (shared by home & brand)
+    ├── lang.js             # Language state & localStorage (zebra-lang) helper
+    ├── site-header.jsx     # Shared top navigation (reused across all 4 pages)
+    ├── site-footer.jsx     # Shared footer (inline bilingual labels & contact)
+    ├── style.css           # Global styles
+    ├── docs.jsx            # Docs shell + 15 Chinese chapters
+    ├── docs-en.jsx         # 15 English chapters (loaded on demand)
+    ├── doc-ui.jsx          # Shared docs primitives (headings / tables / code / callouts)
+    ├── docs.css            # Docs styles
+    ├── brand.jsx           # Brand story page
+    ├── brand.css           # Brand story styles
+    ├── services.jsx        # Technical services & commercial support page
+    └── services.css        # Services styles
+```
 
 ## 🌐 Deployment
 

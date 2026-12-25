@@ -71,8 +71,8 @@ npm run preview    # 预览构建产物 http://localhost:4173
 | `--muted` | `#7C7C77` | 次级文字、层次 |
 | `--accent` | `#F97316` | 安全橙强调色 |
 
-品牌资产原始文件在 `logo/`（含 `logo/README-品牌规范.md`），页面实际使用 `public/brand/` 下的裁切版：
-深色底用 `logo-on-dark.png`（反白），浅色底用 `logo-on-light.png`（金属黑），小尺寸用 `symbol-on-dark.png`。
+品牌资产原始文件在 `logo/`（含 `logo/README-品牌规范.md`），页面实际使用 `public/brand/` 下的裁切衍生版：
+深色顶栏（`src/site-header.jsx` + `src/style.css`）组合渲染安全橙遮罩 `mark-on-dark.png` + `wordmark-on-dark.png`（另提供完整反白横版 `logo-on-dark.png`），浅色页脚使用 `logo-on-light.png`（金属黑），小尺寸徽标使用 `symbol-on-dark.png`。
 金属版**不能**放在近黑底上（对比度不够），必须换反白版。favicon 为安全橙圆角底 + 白色 Z。
 
 动效遵循 `prefers-reduced-motion`：用户开启「减少动态」时，动画与平滑滚动自动关闭。
@@ -85,7 +85,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 | --- | --- | --- |
 | Hero | 品牌主张 + 整服务架构图 + 4 个实测数字 | `#hero` |
 | 产品能力 | 6 项能力索引（编号列表，非卡片） | `#capabilities` |
-| 真实界面 | 3 张真实后台截图（构建任务 / 项目管理 / 用户权限），非设计稿 | `#screens` |
+| 真实界面 | 4 张真实控制台截图（`dashboard` 平台状态 / `alerts` 告警中心 / `publish` 发布任务 / `knowledge` 知识检索，JPG + WebP 成对，支持点击放大灯箱），非设计稿 | `#screens` |
 | 如何工作 | AI 能力说明 + COLLECT → UNDERSTAND → DECIDE → ACT 四阶段 + 适用环境 | `#how` |
 | 开源 | Apache-2.0、真实项目规模、系统文档、演示栈与技术服务入口 | `#opensource` |
 | 联系 | 邮件入口 | `#contact` |
@@ -97,7 +97,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 
 ## ✍️ 文案与联系方式
 
-- 文案维护在 `src/copy.jsx`（首页与品牌页共用）、`src/services.jsx` 与 `src/docs*.jsx`，中英两种语言必须同步修改。
+- 文案维护在 `src/copy.jsx`（首页与品牌页共用）、`src/services.jsx`、`src/docs*.jsx`，以及 `src/site-footer.jsx` / `src/arch.jsx` 的内联双语标签中，中英两种语言必须同步修改。
   `features` / `stages` / `useCases` / `metrics` 是**按位置解构的数组元组**，改顺序会错位，见 `CLAUDE.md`。
 - 联系方式：`iamnumachen@gmail.com`（底部 CTA 与页脚「联系方式」）。换邮箱时全局搜索该地址。
 - 语言选择保存在浏览器 `localStorage`（键 `zebra-lang`），全站四个独立 HTML 页面共享，并随页面切换保留。
@@ -114,16 +114,18 @@ zebra-web/
 ├── wrangler.toml           # Cloudflare Workers 静态资源部署配置
 ├── serve-local.cmd         # Windows 下用 Python 托管 dist/
 ├── public/
-│   ├── brand/              # 网页用 logo / symbol
-│   ├── shots/              # 真实后台截图（首页真实界面区块）
+│   ├── brand/              # 网页用 logo / mark / wordmark / symbol
+│   ├── shots/              # 4 组真实后台截图（dashboard / alerts / publish / knowledge，JPG + WebP）
 │   └── favicon*            # 安全橙底 + 白 Z
+├── docs/                   # 品牌策略与设计演进文档（BRAND-STRATEGY / BRAND / DESIGN-legacy）
 ├── logo/                   # 品牌资产包（原始文件 + 规范）
 └── src/
     ├── main.jsx            # 首页 UI
-    ├── arch.jsx            # 首屏整服务架构图（SVG）
+    ├── arch.jsx            # 首屏整服务架构图（SVG，含内联双语标签）
     ├── copy.jsx            # 双语文案（首页 / 品牌页共用）
+    ├── lang.js             # 全站语言状态与 localStorage（zebra-lang）持久化
     ├── site-header.jsx     # 全站共用导航（四页复用）
-    ├── site-footer.jsx     # 全站共用页脚
+    ├── site-footer.jsx     # 全站共用页脚（含内联双语链接与联系方式）
     ├── style.css           # 首页全局样式
     ├── docs.jsx            # 文档页骨架 + 中文 15 章内容
     ├── docs-en.jsx         # 文档页英文 15 章内容
