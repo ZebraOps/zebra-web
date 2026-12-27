@@ -40,7 +40,7 @@ const servicesCopy = {
         items: [
           "现状评估报告（监控 / 告警 / 发布 / 值班 / 云资源成本）",
           "目标架构设计与分阶段可落地演进路线",
-          "可观测栈（Prometheus / DeepFlow）、告警治理与自动化选型建议"
+          "可观测栈（VictoriaMetrics / Prometheus / Grafana）、告警治理与自动化选型建议"
         ]
       },
       {
@@ -150,7 +150,7 @@ const servicesCopy = {
         items: [
           "Current-state audit covering monitoring, alerting, releases, on-call and cloud spend",
           "Target architecture with a phased, realistic implementation roadmap",
-          "Stack selection for observability (Prometheus / DeepFlow), alerting and automation"
+          "Stack selection for observability (VictoriaMetrics / Prometheus / Grafana), alerting and automation"
         ]
       },
       {
@@ -244,10 +244,27 @@ function ServicesPage() {
   }, [lang, isZh, t]);
 
   const handleCopy = (key, text) => {
-    navigator.clipboard?.writeText(text).then(() => {
+    const done = () => {
       setCopiedKey(key);
       setTimeout(() => setCopiedKey((cur) => (cur === key ? "" : cur)), 2000);
-    });
+    };
+    const legacyCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => { if (legacyCopy()) done(); });
+    } else if (legacyCopy()) {
+      done();
+    }
   };
 
   return (
@@ -385,7 +402,9 @@ function ServicesPage() {
                 <p>{t.contactDesc}</p>
               </div>
               <div className="svc-contact-actions">
-                <a className="button button-white" href="mailto:iamnumachen@gmail.com?subject=%5BZebraOps%20%E5%95%86%E4%B8%9A%E5%92%A8%E8%AF%A2%5D">{t.emailBtn}<ArrowUpRight size={16} /></a>
+                <a className="button button-white" href={isZh
+                  ? "mailto:iamnumachen@gmail.com?subject=%5BZebraOps%20%E5%95%86%E4%B8%9A%E5%92%A8%E8%AF%A2%5D"
+                  : "mailto:iamnumachen@gmail.com?subject=%5BZebraOps%20Commercial%20Inquiry%5D"}>{t.emailBtn}<ArrowUpRight size={16} /></a>
                 <button type="button" className={`svc-copy-btn ${copiedKey === "email" ? "copied" : ""}`} onClick={() => handleCopy("email", "iamnumachen@gmail.com")}>
                   {copiedKey === "email" ? <Check size={14} /> : <Copy size={14} />}
                   {copiedKey === "email" ? t.copied : t.copyEmail}

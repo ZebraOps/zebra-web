@@ -21,7 +21,7 @@ jobs:
       - run: npm run build
       - name: 产物完整性校验
         run: |
-          for f in dist/index.html dist/docs.html dist/brand.html dist/404.html dist/robots.txt dist/sitemap.xml dist/_headers; do
+          for f in dist/index.html dist/docs.html dist/brand.html dist/services.html dist/404.html dist/robots.txt dist/sitemap.xml dist/_headers; do
             test -f "$f" || { echo "missing $f" >&2; exit 1; }
           done
           echo "all dist artifacts ok"

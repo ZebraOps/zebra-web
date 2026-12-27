@@ -14,7 +14,7 @@ const SERVICES = [
   { name: "ZebraRAG", sub: "检索 · 切片 · 评测", subEn: "Search · Chunk · Eval", port: "4124" },
   { name: "ZebraAlert", sub: "归一 · 降噪 · 值班", subEn: "Dedupe · Mute · On-call", port: "4127" },
   { name: "ZebraJob", sub: "调度 · 编排 · 审批", subEn: "Cron · Flow · Approve", port: "4128" },
-  { name: "ZebraAgent", sub: "工具面 · 小马", subEn: "MCP Tools · Xiaoma", port: "4125", ai: true },
+  { name: "ZebraAgent", sub: "控制面 · MCP · 小马", subEn: "Control · MCP · Xiaoma", port: "4125/4126", ai: true },
 ];
 
 const CHIP_W = 186;

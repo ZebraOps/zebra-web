@@ -37,7 +37,7 @@ router, and is open-sourced under Apache-2.0 at `https://github.com/ZebraOps/zeb
 | Icons | `lucide-react` |
 | Styling | Plain CSS managed with custom properties on `:root`; one global stylesheet per page, no Tailwind or CSS-in-JS |
 | Routing | None — four standalone HTML entries (`index.html`, `docs.html`, `brand.html`, `services.html`) with in-page anchors |
-| CI | GitHub Actions (`.github/workflows/ci.yml`): `npm ci && npm run build` |
+| CI | GitHub Actions (`.github/workflows/ci.yml`): `npm ci && npm run build`, `dist/` artifact integrity check, and auto-deploy to Cloudflare Workers on `push` to `main` when `CLOUDFLARE_API_TOKEN` is set |
 
 All four entries share one header component (`src/site-header.jsx`): identical menu items, mobile drawer, language switch and contact CTA. The language choice persists in `localStorage` (`zebra-lang`) and applies to every page; the English docs bundle is loaded on demand. `vite.config.js` declares four Rollup HTML inputs, so a single build produces `dist/index.html`, `dist/docs.html`, `dist/brand.html` and `dist/services.html` — standalone static HTML entries rather than client-side SPA routes.
 
@@ -117,7 +117,12 @@ zebra-web/
 ├── public/
 │   ├── brand/              # Web logo / mark / wordmark / symbol derivatives
 │   ├── shots/              # 4 real console screenshot pairs (JPG + WebP)
-│   └── favicon*            # Safety-orange plate + white Z
+│   ├── 404.html            # Static 404 fallback page
+│   ├── robots.txt          # Crawler directives
+│   ├── sitemap.xml         # XML sitemap
+│   ├── _headers            # Edge response & cache headers
+│   ├── apple-touch-icon.png# iOS / Safari touch icon
+│   └── favicon*            # Safety-orange plate + white Z (svg / ico / 32 / 256)
 ├── docs/                   # Brand strategy & design notes (BRAND-STRATEGY / BRAND / DESIGN-legacy)
 ├── logo/                   # Brand kit originals & guidelines
 └── src/
@@ -140,18 +145,31 @@ zebra-web/
 
 ## 🌐 Deployment
 
-`dist/` is plain static output deployed on **Cloudflare Workers static assets** (`wrangler.toml` `[assets]` pointing at `./dist`), publicly served at `https://zops.org.cn` and `https://www.zops.org.cn` (with `web.zops.org.cn` retained for link compatibility):
+`npm run build` emits a plain static bundle in `dist/`. Because navigation is anchor-based and there is no client-side router, no SPA history-fallback rule is needed — all four HTML entries (`index.html`, `docs.html`, `brand.html`, `services.html`) must be directly addressable.
+
+Production runs on **Cloudflare Workers static assets** + custom domains, with three domains bound to the same Worker:
+
+| Domain | Role |
+|---|---|
+| `zops.org.cn` | Primary apex domain |
+| `www.zops.org.cn` | Primary `www` alias |
+| `web.zops.org.cn` | Legacy entry retained for link compatibility |
 
 ```bash
 npm run build
 CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler deploy
 ```
 
-Because navigation is anchor-based and there is no client-side router, no SPA history-fallback rule is needed — all four HTML entries (`index.html`, `docs.html`, `brand.html`, `services.html`) are served directly.
+In CI (`.github/workflows/ci.yml`), every `push` and `pull_request` runs `npm ci && npm run build` and verifies `dist/` artifact integrity (`index.html`, `docs.html`, `brand.html`, `404.html`, `robots.txt`, `sitemap.xml`, `_headers`); pushes to `main` automatically run `npx --yes wrangler@4 deploy` whenever the `CLOUDFLARE_API_TOKEN` secret is configured (cleanly skipped when unset).
+
+`wrangler.toml` points `[assets]` at `./dist` and binds all three domains via `[[routes]] … custom_domain = true` — Cloudflare provisions DNS records and TLS certificates automatically with no manual CNAME management.
+
+> Why Cloudflare Workers instead of Cloudflare Pages: the CLI no longer targets legacy Pages (prompting migration to Workers deployment), and Workers + `[assets]` serves static bundles on the same edge line with simpler custom-domain binding. Never expose a local Vite dev server to the public internet via a tunnel for production traffic.
 
 ## 📌 Known limitations
 
-- **The docs page is static**: it describes the platform rather than querying live databases. Measured counts (routes, tools, verification rules) are dated `2026-12` in the text and updated alongside releases.
+- **Screenshots are static files** (`public/shots/`): when the console UI changes, screenshots must be recaptured manually — there is no automated screenshot pipeline.
+- **The docs page and per-service READMEs are separate texts** maintained in sync by hand: measured counts (routes, tools, verification rules, dated `2026-12`) must be updated together alongside releases.
 - **No full-text search index**: searching within the docs relies on the chapter sidebar and browser find (`Ctrl+F`).
 - **No third-party analytics**: no GA or tracking scripts are embedded; traffic is observed solely from Cloudflare Workers edge metrics.
 

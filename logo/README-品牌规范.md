@@ -24,6 +24,8 @@
 - Mist 浅背景：`#F5F5F5`
 - White 反白：`#FFFFFF`
 
+> **官网 UI 与网页衍生资产说明**：本目录保存原始金属母版资产包；官网界面强调色、顶栏遮罩标与网页端 favicon 衍生资产统一采用**安全橙（Safety Orange）`#F97316`（CSS 变量 `--accent`）**，具体网页裁切衍生文件与线上用色规范见 [`../docs/BRAND.md`](../docs/BRAND.md) 与 [`../public/brand/`](../public/brand/)。
+
 ## 安全留白
 以完整横版 Logo 的总高度 H 为基准，四周至少保留 `0.25H` 的空白。不要拉伸、旋转、改变 Z 与字标比例，不要添加描边或投影。
 

@@ -24,7 +24,13 @@
 .doc-aside { position: sticky; top: 88px; align-self: start; padding-top: 56px; max-height: calc(100vh - 88px); overflow-y: auto; min-width: 0; }
 .doc-aside-title { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .doc-aside-meta { margin-top: 4px; font: 11px var(--doc-mono); color: var(--doc-gray); letter-spacing: .04em; }
-.doc-toc { list-style: none; margin: 22px 0 0; padding: 0; border-left: 1px solid var(--doc-line); }
+.doc-toc { list-style: none; margin: 18px 0 0; padding: 0; border-left: 1px solid var(--doc-line); }
+.doc-toc-group {
+  margin: 18px 0 6px; padding-left: 14px;
+  font: 10px var(--doc-mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--doc-gray);
+}
+.doc-toc-group:first-child { margin-top: 0; }
 .doc-toc li { margin: 0; }
 .doc-toc a {
   display: flex; gap: 10px; align-items: baseline;
@@ -51,7 +57,28 @@
 }
 .doc-hero h1 em { font-style: normal; color: var(--doc-gray); }
 .doc-hero p { margin: 18px 0 0; max-width: 640px; font-size: 15px; line-height: 1.8; color: var(--muted-2); }
-.doc-hero-meta { display: flex; gap: 8px; margin-top: 22px; font: 11px var(--doc-mono); color: var(--doc-gray); letter-spacing: .06em; }
+.doc-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font: 11px var(--doc-mono); color: var(--doc-gray); letter-spacing: .06em; }
+
+/* 四段快速入口卡 */
+.doc-start-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px; margin-top: 28px;
+}
+.doc-start-card {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 16px 18px;
+  border: 1px solid var(--doc-line);
+  background: var(--doc-white);
+  color: var(--doc-ink);
+  text-decoration: none;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.doc-start-card:hover { border-color: var(--doc-accent); background: var(--surface-2); transform: translateY(-1px); }
+.doc-start-card small { font: 10px var(--doc-mono); letter-spacing: .14em; color: var(--doc-accent); text-transform: uppercase; }
+.doc-start-card b { font-size: 14.5px; font-weight: 600; }
+.doc-start-card span { font-size: 12.5px; line-height: 1.55; color: var(--doc-gray); }
+@media (max-width: 900px) { .doc-start-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .doc-start-grid { grid-template-columns: 1fr; } }
 
 .doc-section { padding: 56px 0 8px; border-bottom: 1px solid var(--doc-line); }
 .doc-section:last-of-type { border-bottom: 0; }
@@ -120,6 +147,7 @@
   .doc-toc { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; border-left: 0; padding-bottom: 6px; min-width: 0; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .doc-toc::-webkit-scrollbar { display: none; }
   .doc-toc { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); }
+  .doc-toc-group { display: none; }
   .doc-toc li { flex: 0 0 auto; }
   .doc-toc a { padding: 5px 10px; border: 1px solid var(--doc-line); border-left: 1px solid var(--doc-line); white-space: nowrap; }
   .doc-toc li.is-active a { border-color: var(--doc-ink); }

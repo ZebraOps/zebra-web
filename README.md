@@ -55,7 +55,7 @@ npm run preview    # 预览构建产物 http://localhost:4173
 
 - 开发 / 预览都绑定 `0.0.0.0`；`server.allowedHosts` 放行 `*.zops.org.cn` 与 `*.trycloudflare.com`，便于本地联调访问。
 - Windows 下可用 `serve-local.cmd` 以 Python 静态服务器托起 `dist/`（默认 http://127.0.0.1:5180）。
-- 仓库没有测试 / lint 脚本。GitHub Actions CI（`.github/workflows/ci.yml`）执行 `npm ci && npm run build` 校验生产构建。
+- 仓库没有测试 / lint 脚本。GitHub Actions CI（`.github/workflows/ci.yml`）执行 `npm ci && npm run build`，校验 `dist/` 关键产物完整性（HTML 入口、`404.html`、`robots.txt`、`sitemap.xml`、`_headers`），并在 `push` 到 `main` 且已配置 `CLOUDFLARE_API_TOKEN` 时自动通过 `wrangler@4 deploy` 部署至 Cloudflare Workers。
 
 ## 🎨 设计系统
 
@@ -116,7 +116,12 @@ zebra-web/
 ├── public/
 │   ├── brand/              # 网页用 logo / mark / wordmark / symbol
 │   ├── shots/              # 4 组真实后台截图（dashboard / alerts / publish / knowledge，JPG + WebP）
-│   └── favicon*            # 安全橙底 + 白 Z
+│   ├── 404.html            # 静态 404 回退页
+│   ├── robots.txt          # 搜索引擎抓取规则
+│   ├── sitemap.xml         # 站点地图
+│   ├── _headers            # 边缘响应安全与缓存头配置
+│   ├── apple-touch-icon.png# iOS / Safari 主屏图标
+│   └── favicon*            # 安全橙底 + 白 Z（svg / ico / 32 / 256）
 ├── docs/                   # 品牌策略与设计演进文档（BRAND-STRATEGY / BRAND / DESIGN-legacy）
 ├── logo/                   # 品牌资产包（原始文件 + 规范）
 └── src/
@@ -154,6 +159,8 @@ zebra-web/
 npm run build
 CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler deploy
 ```
+
+GitHub Actions（`.github/workflows/ci.yml`）在每次 `push` / `pull_request` 时执行构建与 `dist/` 产物完整性校验；当 `main` 分支收到 `push` 且仓库配置了 `CLOUDFLARE_API_TOKEN` secret 时，自动执行 `npx --yes wrangler@4 deploy` 发布上线（未配置 secret 时部署步骤自动跳过，不会标红）。
 
 `wrangler.toml` 里用 `[assets]` 指向 `./dist`，三个域名用 `[[routes]] … custom_domain = true` 绑定——
 证书和 DNS 记录由 Cloudflare 自己签发，不需要手写 CNAME。
